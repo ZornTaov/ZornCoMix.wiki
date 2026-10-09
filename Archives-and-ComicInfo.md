@@ -1,0 +1,46 @@
+# Archives and ComicInfo
+
+How archives stay cheap to sync, the `ComicInfo.xml` each carries, and stand-ins for pages no reader shows.
+
+## Why appends are cheap
+
+A zip keeps entries in write order with its index at the end, so new pages are written after the existing
+bytes and only the index is rewritten. On a real 250 MB archive, a fortnight of pages left **97.8% of the
+file byte-identical** in a tenth of a second, so `rsync` and Syncthing carry only the new pages and ZFS or
+btrfs snapshots do not grow by a whole archive per update. Pages are stored, not deflated: JPEG and PNG
+gain nothing from it. Archives are written aside and moved into place, so an interrupted run leaves nothing
+half-written.
+
+## ComicInfo.xml
+
+Every archive (single, per chapter, repacked or adopted) carries a `ComicInfo.xml` to the
+[v2.1 draft schema](https://github.com/anansi-project/comicinfo/): series, title, source site, page count,
+and each page's size in bytes and pixels. A page much wider than tall is marked a double page, shown alone
+in a spread; a stand-in (below) is marked as not a story page. Sizes come from each file's first bytes and
+carry over between ComicInfos, so a page is measured once. Chapter archives add the chapter name and a
+bookmark ([Packing](Chapters#packing)).
+
+In a single archive the ComicInfo and metadata are the last two entries; an append rewrites them after the
+new pages, so every earlier byte stays put.
+
+Older archives have none. This appends one to each, for a comic or a library (chaptered comics are packed):
+
+```sh
+python chapters.py comicinfo "D:/Comics" --dry-run
+python chapters.py comicinfo "D:/Comics"
+```
+
+## Stand-in pages
+
+Some pages are not pictures: a recording of an animated page, a linked video, or old Flash. They belong in
+the folder, but would read as gaps in an archive, so the archive gets a drawn PNG in their place saying what
+the page is and where. The original in the folder is never touched.
+
+| File in the folder | Stand-in says |
+| --- | --- |
+| `.mp4`, `.m4v`, `.webm`, `.mov`, `.mkv` | "This page is a video", and its filename |
+| `.swf` | "This page was Flash", and its filename |
+| `.txt`, `.url` or `.webloc` named like a page (`0102.txt`), 1 KB or less, holding a web address | "This page is a video", the note's title for it, and the address |
+
+The name and size rules keep a comic's readme from being taken for a page. The stand-in takes the
+original's name with `.png`, is identical in every kind of archive, and never breaks an address across lines.

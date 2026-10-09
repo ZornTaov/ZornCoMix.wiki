@@ -1,0 +1,120 @@
+# Chapters
+
+Splitting a comic into one archive per chapter (what readers want and phones can open), correcting
+boundaries, packing, and staying current. Needs a settled [[Page Index and Alignment]]; all of it is also
+on [[The Web Page]].
+
+```sh
+python chapters.py chapters "D:/Comics/Uncompressed/MyComic" --archive "https://example.com/archive/"
+python chapters.py chapters "D:/Comics/Uncompressed/MyComic"               # from the addresses, or what it remembers
+python chapters.py chapters "D:/Comics/Uncompressed/MyComic" --list starts.txt
+python chapters.py chapters "D:/Comics/Uncompressed/MyComic" --every 100   # a part every 100 pages
+python chapters.py try "D:/Comics/Uncompressed/MyComic" --archive "https://example.com/archive/"
+python chapters.py try . --archive "https://example.com/archive/" --like "https://example.com/comic/1"
+```
+
+Only corrections by hand are written without `--save`. With no source, `chapters` re-reads whatever source
+the comic remembers. Packing is [below](#packing).
+
+**Previewing:** `try` shows how many links are this comic's pages and the chapters it would read, using the real code with
+the archive's order, without walking or saving. `--like` supplies a page address for an unscraped comic. One
+huge chapter means no headings: use another source. Stated lengths ("3. A Day Out (4 pages, 5/8/06)") are
+stripped from names and totalled, and a heading lacking one where the rest have it is flagged as probably
+another part of the site.
+
+## Sources of chapter starts
+
+### An archive page
+
+`--archive URL`. Links are checked against the walked addresses, and titles come from headings above them.
+
+- A link *inside* its heading reads the same: `<h4>1. <a href="c1/p1">First Steps</a> <span>(6 pages)</span></h4>`.
+- One table per chapter, named in its `<th>`, reads like `<h2>` headings, even with no number or "chapter".
+- A real heading tag beats a container classed "chapter", which usually holds a description and icon too.
+- A container holding a *list* of page links is never a heading (`<div id="chapters">`,
+  `<table id="chapter12_table">`); otherwise a 3,500-page comic reads as 3,500 chapters.
+- **Drawn headings** (`<img src="chapter12.png">`) are named by alt or filename, but only when named for a
+  chapter, arc, volume, book, part, episode or season followed by a number (`partners.png` heads nothing).
+- `--browser` loads a JavaScript-built archive page; `--shift` moves every boundary, for an archive that
+  labels a chapter after its first page.
+
+### The addresses themselves
+
+No source, or `--urls` to force it over a remembered archive page. For `/c4/p7`, `/mc/4-7` or
+`/comic/issue-4-page-7`, every number is tried as the chapter and the best reading wins. Chapters count up
+from where the comic starts (so dates are not chapters), numbers above the page count are not chapters (so
+`/mc/20211202` is a filler, not chapter twenty million), a one-off address stays in its chapter, and each
+chapter is named by what most of its pages say.
+
+### A file, or by hand
+
+`--list FILE`: one start address per line, optionally `| title`. Or add boundaries one at a time with `fix`
+(below); the first on an unchaptered comic creates it, marked as chaptered by hand so re-working keeps them.
+
+### Every so many pages
+
+`--every N` cuts a chapterless comic too big to open (a page a day for ten years can be a gigabyte):
+`--every 100` gives pages 1-100, 101-200, and so on.
+
+- Parts are named for what they will hold (`Pages 3601-3700`), so the growing one keeps its name.
+- The size is remembered and the next part starts by itself; changing it needs `--force`, and old-size
+  archives are left for you to delete. A comic under one part is saved as one part.
+- **Numbered files need no walk** (`--prefix` names, or `0001.png`, even `0001.png.png`): thousands of pages
+  split in seconds. Files from `0000.png` (another tool's start) are read one on. A missing number is a
+  missing page; an unnumbered file, or two on one number, means it asks for a walk. A comic scraped from
+  page one (primed included) needs no walk either way.
+- On the web page, when filenames cannot say which page is which, it **stops and asks** (explained in the
+  editor and under Recent): keep one of **a page on two files** (`0742.png` and `0742.png.png`, shown with
+  sizes and whether identical; the other goes to `.set aside`, not deleted, and in no archive); **Discard
+  that walk** for a one-page walk begun on the newest page, which would otherwise win over the numbers
+  (renamed aside in the config folder); or **Walk it instead**.
+- A primed comic's one-page archive is given up when the update fills the parts and every page is placed.
+
+### Rules for every source
+
+- A result of **one chapter over the whole comic** is refused (no headings found).
+- A chapter runs until the next, so filler, guest art and flash pages stay where published.
+- Chapters are numbered in reading order whatever their labels, so year-labelled specials are not sorted last.
+- Corrections by hand apply on top of any source.
+
+## Putting a boundary right by hand
+
+For a page the site names wrongly, like one cover called `20-an-odd-name` among `issue-20-cover`s:
+
+```sh
+python chapters.py fix "D:/Comics/Uncompressed/MyComic" \
+  --at "https://example.com/comic/20-an-odd-name/" --label "Issue 20"
+```
+
+| Flag | Effect |
+| --- | --- |
+| `--at PAGE` + `--label NAME` | Chapter starts here. An existing name is **moved**, not duplicated. |
+| `--drop` | No chapter starts here; its pages join the one before. |
+| `--forget` / `--clear` | Take back one / all corrections (then `chapters --save` restores the original). |
+| `--no-repack` | Leave archives alone and report them out of date. |
+| *(none)* | List corrections; corrected chapters show `by hand`. |
+
+Changed chapter archives are rewritten at once, and only those (one boundary in thirty issues rewrites two).
+Corrections live under `chapters.fixes` in the metadata, anchored to page addresses, so they survive
+re-working and the comic growing.
+
+## Packing
+
+`chapters.py pack <folder> --root "D:/Comics"` writes `CBZs/SomeAuthor/TheirComic/TheirComic - c001 - Chapter 1.cbz`
+and so on. Each has a [ComicInfo.xml](Archives-and-ComicInfo) with series, chapter and a first-page bookmark,
+as Kavita, Komga and PerfectViewer read; the chapter count appears only once the comic is marked ended. Only
+changed chapters are rewritten, a stale ComicInfo alone is appended without rewriting pages, and new pages
+join the chapter still being published. `--replace` gives up the single archive only once **every page is in
+exactly one chapter archive at its on-disk size**, and turns the single archive off in settings.
+
+## Keeping chapters current
+
+- A scrape adds each saved page to the index, so a chaptered comic never needs re-walking.
+- After gaining pages, the updater aligns them and rewrites the chapter archives (in practice, the current
+  one). Off: `pack_chapters: false` or `--no-pack-chapters`; `chapters.py pack` catches up later.
+- It then re-reads the remembered chapter list (off: `refresh_chapters: false` or `--no-refresh-chapters`).
+  New chapters at the end are taken; a change moving an archived chapter is reported, and taken with
+  `chapters.py chapters <folder> --save --force` once you have looked.
+- A comic cut every N pages is re-cut after every update regardless of `refresh_chapters`.
+- **A walk that stopped short** (a site refusing a long walk) is not built on: a scrape adds nothing to it,
+  and says so, and **Work out chapters** carries the walk on from where it stopped.

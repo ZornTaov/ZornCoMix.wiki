@@ -1,0 +1,108 @@
+# Page Index and Alignment
+
+How `chapters.py` records which file came from which page (the **index**), lines it up with the files
+(**alignment**), and repairs skipped, lost, misnamed and unnumbered pages. Chapters depend on it.
+
+A comic [scraped from page one](Installation-and-Quick-Start#the-page-index-a-scrape-keeps) has one; others need one built:
+
+```sh
+python chapters.py index "D:/Comics/Uncompressed/MyComic"   # walk the comic, then line it up
+python chapters.py align "D:/Comics/Uncompressed/MyComic"   # line up a walk already done
+python chapters.py show  "D:/Comics/Uncompressed/MyComic"   # what the last alignment says
+```
+
+## The walk
+
+The walk follows the comic from page one recording each page's address, image and title, and **downloads
+nothing**. It writes as it goes, so a stopped walk resumes. `--start URL` says where the comic begins;
+`--first` follows the comic's first-page link when the metadata only knows a later page. If no
+[first-page path](Element-Paths) matches, it stops without writing, since an index begun mid-comic numbers
+every page wrong. The index is kept under `config/index/` and can be deleted at any time; a walk rebuilds it.
+
+### WordPress: no walk needed
+
+```sh
+python chapters.py index "D:/Comics/Uncompressed/MyComic" --wordpress --start "https://example.com/comic/some-page/"
+```
+
+WordPress's `/wp-json/` lists every post of the comic's type with address and featured image, a hundred at a
+time: eight thousand pages in minutes instead of a day. `--start` names any page, and only its post type is
+listed (`/comic/`, not `/blog/`). A post with no featured image is read for the first image in its body. An
+existing index is kept unless `--restart` sets it aside. Two posts with the same image (`/comic/page-40/`,
+`/comic/page-40-2/`) are one strip; the first is kept. The list follows post-date order, as a theme's next
+link does, but a page linked from nowhere or an image with no post must be added by hand (below);
+alignment's size check shows whether list and folder agree. On `429` or `503` requests wait for
+`Retry-After` (or longer each time), and sizes are saved every thousand pages, so a stopped run keeps them.
+
+## How alignment works
+
+Files are matched to pages by:
+
+1. **Filenames**, for pages never renamed.
+2. **Image sizes**, from HEAD requests that download nothing. Bytes on disk are what the site sent, so a
+   unique size identifies a long-renamed file; sizes that repeat across the comic are matched again within
+   each stretch between pinned pages, where they are almost always unique.
+3. **Counting**, for stretches between anchors with equal numbers of pages and files.
+
+Then two checks:
+
+- **Wrong image saved:** a file not named after the image the walk saw (a banner or icon caught instead),
+  reported only when most files do match. `chapters.py refetch <folder> --page N --as-named` fetches the real
+  image under the site's current name and removes the wrong file.
+- **Sizes:** a different size alone proves nothing (a moved host re-encodes), but a size belonging to
+  **another** file in the folder is a conflict.
+
+Alignment must **settle** before chaptering or renumbering. Pages missing from the folder are listed but
+block nothing; files that fit no page, and size conflicts, do block it.
+
+## A page the comic's own links skip
+
+When the archive lists 501 pages and the next links visit 500, insert the missing one by hand:
+
+```sh
+python chapters.py insert "D:/Comics/Uncompressed/MyComic" --dry-run --url "https://example.com/comic/the-skipped-page" --after "https://example.com/comic/the-one-before"
+```
+
+`--after` takes an address or page number. The image is fetched **before** anything moves, so failure
+changes nothing; then later files shift along one, the index learns the page, and alignment re-runs to prove
+it. Later chapters start one page later and are flagged for repacking. It needs page-numbered files (run
+`renumber` first otherwise), and in a 500-page comic renames about 400 files, hence `--dry-run`. Also in
+the web page under **Chapter boundaries**.
+
+## A page the site itself has lost
+
+A page the site no longer has (the links jump past `issue-1-page-25`) can only come from elsewhere, such as
+the artist's gallery. It matches no walked page, so it reads as a stray and blocks alignment and packing
+until declared:
+
+```sh
+python chapters.py recovered "D:/Comics/Uncompressed/MyComic" --file "page_00026.png" --note "the site's page 25 leads elsewhere; found on the artist's own page"
+python chapters.py recovered "D:/Comics/Uncompressed/MyComic"              # list what has been put back
+python chapters.py recovered "D:/Comics/Uncompressed/MyComic" --file X --forget
+```
+
+Name the file so it **sorts where it reads**; that decides its place. It skips alignment, joins the chapter
+of the page before it, and keeps its note so nobody has to work out its story again.
+
+## Lining up by write time
+
+When names say nothing (`jan.png`, then `99002.jpg`), a comic **this scraper fetched in one pass** was
+written in reading order, so `chapters.py align <folder> --by-time` lines up by write time. It needs exactly one file per walked page, else refuses, and the size check afterwards is an independent
+verdict. **Never use it** on files copied, restored from backup, or fetched by several out-of-order runs:
+their timestamps mean nothing.
+
+## Numbering the files
+
+Once alignment is settled, page numbers can be written into the names of a comic scraped without `--prefix`:
+
+```sh
+python chapters.py renumber "D:/Comics/Uncompressed/MyComic" --dry-run   # say what would change
+python chapters.py renumber "D:/Comics/Uncompressed/MyComic"
+```
+
+`jan.png` becomes `0001_jan.png`. It refuses unless settled (a guess would be written into the names),
+renumbers rather than double-numbers so it is safe to repeat, renames nothing unless every new name is free
+and unique, and turns `prefix` on for new pages. `--site-names` uses the site's image name instead, as a
+`--prefix` scrape would (`0042.png` becomes `0043_strip-0043-jan12.jpeg`), with the extension from the
+file's own bytes. Afterwards run `chapters.py repack`, or `pack` for a chaptered comic, since the archive
+still holds the old names.

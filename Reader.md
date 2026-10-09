@@ -1,0 +1,70 @@
+# Reader
+
+A web reader for the library, made to feel like a page-turning app: it runs in its own container, reads the
+library without ever writing to it, and remembers where you are in every comic across devices.
+
+## What it does differently
+
+- **A comic is one stream of pages**, however it is kept: a single archive that grows, one archive per
+  chapter read in `c001`, `c002`… order, or a folder of loose pages. Chapter labels (from each archive's
+  `ComicInfo.xml`, or its file name) are the table of contents.
+- **Your place is the page, not its number.** Progress is kept by what the page is, so it stays put when a
+  comic is renumbered, a skipped page is put in before it, or it is cut into chapters.
+- **New pages, not unread issues.** The library has shelves for *New pages* (comics you had caught up on
+  that have gained pages since; opening one starts at the first new page), *Continue reading*, *Not
+  started*, *Caught up* and *Ended*. A comic is only "ended" when you mark it so in the scraper.
+- **It keeps up while the scraper works.** A comic is looked at as you open it, and an archive caught in
+  the middle of an append is read as it was a moment before.
+- **Stand-in pages open the real thing:** the video plays, a link opens, a Flash file downloads.
+
+## Reading
+
+| | |
+| --- | --- |
+| Turn | Tap the left or right side, swipe, arrow keys, Page Up/Down, Space, or a Bluetooth page-turner |
+| Menu | Tap the middle (page slider, chapters, view options) |
+| Zoom | Pinch, or double-tap the middle; drag to pan |
+| Views | One page, two pages (spreads and stand-ins shown alone, each chapter starting fresh), or scrolling (webtoon) |
+| Fit | Screen, width, height, or actual size. A page taller than the screen is read down before it turns |
+| Direction | Left to right or right to left; taps, swipes and arrows follow it |
+| More | Background colour, tap-zone width, swapping the sides, how many pages to have ready |
+
+Settings are kept on the server, for every comic or for one comic, so a phone and a tablet read alike.
+Pages around the one shown are fetched and decoded ahead, and a page once seen is cached for good, so a
+turn is instant. Volume keys cannot turn pages in a browser; a page-turner or keyboard can.
+
+## Running it
+
+Build the image from the repo root (the web page is built inside it, so only Docker is needed):
+
+```sh
+docker build -f reader/Dockerfile -t comic-reader:0.1 .
+```
+
+[`reader/docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/reader/docker-compose.yml)
+takes its paths from the environment:
+
+| Variable | |
+| --- | --- |
+| `LIBRARY` | The library root (holding `CBZs/` and `Uncompressed/`), mounted read-only |
+| `READER_DATA_DIR` | An empty folder for the reader's progress, settings and covers |
+| `READER_PASSWORD` | Optional; asked for by the browser, any user name |
+| `READER_PORT` | Default 8082 |
+| `READER_SCAN_MINUTES` | How often the library is looked over; default 15 |
+| `READER_USER` | Default `1001:100`, the library's owner |
+
+On a phone, *Add to home screen* opens it full screen like an app.
+
+## Developing
+
+```sh
+cd reader
+pip install -r requirements-dev.txt
+python -m pytest            # the server, offline, a few seconds
+cd web && npm install
+npm test                    # spreads, taps, keys, shelves
+npm run dev                 # the page, against: READER_LIBRARY=... python -m comicreader
+```
+
+The reader's tests run apart from the scraper's. `reader/tests/test_contract.py` checks what the reader
+relies on `comiclib` for, so run it after changing `comiclib`.

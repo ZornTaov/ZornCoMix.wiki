@@ -1,0 +1,48 @@
+# Notes and Limits
+
+What will not work, the site quirks the scraper handles, and what it leaves to you.
+
+## Limits and manners
+
+- **Logins** are not supported. **JavaScript-only pagination** will not work as-is; `-ej` turns JavaScript
+  on (off by default for speed; see [When the check and a scrape disagree](Element-Paths#when-the-check-and-a-scrape-disagree)).
+- For an unknown site, add an [element path](Element-Paths). As last resorts, `-m` skips the paths and takes
+  the first image on the page (for a page holding only the comic), and `-n` presses next with a path written
+  by hand into `next()` in `mirror_base.py`.
+- **Be considerate:** this drives a real browser against someone's site; `-w` waits between pages.
+- The browser is only asked for element attributes: it loads no images (fetched once, by `requests`) and
+  does not wait for the load event, so a hanging third-party font or script cannot stall a run.
+- When a comic's newest page has different markup (themes often wrap the image in a next link, which the
+  newest page lacks), the path search runs again rather than giving up.
+
+## The end of the comic
+
+- **Next leads to a page with no comic image** (often the front page): the comic has caught up, once a
+  page was saved. The landing address is reported and **the resume address stays on the last page saved**.
+  No image on the *first* page is still code 3.
+- **Next on the newest page wraps to page one:** the run ends there, recognised by the index or the address
+  first scraped.
+- **Next is the page's own address plus `#`** (`?comic=500#`, `?comic=500#comic`): the same page, so caught
+  up, and not recorded by a walk, as long as it **shows the same image** for a few seconds. A JavaScript
+  comic routing by fragment (`#/page/41` to `#/page/42`) draws a new image and is followed.
+- **A scrape never decides a comic has ended.** `ended` is yours, set in the adopt report, the web page or
+  the metadata, and carried through untouched. `state.completed` only means that run reached the latest page.
+
+## Next links that go the wrong way
+
+- **Backwards (code 8):** an image wrapped in a link to the *previous* page would re-download the comic
+  backwards; a last-page next pointing at the front looks like a redesign. A run stops if the page after the
+  first is one already held. `--no-direction-check` turns this off for a comic that genuinely reuses
+  filenames. (One backwards step at a chapter boundary is tolerated; see
+  [When to number pages](Installation-and-Quick-Start#when-to-number-pages).)
+- **Two next links (code 10):** a site with one next through everything and one through a single series
+  skips pages silently. With an index, a next that overshoots the expected page is retried with every other
+  known next path, and the first to hit it is used from then on; if none does, the run stops before saving
+  past the gap.
+
+## Filenames
+
+- **A page keeps one filename:** if the re-saved starting page lands under a new name, the newer wins and
+  the old file leaves the folder and archive (hand-numbered pages, doubled extensions).
+- **Several pages on one address** are each saved and numbered; see
+  [Several pages on one address](Element-Paths#several-pages-on-one-address).
