@@ -11,7 +11,9 @@ library without ever writing to it, and remembers where you are in every comic a
 - **Your place is the page, not its number.** Progress is kept by what the page is, so it stays put when a
   comic is renumbered, a skipped page is put in before it, or it is cut into chapters.
 - **New pages, not unread issues.** The library has shelves for *New pages* (comics you had caught up on
-  that have gained pages since; opening one starts at the first new page), *Continue reading*, *Not
+  that have gained pages since; opening one starts at the first new page - and, for a series kept as one
+  archive per hundred pages or per issue, the next archive once it arrives after you finished the last),
+  *Continue reading*, *Not
   started*, *Caught up* and *Ended*. A comic is only "ended" when you mark it so in the scraper.
 - **The ⋯ on a cover** reads a comic from the start or marks it read or unread. Inside a folder or series it
   can also mark it *read up to here*, everything before it on that shelf included, for catching up on a
