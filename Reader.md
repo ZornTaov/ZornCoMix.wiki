@@ -13,6 +13,9 @@ library without ever writing to it, and remembers where you are in every comic a
 - **New pages, not unread issues.** The library has shelves for *New pages* (comics you had caught up on
   that have gained pages since; opening one starts at the first new page), *Continue reading*, *Not
   started*, *Caught up* and *Ended*. A comic is only "ended" when you mark it so in the scraper.
+- **The ⋯ on a cover** reads a comic from the start or marks it read or unread. Inside a folder or series it
+  can also mark it *read up to here*, everything before it on that shelf included, for catching up on a
+  comic started somewhere else. On a folder, series or author it marks everything in it at once.
 - **It keeps up while the scraper works.** A comic is looked at as you open it, and an archive caught in
   the middle of an append is read as it was a moment before.
 - **Stand-in pages open the real thing:** the video plays, a link opens, a Flash file downloads.
