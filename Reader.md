@@ -18,6 +18,9 @@ library without ever writing to it, and remembers where you are in every comic a
 - **The ⋯ on a cover** reads a comic from the start or marks it read or unread. Inside a folder or series it
   can also mark it *read up to here*, everything before it on that shelf included, for catching up on a
   comic started somewhere else. On a folder, series or author it marks everything in it at once.
+- **Folders are the library's own.** A folder holding only one comic, named after it (`CBZs/MyComic/MyComic.cbz`),
+  is shown as that comic. Once anything else is put in that folder, beside it or in a folder below, it is a
+  folder again, with the comic inside it alongside the rest.
 - **It keeps up while the scraper works.** A comic is looked at as you open it, and an archive caught in
   the middle of an append is read as it was a moment before.
 - **Stand-in pages open the real thing:** the video plays, a link opens, a Flash file downloads.
@@ -28,11 +31,17 @@ library without ever writing to it, and remembers where you are in every comic a
 | --- | --- |
 | Turn | Tap the left or right side, swipe, arrow keys, Page Up/Down, Space, or a Bluetooth page-turner |
 | Menu | Tap the middle (page slider, chapters, view options) |
+| Jump | Around the slider: first and last page, ten pages back or on, the previous or next chapter. Type a page number into the *Page* box to go straight to it |
+| Jump keys | Home and End for the first and last page, Shift with an arrow for ten pages, `[` and `]` for the previous and next chapter |
 | Zoom | Pinch, or double-tap the middle; drag to pan |
 | Views | One page, two pages (spreads and stand-ins shown alone, each chapter starting fresh), or scrolling (webtoon) |
 | Fit | Screen, width, height, or actual size. A page taller than the screen is read down before it turns |
 | Direction | Left to right or right to left; taps, swipes and arrows follow it |
 | More | Background colour, tap-zone width, swapping the sides, how many pages to have ready |
+
+A chapter jump stays inside the comic where its chapters are in one archive, and goes on to the next or
+previous archive where each chapter (or each numbered part of a series) is its own. Back goes to the start
+of the chapter you are in first, and only from there to the one before.
 
 Settings are kept on the server, for every comic or for one comic, so a phone and a tablet read alike.
 Pages around the one shown are fetched and decoded ahead, and a page once seen is cached for good, so a
