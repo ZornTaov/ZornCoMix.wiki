@@ -7,7 +7,9 @@ comic in it unattended, on a timer, in a container if you like.
 The problem it solves is the fifth year of updates, not the first download: a decade-old comic is a 250 MB
 archive, and adding this week's three pages should not mean rewriting or re-syncing 250 MB. It can also
 work out which file came from which page, split comics into chapter archives, adopt comics you already
-have, and be driven from a small web page.
+have, and be driven from a small [web page](The-Web-Page).
+
+![The web page: a comic being scraped with two updates queued behind it, the library, the add form and an upload waiting to go in](images/web-overview.png)
 
 | Script | What it does |
 | --- | --- |

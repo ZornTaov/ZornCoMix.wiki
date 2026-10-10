@@ -2,6 +2,8 @@
 
 An optional page for watching runs and adding, uploading and editing comics without touching a file.
 
+![The web page: a comic being scraped with two updates queued behind it, the library, the add form and an upload waiting to go in](images/web-overview.png)
+
 Start it with `python update_comics.py "D:/Comics" --web 8080` (add `--schedule 03:30` as usual) and open
 `http://localhost:8080/` or the NAS's address. Without `--schedule` the updater stays running and does only
 what the page or an `update-now` file asks.
@@ -16,21 +18,33 @@ trigger them.
   **Stop** kills the job; saved pages are kept and the metadata resumes from there.
 - **Queued:** waiting jobs, each removable. The page, the schedule and `update-now` all share this one
   queue, so runs never collide.
+
+  ![Running now: one comic being scraped, thirteen pages in, with two updates queued](images/web-running.png)
+
 - **Log:** live output; lost on restart. **Recent:** the last week's jobs, restarts included, kept in
   `config/recent.json`.
+
+  ![The log, following a page check and a scrape](images/web-log.png)
+  ![Recent: a batch of new comics with one failure, a prime, two checks, a stopped scrape](images/web-recent.png)
+
 - **Library:** every comic, its page count and how its last run ended. Filter by name or wildcard
   (`Uncompressed/SomeAuthor/*`), then update the checked comics, all shown, or one from its row. **Up to
   date** means the last run reached the comic's end; a primed comic reads *primed, waiting for its first
   update*, with a count of those beside the totals.
 
+  ![The library with ended comics shown: up to date, primed, incomplete, a failed download, and one ended](images/web-library.png)
+
 ## Add comics
 
-One row per comic. Both folders are inside the ones named in Settings:
+One panel per comic: its two folders, then its first page and chapter list. Both folders are inside the
+ones named in Settings:
 
 | Pages folder | Archive | First page |
 | --- | --- | --- |
 | `SomeAuthor/TheirComic` | `SomeAuthor/TheirComic.cbz` | `https://example.com/theircomic/issue-1-cover` |
 | `MyComic` | `MyComic/MyComic.cbz` | `https://example.com/comic/first-page` |
+
+![Add comics with four comics filled in, one with a chapter list, and number pages ticked](images/web-add-comics.png)
 
 - **Archive blank:** beside its siblings in a group folder, else in a folder of its own (some readers
   dislike loose archives in a root folder). **Paste a list** to fill rows, split on `|`, tabs or spaces.
@@ -47,6 +61,12 @@ One row per comic. Both folders are inside the ones named in Settings:
 Options apply to every row, so add comics needing different options in separate batches. A folder that is
 already a comic is refused.
 
+**Check chapter list** (beside Settings, and in Edit) reads an archive page and says what it would be
+read as: how many chapters, what each is called and where it starts. It downloads, walks and saves
+nothing, so it is the cheap way to find out whether a page is usable before giving it to a comic.
+
+![Check chapter list reading an archive page as three chapters of eight pages](images/web-check-chapter-list.png)
+
 ## Upload a comic
 
 Upload a `.zip` or `.cbz` of a comic's pages (zip a folder first). It streams to disk with progress, so
@@ -60,6 +80,8 @@ gigabytes are fine, then is inspected without unpacking: page count, numbering, 
   first not held) or *ended*, whether and from where to number new pages (prefilled), and *cut every*.
 - A `.cbz` can go in as **loose pages** to keep scraping, or stay **this archive, as it is** on the shelf.
 
+![An uploaded zip of sixty unnumbered pages, not adopted yet, asking where the comic is up to](images/web-upload.png)
+
 It goes in by a queued job, never into a folder being scraped. An existing comic of that name is replaced
 only if you tick *replace*, and is moved into a `.replaced` folder, not deleted. Pages in several folders
 inside the zip, or paths escaping it, are refused; files that are neither pages nor metadata are left out,
@@ -72,6 +94,8 @@ beside pages held, last file saved, where and why the last run stopped, and rece
 stuck on a broken page at the next one and press **Save and update now**. A comic being scraped cannot be
 edited; a save is refused if the file changed since opening; every change is logged in `history.edits`.
 
+![Editing a comic chaptered from its archive page](images/web-edit.png)
+
 **Chaptering a library comic:** set its **chapter list** to the archive page (walked once if there is no
 index; the single archive goes once every page is placed), or leave it blank to read chapters from the page
 addresses (`/comic/issue-4-page-7`), or blank with **Or cut every** N
@@ -80,8 +104,14 @@ addresses (`/comic/issue-4-page-7`), or blank with **Or cut every** N
 **Chapter boundaries** lists chapters by the title of their first page. Rename one, move its start, mark it
 *not a chapter*, add one by page number and name, or insert a skipped page
 ([details](Page-Index-and-Alignment#a-page-the-comics-own-links-skip)). A walked comic offers its own pages
-to pick from; an unwalked one takes a number or address. Each change is a lasting
+to pick from, by number and name; an unwalked one takes a number or address. Each change is a lasting
 [correction](Chapters#putting-a-boundary-right-by-hand).
 
+![Chapter boundaries for a comic of three chapters, each starting at its cover](images/web-chapter-boundaries.png)
+
 **Settings** edits `config/ComicScraper.json` ([[Settings and Metadata]]), marking values fixed on the
-command line, which win. **Element paths** edits and checks the XPaths ([[Element Paths]]). The page is plain files in `web_page/` (`index.html`, `css/`, `js/`), no build step, read on every load.
+command line, which win. **Element paths** edits and checks the XPaths ([[Element Paths]]).
+
+![Settings, with the progress interval marked as set on the command line](images/web-settings.png)
+
+The page is plain files in `web_page/` (`index.html`, `css/`, `js/`), no build step, read on every load.

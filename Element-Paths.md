@@ -20,8 +20,14 @@ time. The `first` list is only used by a walk to get back to page 1. The scripts
 1. **See what matches.** On [[The Web Page]], open **Element paths**, paste a mid-comic page address (not
    the newest) and press **Check this page**. If image and next both match, you are done. (The first-page
    match only matters for a comic walked from a later page.)
+
+   ![A page check where the comic image and next link both match, the paths used marked](images/web-element-paths-match.png)
+
 2. **Take a suggestion.** With no match it suggests paths from the page's images and links, each with
    **add it**; the first is usually right, and lands at the top of its list noted with the site's name.
+
+   ![A page check where nothing matches, suggesting an image path and a next path from the page](images/web-element-paths-suggest.png)
+
 3. **Or write one.** In your browser, *Inspect* the comic and look for an `id` or `class` that names it.
    Test in the console with `$x('//img[@id="strip"]')`.
 4. **Save**, then run the comic or check again.
