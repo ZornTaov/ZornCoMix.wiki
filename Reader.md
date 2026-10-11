@@ -1,8 +1,8 @@
 # Reader
 
 A web reader for the library, made to feel like a page-turning app: it runs in its own container, reads the
-library, and remembers where you are in every comic across devices. The only thing it ever writes into the
-library is what you say a comic is, from its info page.
+library, and remembers where you are in every comic across devices. The only things it ever writes into the
+library are what you say a comic is, from its info page, and the covers you choose.
 
 ## What it does differently
 
@@ -32,6 +32,14 @@ library is what you say a comic is, from its info page.
 
   Nothing is written while the library is being updated, or within five minutes of the scraper last
   touching that comic, and a change made over one the page never saw is refused.
+- **Covers are yours to choose.** *Cover…* in the reader's menu makes the page on screen the cover of the
+  comic, or of the folder, series or author it's in; *Set a cover picture…* on a ⋯ menu or the info page
+  uses a picture of your own, and *Reset the cover* goes back. A comic's cover is also saved beside its
+  archive as `<archive name>.jpg`, and a folder's as `cover.jpg` in it, where other readers look for them;
+  a comic kept only as loose pages, a series and an author keep theirs in the reader alone, since a picture
+  in a folder of pages would be packed as a page. A picture already on the shelf under those names is used
+  when nothing is chosen, and a reset takes the reader's own picture off the shelf again unless it has been
+  changed since.
 - **Folders are the library's own.** A folder holding only one comic, named after it (`CBZs/MyComic/MyComic.cbz`),
   is shown as that comic. Once anything else is put in that folder, beside it or in a folder below, it is a
   folder again, with the comic inside it alongside the rest.
