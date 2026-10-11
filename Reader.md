@@ -18,6 +18,10 @@ library without ever writing to it, and remembers where you are in every comic a
 - **The ⋯ on a cover** reads a comic from the start or marks it read or unread. Inside a folder or series it
   can also mark it *read up to here*, everything before it on that shelf included, for catching up on a
   comic started somewhere else. On a folder, series or author it marks everything in it at once.
+- **Each comic has an info page**, from *About this comic* on its ⋯ or *Info* in the reader's menu: what its
+  `ComicInfo.xml` says (series, writer, artist, year, genre, tags, summary), its addresses on the web (the
+  comic's first page, where updates carry on from, a chapter's first page) to open or copy, where it is
+  kept in the library, and how its last update went.
 - **Folders are the library's own.** A folder holding only one comic, named after it (`CBZs/MyComic/MyComic.cbz`),
   is shown as that comic. Once anything else is put in that folder, beside it or in a folder below, it is a
   folder again, with the comic inside it alongside the rest.
