@@ -40,6 +40,23 @@ What will not work, the site quirks the scraper handles, and what it leaves to y
   known next path, and the first to hit it is used from then on; if none does, the run stops before saving
   past the gap.
 
+## An image path that finds the wrong picture
+
+A comic remembers the image path that found its pages. On a page where that path finds nothing:
+
+- **It looks again in the same place first.** `//*[@id="comic"]/img` becomes `//*[@id="comic"]//img`, so a
+  comic wrapped in a link on one page is still found where it always is.
+- **A page whose comic isn't a picture** - one you play with, built by the page's own script - has the
+  container but no picture in it. It is kept as a link note, `1608_link.url`, holding the page's address: it
+  keeps its number, archives draw a page saying where it is, and the [[Reader]] offers *Open link*. Nothing
+  else on the page is taken for the comic.
+- **Only where the container itself is gone** is the whole list of paths searched, and a path found that way
+  is used for that page only. It becomes the comic's path once the old one has found nothing three pages
+  running, which is the site changing its layout rather than one odd page.
+- **The same picture as the comic on 5 pages in a row** (code 11) stops the run: a menu drawn as a picture
+  below every comic, say, found by a path meant for another site. The message names the path that found it
+  and the pages already saved as it, to take out, and suggests `--check` on the page to find the right path.
+
 ## Filenames
 
 - **A page keeps one filename:** if the re-saved starting page lands under a new name, the newer wins and

@@ -73,3 +73,4 @@ dropped alongside waits for the next updater.
 | 8 | the next link runs backwards through pages already held ([details](Notes-and-Limits#next-links-that-go-the-wrong-way)) |
 | 9 | the site reuses image names between chapters; turn `prefix` on |
 | 10 | the next link skips pages the index lists, and no other path reaches the right one ([details](Notes-and-Limits#next-links-that-go-the-wrong-way)) |
+| 11 | the same picture was found as the comic on 5 pages in a row: a menu or banner every page shows, not the comic. The message names the path that found it and the pages already saved as it ([details](Notes-and-Limits#an-image-path-that-finds-the-wrong-picture)) |
