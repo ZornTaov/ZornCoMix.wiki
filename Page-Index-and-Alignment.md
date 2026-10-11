@@ -55,6 +55,27 @@ Then two checks:
 Alignment must **settle** before chaptering or renumbering. Pages missing from the folder are listed but
 block nothing; files that fit no page, and size conflicts, do block it.
 
+**Pages the folder lost** (deleted, or never saved because something else was saved in their place):
+`chapters.py refetch <folder> --missing` fetches every page the walk has and the folder doesn't, named as a
+scrape names them (`0191_lojban.png`), with the page as the referrer, and never writes over a file already
+here. `--dry-run` first lists them. Line the comic up again afterwards.
+
+## A page kept as a note
+
+A page whose comic isn't one picture (a game, a grid of separate animations) can be kept as a link note of
+its address instead, `0042_link.url`, which archives draw as a page saying where it is and the [[Reader]]
+opens:
+
+```sh
+python chapters.py note "D:/Comics/Uncompressed/MyComic" --url "https://example.com/comic/42/"
+```
+
+It is recorded as `notes` in the comic's metadata, so every scrape and walk keeps that page as one note from
+then on. If the walk counted it as several pages, its lines are folded into one and the pages after it
+counted on from there (the record as it was is kept beside it as `.before-note`). Then line the comic up and
+`refetch --missing` writes the note. `--forget` takes it back. A page whose comic area holds no picture at
+all is kept as a note without asking (see [Notes and Limits](Notes-and-Limits#an-image-path-that-finds-the-wrong-picture)).
+
 ## A page the comic's own links skip
 
 When the archive lists 501 pages and the next links visit 500, insert the missing one by hand:
