@@ -96,6 +96,19 @@ edited; a save is refused if the file changed since opening; every change is log
 
 ![Editing a comic chaptered from its archive page](images/web-edit.png)
 
+**Move to another folder** (folded away under Status) moves a comic, under its author for instance. Type
+or pick the folder, such as `Uncompressed/SomeAuthor` (the folders other comics sit in are offered), and
+press **See what would move**. **Move it** only becomes available after that. The comic keeps its name. The
+single archive or the folder of chapter archives moves to the matching place on the CBZs shelf
+(`CBZs/SomeAuthor/…`), and `cbz_path`, `output` and the recorded chapter folder are rewritten to match. The
+index stays in `config/index` under its old name, and the comic records that name so it is still found.
+An archive filed somewhere that doesn't match the pages is listed as staying where it is. The move is a
+queued job, so it never runs during a scrape. It only renames: a move that fails part way puts back
+everything it had done. It is refused if anything is already at the new place or the folder is inside
+another comic. Folders left empty, such as an old author's, are removed. The move shows under the comic's
+edits. A cover the [[Reader]] wrote beside the archive moves with it. The reader's next scan carries over
+where you were up to, the comic's reader settings and its chosen cover.
+
 **Chaptering a library comic:** set its **chapter list** to the archive page (walked once if there is no
 index; the single archive goes once every page is placed), or leave it blank to read chapters from the page
 addresses (`/comic/issue-4-page-7`), or blank with **Or cut every** N

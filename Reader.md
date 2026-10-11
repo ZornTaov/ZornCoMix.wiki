@@ -10,7 +10,9 @@ library are what you say a comic is, from its info page, and the covers you choo
   chapter read in `c001`, `c002`… order, or a folder of loose pages. Chapter labels (from each archive's
   `ComicInfo.xml`, or its file name) are the table of contents.
 - **Your place is the page, not its number.** Progress is kept by what the page is, so it stays put when a
-  comic is renumbered, a skipped page is put in before it, or it is cut into chapters.
+  comic is renumbered, a skipped page is put in before it, or it is cut into chapters. A comic moved with the
+  web page's *Move to another folder* keeps your place, its settings and its cover. One moved by hand starts
+  afresh, because nothing records where it came from.
 - **New pages, not unread issues.** The library has shelves for *New pages* (comics you had caught up on
   that have gained pages since; opening one starts at the first new page - and, for a series kept as one
   archive per hundred pages or per issue, the next archive once it arrives after you finished the last),
