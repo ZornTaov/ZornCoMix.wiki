@@ -33,9 +33,11 @@ library are what you say a comic is, from its info page, and the covers you choo
   Nothing is written while the library is being updated, or within five minutes of the scraper last
   touching that comic, and a change made over one the page never saw is refused.
 - **Covers are yours to choose.** *Cover…* in the reader's menu makes the page on screen the cover of the
-  comic, or of the folder, series or author it's in; *Set a cover picture…* on a ⋯ menu or the info page
-  uses a picture of your own, *Cover from a web address…* fetches one from its address once and keeps it
-  the same way, and *Reset the cover* goes back. A comic's cover is also saved beside its
+  comic, or of the folder, series or author it's in. *Edit…* on any ⋯ menu (or *Edit cover…* on the info
+  page) opens the cover dialog: upload a picture, fetch one from its web address, use a page of the comic by
+  number, **rotate** it a quarter turn at a time (a wide logo stands up to fill a card), or reset it. The
+  preview is the card's own shape. A rotated cover is made from the picture as it came, which the reader
+  keeps, so turning it back gives the original exactly. A comic's cover is also saved beside its
   archive as `<archive name>.png` (or `.jpg`, `.gif`, `.webp`: the picture's own kind, byte for byte, so a
   see-through PNG stays one), and a folder's as `cover.png` and so on in it, where other readers look for them;
   a comic kept only as loose pages, a series and an author keep theirs in the reader alone, since a picture
