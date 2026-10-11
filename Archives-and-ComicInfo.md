@@ -20,6 +20,12 @@ in a spread; a stand-in (below) is marked as not a story page. Sizes come from e
 carry over between ComicInfos, so a page is measured once. Chapter archives add the chapter name and a
 bookmark ([Packing](Chapters#packing)).
 
+What a reader can't work out - a proper title, the author, a summary, genre, tags - comes from the comic's
+`info` block in [`mirror_metadata.json`](Settings-and-Metadata#mirror_metadatajson). The next append or pack
+writes it into the archive; a chapter archive takes everything but the title and address, which stay the
+chapter's own. Editing `ComicInfo.xml` inside a scraped comic's archive by hand doesn't last: the next append
+rewrites it from the metadata.
+
 In a single archive the ComicInfo and metadata are the last two entries; an append rewrites them after the
 new pages, so every earlier byte stays put.
 
