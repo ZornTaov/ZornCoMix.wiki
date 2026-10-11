@@ -35,6 +35,10 @@ another part of the site.
   `<table id="chapter12_table">`); otherwise a 3,500-page comic reads as 3,500 chapters.
 - **Drawn headings** (`<img src="chapter12.png">`) are named by alt or filename, but only when named for a
   chapter, arc, volume, book, part, episode or season followed by a number (`partners.png` heads nothing).
+- **Banners** are recorded with each chapter as `image`, when the list shows one: the drawn heading
+  itself, a picture inside the heading beside its name, or a storyline's thumbnail just above its header.
+  A gallery of page thumbnails, or the site's logo in its title, is nobody's banner. `try` says how many
+  it found. Packing saves them as covers (below).
 - `--browser` loads a JavaScript-built archive page; `--shift` moves every boundary, for an archive that
   labels a chapter after its first page.
 
@@ -106,6 +110,15 @@ as Kavita, Komga and PerfectViewer read; the chapter count appears only once the
 changed chapters are rewritten, a stale ComicInfo alone is appended without rewriting pages, and new pages
 join the chapter still being published. `--replace` gives up the single archive only once **every page is in
 exactly one chapter archive at its on-disk size**, and turns the single archive off in settings.
+
+- **The shelf** is the one recorded in `chapters.folder` once a comic has been packed, so archives you move
+  by hand (fixing that folder in the metadata) stay where you put them. Packed the first time, a comic goes
+  in the shelf folder of its name, `My_Comic` counting as `My Comic`, rather than a folder nested inside it.
+- **Each chapter's banner** is saved beside its archive under the same name, `TheirComic - c001 - Chapter
+  1.png`, where readers (Komga, Kavita, the [[Reader]]) look for a book's cover. It is fetched with the
+  chapter list as the referring page, checked to be a picture, and never written over one already there,
+  so a cover you chose stays. `chapters.py covers <folder> --root ...` saves them for a comic already packed,
+  packing nothing; read the chapter list again with `--save` first, so the banners are recorded.
 
 ## Keeping chapters current
 
