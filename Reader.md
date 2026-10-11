@@ -94,7 +94,7 @@ takes its paths from the environment:
 | `READER_DATA_DIR` | An empty folder for the reader's progress, settings and covers |
 | `READER_PASSWORD` | Optional; asked for by the browser, any user name |
 | `READER_PORT` | Default 8082 |
-| `READER_SCAN_MINUTES` | How often the library is looked over; default 15 |
+| `READER_SCAN_MINUTES` | How often the library is looked over; default 15. A comic found missing from where the last scan saw it (moved or renamed) brings the next scan forward to a few seconds later |
 | `READER_USER` | Default `1001:100`, the library's owner |
 
 On a phone, *Add to home screen* opens it full screen like an app.
