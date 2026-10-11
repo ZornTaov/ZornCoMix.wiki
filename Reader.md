@@ -35,7 +35,8 @@ library are what you say a comic is, from its info page, and the covers you choo
 - **Covers are yours to choose.** *Cover…* in the reader's menu makes the page on screen the cover of the
   comic, or of the folder, series or author it's in; *Set a cover picture…* on a ⋯ menu or the info page
   uses a picture of your own, and *Reset the cover* goes back. A comic's cover is also saved beside its
-  archive as `<archive name>.jpg`, and a folder's as `cover.jpg` in it, where other readers look for them;
+  archive as `<archive name>.png` (or `.jpg`, `.gif`, `.webp`: the picture's own kind, byte for byte, so a
+  see-through PNG stays one), and a folder's as `cover.png` and so on in it, where other readers look for them;
   a comic kept only as loose pages, a series and an author keep theirs in the reader alone, since a picture
   in a folder of pages would be packed as a page. A picture already on the shelf under those names is used
   when nothing is chosen, and a reset takes the reader's own picture off the shelf again unless it has been
