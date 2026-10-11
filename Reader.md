@@ -1,7 +1,8 @@
 # Reader
 
 A web reader for the library, made to feel like a page-turning app: it runs in its own container, reads the
-library without ever writing to it, and remembers where you are in every comic across devices.
+library, and remembers where you are in every comic across devices. The only thing it ever writes into the
+library is what you say a comic is, from its info page.
 
 ## What it does differently
 
@@ -21,7 +22,16 @@ library without ever writing to it, and remembers where you are in every comic a
 - **Each comic has an info page**, from *About this comic* on its ⋯ or *Info* in the reader's menu: what its
   `ComicInfo.xml` says (series, writer, artist, year, genre, tags, summary), its addresses on the web (the
   comic's first page, where updates carry on from, a chapter's first page) to open or copy, where it is
-  kept in the library, and how its last update went.
+  kept in the library, and how its last update went. **Edit** changes its title, series, writer, artist,
+  year, genre, tags, web address and summary:
+  - for a comic the scraper keeps, into the `info` block of its
+    [`mirror_metadata.json`](Settings-and-Metadata#mirror_metadatajson), and its archives' `ComicInfo.xml` at
+    once. A box left empty keeps what the scraper works out, shown greyed;
+  - for an archive from elsewhere, into its own `ComicInfo.xml`. A box left empty is taken out, and
+    everything the page doesn't show (language, manga, and so on) is left as it was.
+
+  Nothing is written while the library is being updated, or within five minutes of the scraper last
+  touching that comic, and a change made over one the page never saw is refused.
 - **Folders are the library's own.** A folder holding only one comic, named after it (`CBZs/MyComic/MyComic.cbz`),
   is shown as that comic. Once anything else is put in that folder, beside it or in a folder below, it is a
   folder again, with the comic inside it alongside the rest.
@@ -64,7 +74,7 @@ takes its paths from the environment:
 
 | Variable | |
 | --- | --- |
-| `LIBRARY` | The library root (holding `CBZs/` and `Uncompressed/`), mounted read-only |
+| `LIBRARY` | The library root (holding `CBZs/` and `Uncompressed/`), mounted read-write so the info page can save; add `:ro` to the mount to keep it read-only |
 | `READER_DATA_DIR` | An empty folder for the reader's progress, settings and covers |
 | `READER_PASSWORD` | Optional; asked for by the browser, any user name |
 | `READER_PORT` | Default 8082 |
