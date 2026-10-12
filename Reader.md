@@ -50,7 +50,9 @@ library are what you say a comic is, from its info page, and the covers you choo
   changed since.
 - **Folders are the library's own.** A folder holding only one comic, named after it (`CBZs/MyComic/MyComic.cbz`),
   is shown as that comic. Once anything else is put in that folder, beside it or in a folder below, it is a
-  folder again, with the comic inside it alongside the rest.
+  folder again, with the comic inside it alongside the rest. The bar under a folder, series or author is how
+  far through everything in it you are, counted in pages, so a short extra read through moves it less than a
+  long comic does.
 - **It keeps up while the scraper works.** A comic is looked at as you open it, and an archive caught in
   the middle of an append is read as it was a moment before.
 - **Stand-in pages open the real thing:** the video plays, a link opens, a Flash file downloads.
