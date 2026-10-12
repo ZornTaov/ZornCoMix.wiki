@@ -9,6 +9,7 @@
 - [[Running Unattended]]
 - [[The Web Page]]
 - [[Docker]]
+- [[Scraper Plugins]]
 
 **Reading**
 - [[Reader]]

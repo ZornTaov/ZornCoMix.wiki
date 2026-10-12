@@ -26,6 +26,14 @@ writes it into the archive; a chapter archive takes everything but the title and
 chapter's own. Editing `ComicInfo.xml` inside a scraped comic's archive by hand doesn't last: the next append
 rewrites it from the metadata.
 
+A comic scraped through a [plugin](Scraper-Plugins) keeps the `ComicInfo.xml` its downloader wrote, with the
+chapter it came in (or with the comic), as `comicinfo` in the metadata. It often knows more: a chapter's
+real number, the publisher, the language, the reading direction (`Manga`). Everything it says is written into
+the archive in the schema's order. Where two sources say the same thing, the `info` block wins, then the
+downloader, then what is worked out here. Notes carry both, the downloader's first. Its `Pages`, `PageCount`
+and `Count` are never used: the pages are described from the archive itself, and `Count` waits for the
+comic to be marked ended.
+
 In a single archive the ComicInfo and metadata are the last two entries; an append rewrites them after the
 new pages, so every earlier byte stays put.
 

@@ -57,6 +57,10 @@ ones named in Settings:
   fetches the rest writes the parts. A row's own chapter list wins.
 - **Prime only:** save just the first page. A full scrape has no time limit; a stalled page still ends by
   itself and anything can be stopped.
+- **Scraper** (shown once a [plugin](Scraper-Plugins) is installed): another downloader to scrape these
+  comics with. The built-in options give way to the plugin's own settings, shared by every row; there is no
+  chapter list, since its chapters come from it. A plugin comic's Edit shows its plugin's settings in place
+  of the built-in scraper's, and the Library names its plugin beside it.
 
 Options apply to every row, so add comics needing different options in separate batches. A folder that is
 already a comic is refused.

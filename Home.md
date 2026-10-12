@@ -17,15 +17,16 @@ have, and be driven from a small [web page](The-Web-Page).
 | `update_comics.py` | Resumes every comic in a library from its metadata, on demand or on a schedule. |
 | `chapters.py` | Works out which file is which page and where chapters are; packs one `.cbz` per chapter. |
 | `adopt_comic.py` | Writes metadata for comics you already have, so they join without re-downloading. |
+| `run_plugin.py` | Runs a comic another downloader scrapes, through a [plugin](Scraper-Plugins), and takes in what it fetched. |
 | `web_ui.py`, `web_page/` | The optional web page `update_comics.py --web` serves. |
 | `comiclib/` | Shared code; not run directly, but must sit beside the scripts. |
 | `reader/` | A separate web reader for the library, with its own image ([[Reader]]). |
-| `config/` | `ComicScraper.json` (settings), `element_paths.json` (extra XPaths), `index/` (page records). |
+| `config/` | `ComicScraper.json` (settings), `element_paths.json` (extra XPaths), `index/` (page records), `plugins/` ([[Scraper Plugins]]). |
 
 ## Pages
 
 - **Getting started:** [[Installation and Quick Start]] · [[Library Layout]] · [[Adopting Comics]]
-- **Running it:** [[Running Unattended]] · [[The Web Page]] · [[Docker]]
+- **Running it:** [[Running Unattended]] · [[The Web Page]] · [[Docker]] · [[Scraper Plugins]]
 - **Reading:** [[Reader]], a web reader for the library in its own container
 - **Archives and chapters:** [[Archives and ComicInfo]] · [[Page Index and Alignment]] · [[Chapters]]
 - **Reference:** [[Settings and Metadata]] · [[Element Paths]] · [[Notes and Limits]] · [[Contributing]]
