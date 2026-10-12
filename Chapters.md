@@ -111,6 +111,18 @@ changed chapters are rewritten, a stale ComicInfo alone is appended without rewr
 join the chapter still being published. `--replace` gives up the single archive only once **every page is in
 exactly one chapter archive at its on-disk size**, and turns the single archive off in settings.
 
+- **The number in the name**, `c001`, and the ComicInfo `Number` are the chapter's own number, read from
+  its label:
+  - It is the number after Chapter, Ch., Episode, Issue, Book, Arc, Story or `#`, or the number a label opens
+    with (`12. Off to the Movies`). So a comic kept from Chapter 391 has `c391`, and `Ch. 10.5` is `c010.5`.
+  - A chapter whose label has no number takes a half step after the one before it: an intermission after
+    12 is `c012.5` (a second in a row is 12.6), and a prologue ahead of Chapter 1 is `c000`.
+  - **The comic keeps plain places 1, 2, 3 instead** when its labels do not number it in order. That covers
+    titles only, numbers that go back, "Part 3" counted afresh for each story, and a comic cut every so many
+    pages.
+  - Packing **renames** an archive still named by its place to its number, with the cover beside it, rather
+    than writing it again. It records the rename so the [[Reader]] keeps where you were in that chapter.
+  - Use `chapters.py comicinfo <library> --dry-run` to list what a library would rename.
 - **The shelf** is the one recorded in `chapters.folder` once a comic has been packed, so archives you move
   by hand (fixing that folder in the metadata) stay where you put them. Packed the first time, a comic goes
   in the shelf folder of its name, `My_Comic` counting as `My Comic`, rather than a folder nested inside it.

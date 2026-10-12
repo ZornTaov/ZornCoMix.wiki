@@ -17,8 +17,9 @@ Every archive (single, per chapter, repacked or adopted) carries a `ComicInfo.xm
 [v2.1 draft schema](https://github.com/anansi-project/comicinfo/): series, title, source site, page count,
 and each page's size in bytes and pixels. A page much wider than tall is marked a double page, shown alone
 in a spread; a stand-in (below) is marked as not a story page. Sizes come from each file's first bytes and
-carry over between ComicInfos, so a page is measured once. Chapter archives add the chapter name and a
-bookmark ([Packing](Chapters#packing)).
+carry over between ComicInfos, so a page is measured once. Chapter archives add the chapter name, a
+bookmark, and the chapter's own number as `Number`: 391 for Chapter 391, 12.5 for an intermission after
+chapter 12 ([Packing](Chapters#packing)).
 
 What a reader can't work out - a proper title, the author, a summary, genre, tags - comes from the comic's
 `info` block in [`mirror_metadata.json`](Settings-and-Metadata#mirror_metadatajson). The next append or pack
