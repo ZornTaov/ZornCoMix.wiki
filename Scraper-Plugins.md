@@ -134,6 +134,28 @@ behind. The next run takes in whatever of it is whole, and drops an archive that
 Plugin comics are never walked or aligned: their page numbers say which file is which. The safety checks
 `mirror_base` makes (exits 8 to 11) do not apply, because the plugin's program decides the order.
 
+## What a plugin's program has to do
+
+A plugin works best with a program that does three things:
+
+- **It writes where it is run, or where it is told.** The program is run in the comic's staging folder, and
+  only what lands there is taken in. A program that writes beside itself needs an option naming the
+  folder, passed as `{staging}`.
+- **It uses the container's browser if it drives one.** It should take the browser and driver from
+  `MIRROR_BROWSER_BINARY` and `MIRROR_DRIVER_BINARY` when those are set. Otherwise Selenium goes looking
+  for a Chrome of its own.
+- **It exits non-zero when it fails.** A program that always exits 0 makes a broken run look like one with
+  nothing new.
+
+If you wrote the program, change it. If you can't, the plugin's `plugin.py` can make up the difference:
+
+- Its `build_command` can run a small script of the plugin's own in place of the program.
+- That script imports the program, points its output folder at the working folder, and swaps in a browser
+  setup that uses the variables above.
+- It then calls the program's `main()` and exits with a code that reflects what happened.
+
+This depends on the program's internals, so recheck it whenever the program's submodule is updated.
+
 ## Installing a plugin's program
 
 Not settled yet. For now, a plugin's program has to run with what the image already has: Python 3.12, with
