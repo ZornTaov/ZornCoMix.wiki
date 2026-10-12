@@ -39,6 +39,15 @@ another part of the site.
   itself, a picture inside the heading beside its name, or a storyline's thumbnail just above its header.
   A gallery of page thumbnails, or the site's logo in its title, is nobody's banner. `try` says how many
   it found. Packing saves them as covers (below).
+- **Shortcuts are not chapters.** Once the archive has listed its chapters in order, a later link that points
+  back into them, such as a "favourite moments" or gallery section below the list, starts nothing. Its page
+  stays in the chapter it was published in.
+- **Only pages are read.** A heading whose one link leads to a page of its own (a chapter's page listing)
+  has that page read for where the chapter starts. Some things are never fetched for this:
+  - links to files (pictures, zips, pdfs, videos), and anything that isn't HTML;
+  - anything over 8 MB.
+
+  A page several headings share is read only once. Each one read is named in the output as it goes.
 - `--browser` loads a JavaScript-built archive page; `--shift` moves every boundary, for an archive that
   labels a chapter after its first page.
 
