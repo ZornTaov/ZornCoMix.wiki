@@ -72,6 +72,7 @@ Not flags on purpose, so they never get baked into a comic's saved command.
 | `MIRROR_PAGE_TIMEOUT` | Seconds a page may load; default 60. Selenium has no limit, so without it one page can stall the queue. |
 | `MIRROR_BROWSER_IMAGES` | `1` lets the browser load images. Off, since images are fetched with `requests`; for debugging only. |
 | `MIRROR_WEB_PASSWORD` | Password for [[The Web Page]]. |
+| `MIRROR_ALLOW_PLUGIN_INSTALLS` | `yes` lets the web page install, update and remove [[Scraper Plugins]] without a password. With a password set, it is not needed. |
 | `MIRROR_CONFIG`, `MIRROR_ELEMENTS` | The settings folder and element-path file; see [[Settings and Metadata]]. |
 | `MIRROR_LOGS` | Where each comic's output from an update is kept; default `logs/` beside the settings folder, `/app/logs` in the container. Without the scripts mounted, uncomment the compose file's `/app/logs` volume to keep the logs across a recreate. |
 

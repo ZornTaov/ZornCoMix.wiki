@@ -10,7 +10,8 @@ what the page or an `update-now` file asks.
 
 **Security:** no login unless `MIRROR_WEB_PASSWORD` is set (any username). Otherwise anyone reaching the
 port can start scrapes, so keep it off the internet. Actions accept only JSON, so other sites cannot
-trigger them.
+trigger them. Installing a plugin runs its code, so the **Plugins** dialog installs only behind a password,
+unless `MIRROR_ALLOW_PLUGIN_INSTALLS=yes` is set (see [[Scraper Plugins]]).
 
 ## Watching
 

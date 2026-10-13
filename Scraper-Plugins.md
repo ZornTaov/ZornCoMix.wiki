@@ -7,8 +7,9 @@ the schedule, and [[The Web Page]].
 
 ## Where plugins live
 
-Each plugin is a folder in the config folder's `plugins/` (`config/plugins/<name>/`), and usually a git
-repository of its own. The folder's name is how a comic names its plugin.
+Each plugin is a folder in the config folder's `plugins/` (`config/plugins/<id>/`), and usually a git
+repository of its own. The folder is named by the `id` in its `plugin.json`, and that name is how a comic
+names its plugin.
 
 ```text
 config/plugins/<name>/
@@ -19,9 +20,29 @@ config/plugins/<name>/
   tool/           optional: the program itself, usually a git submodule of its own repository
 ```
 
-The container needs no git: clone a plugin with `git clone --recurse-submodules` on the machine that holds
-the config folder, and the container sees it checked out. A newly added plugin shows up on the web page
-without a restart.
+### Installing one
+
+On [[The Web Page]], **Plugins** (beside Settings, on Add comics) lists the plugins, with **Update** and
+**Remove** for each. **Install from** takes a plugin repository's git address, and optionally a branch or
+tag. Each action is a job in the queue, and git's and pip's output goes to the log.
+
+- **Install** clones the repository with its submodules, checks its `plugin.json`, names its folder by its
+  `id`, and installs the Python packages it asks for. A repository that is not a usable plugin leaves
+  nothing behind.
+- **Update** pulls the branch it follows and its submodules, then installs its packages again if what it
+  asks for has changed. A plugin installed at a tag stays at that tag; install it again to move it.
+- **Remove** is refused while any comic still uses the plugin.
+
+Installing runs whatever the repository holds, so the page offers it only when `MIRROR_WEB_PASSWORD` is
+set. To allow it on a page with no password, set `MIRROR_ALLOW_PLUGIN_INSTALLS=yes` in the container's
+environment. The page itself cannot switch this on.
+
+From a shell: `run_plugin.py --install <git address> [--ref <branch or tag>]` and
+`run_plugin.py --update <id>`.
+
+A plugin can also be put in by hand: clone it (`git clone --recurse-submodules`) or copy its folder into
+`config/plugins/`. A plugin put in by hand shows up without a restart, but it cannot be updated from the page
+unless it is a git clone.
 
 `examples/plugins/example/` in this repository is a complete plugin to copy from. Its program draws a
 made-up series rather than fetching one, so it can be tried with nothing downloaded: copy the folder into
@@ -31,6 +52,7 @@ made-up series rather than fetching one, so it can be tried with nothing downloa
 
 ```json
 {
+  "id": "example",
   "name": "Example",
   "version": 1,
   "about": "One line shown beside the Scraper picker.",
@@ -43,6 +65,13 @@ made-up series rather than fetching one, so it can be tried with nothing downloa
 }
 ```
 
+- **`id`** names the plugin's folder, and so the plugin every comic that uses it names. It is letters,
+  digits, `.`, `_` and `-`, and it never changes once comics use it. Installing from a repository needs
+  one. A plugin whose folder has another name is refused, with a message saying to rename the folder.
+- **`install`** is the Python packages its program needs beyond what the image has: `"pip"` lists them
+  and `"requirements"` names a requirements file inside the plugin, either or both (see below).
+- **`needs`** lists the other programs it runs, such as `["ffmpeg"]`. These are only checked: a plugin
+  needing one the image lacks has its runs fail with a message naming it.
 - **`output`** says what the program leaves in the folder it is run in:
   - `pages`: pictures, possibly in subfolders.
   - `chapter-folders`: a folder of pictures per chapter, named for the chapter.
@@ -52,7 +81,8 @@ made-up series rather than fetching one, so it can be tried with nothing downloa
   field is required unless it says otherwise. Its value is the comic's address (`settings.url`), the one
   the library shows.
 - **`command`** is the program and its arguments, run in the comic's staging folder. Placeholders:
-  - `{python}` is the updater's own Python.
+  - `{python}` is the Python to run it with: the plugin's own if it has an `install`, otherwise the
+    updater's.
   - `{plugin}` is the plugin's folder, and `{tool}` is its `tool/` folder.
   - `{staging}` is where the program is run.
   - Any field's `{key}`.
@@ -156,8 +186,31 @@ If you wrote the program, change it. If you can't, the plugin's `plugin.py` can 
 
 This depends on the program's internals, so recheck it whenever the program's submodule is updated.
 
-## Installing a plugin's program
+## What a plugin's program runs with
 
-Not settled yet. For now, a plugin's program has to run with what the image already has: Python 3.12, with
-selenium, requests, and Chromium and its chromedriver (named by `MIRROR_BROWSER_BINARY` and
-`MIRROR_DRIVER_BINARY`).
+The image has Python 3.12 with selenium and requests, plus Chromium and its chromedriver (named by
+`MIRROR_BROWSER_BINARY` and `MIRROR_DRIVER_BINARY`). A program that needs nothing more runs with that, and
+its plugin needs no `install`.
+
+A program that needs more Python packages names them in `install`:
+
+```json
+"install": {"requirements": "tool/requirements.txt", "pip": ["somepackage>=1.2"]}
+```
+
+They are installed into a virtual environment in the plugin's own folder, `.venv/`. It is made with
+`--system-site-packages`, so the image's selenium and requests are still seen. The command is run with that
+environment's Python: `{python}`, or a `plugin.py` command that starts with `sys.executable`, which is
+swapped for it.
+
+- **When:** on install and update, and before any run that finds it missing or out of date. Pip's output
+  goes to that run's log.
+- **A new image:** the environment is in the config folder, so it is kept. If the new image brings a newer
+  Python, which a virtual environment cannot outlive, the next run installs the packages again and says
+  why.
+- **Failure:** if they cannot be installed, the run fails (exit 12) with pip's output in its log, and the
+  next run tries again.
+
+Programs other than Python packages, such as ffmpeg, cannot be installed this way: the container does not
+run as root, and anything installed with apt would be lost with the image. Name them in `needs` so a
+missing one is reported clearly.
