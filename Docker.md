@@ -27,9 +27,12 @@ docker compose up -d
 
 | Tag | What it is |
 | --- | --- |
-| `:latest` | The newest build of `main`. What the compose file uses. |
-| `:sha-<commit>` | One particular build, for pinning to one that worked should a newer one misbehave. |
-| `:1.2.3`, `:1.2` | A tagged release, when there is one. |
+| `:latest` | The newest release. What the compose file uses. |
+| `:1.2.0`, `:1.2`, `:1` | A release, or the newest within that minor or major version: pin one to stay put, should a newer one misbehave. |
+| `:nightly` | `main` as of last night, rebuilt only on a night it changed: what is coming in the next release, before it is released. |
+| `:sha-<commit>` | One particular nightly. |
+
+The updater and the [[Reader]] are released together and share a version number.
 
 ## Building it yourself
 
