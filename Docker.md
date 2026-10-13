@@ -55,7 +55,7 @@ Every line to change is marked `CHANGE ME` in
 | --- | --- |
 | `volumes` | Your library as `/library`, and a settings folder as `/app/config` (holds `ComicScraper.json`, element paths, `index/`; without it they are lost when the container is recreated). The left-hand paths are wherever those folders are on your host. |
 | `TZ` | **Required**, or the schedule runs on UTC. |
-| `user` | The library folder's owner (`ls -n` on the host), so pages are not owned by root. |
+| `user` | The library folder's owner (`ls -n` on the host), so pages are not owned by root. The library and every folder mounted into the container must be writable by this user on the host: a folder `docker` made for a missing path belongs to root, so `chown` it to match. |
 | `ports` | The web page's port; change the left number to serve it on another. |
 | `command` | Schedule and jobs; see [[Running Unattended]]. Keep `restart: unless-stopped` for [restart files](Running-Unattended#restarting-without-reaching-the-container). |
 
@@ -73,7 +73,7 @@ Not flags on purpose, so they never get baked into a comic's saved command.
 | `MIRROR_BROWSER_IMAGES` | `1` lets the browser load images. Off, since images are fetched with `requests`; for debugging only. |
 | `MIRROR_WEB_PASSWORD` | Password for [[The Web Page]]. |
 | `MIRROR_CONFIG`, `MIRROR_ELEMENTS` | The settings folder and element-path file; see [[Settings and Metadata]]. |
-| `MIRROR_LOGS` | Where each comic's output from an update is kept; default `logs/` beside the settings folder. In an image without the scripts mounted, point it at a mounted folder to keep the logs across a recreate. |
+| `MIRROR_LOGS` | Where each comic's output from an update is kept; default `logs/` beside the settings folder, `/app/logs` in the container. Without the scripts mounted, uncomment the compose file's `/app/logs` volume to keep the logs across a recreate. |
 
 ## Changing the scripts without rebuilding
 
