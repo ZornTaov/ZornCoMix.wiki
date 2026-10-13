@@ -15,8 +15,9 @@ trigger them.
 ## Watching
 
 - **Running now:** each comic in the current job, pages gained, time taken, its scraper's last line.
-  After a chaptered comic's scrape, its chapter steps show there too as they go: the pages lined up, the
-  chapter list read again, the archives written. The log says when each starts and how long it took.
+  After a chaptered comic's scrape - an update's, or a new comic's added with a chapter list or a size to
+  cut it at - its chapter steps show there too as they go: the pages lined up, the chapter list read
+  again, the archives written. The log says when each starts and how long it took.
   **Stop** kills the job; saved pages are kept and the metadata resumes from there.
 - **Queued:** waiting jobs, each removable. The page, the schedule and `update-now` all share this one
   queue, so runs never collide.
