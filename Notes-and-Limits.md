@@ -25,6 +25,13 @@ What will not work, the site quirks the scraper handles, and what it leaves to y
 - **Next is the page's own address plus `#`** (`?comic=500#`, `?comic=500#comic`): the same page, so caught
   up, and not recorded by a walk, as long as it **shows the same image** for a few seconds. A JavaScript
   comic routing by fragment (`#/page/41` to `#/page/42`) draws a new image and is followed.
+- **Before calling it caught up because next stays put,** every other known next path that points at
+  something else on the page is pressed, and the first to reach a page whose picture the comic does not hold
+  is used from then on. A newest page can carry a teaser for the page to come, linked to itself, which a
+  loose next path takes for the next button; without this, a comic that remembered it sat on that page
+  while new ones came out. A path that leads to a page already held, or back to the start, is not taken. A
+  walk does the same. And a run ending on its newest page remembers the path that last went somewhere new,
+  not whatever it pressed on that last page.
 - **A scrape never decides a comic has ended.** `ended` is yours, set in the adopt report, the web page or
   the metadata, and carried through untouched. `state.completed` only means that run reached the latest page.
 
