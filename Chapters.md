@@ -145,7 +145,12 @@ exactly one chapter archive at its on-disk size**, and turns the single archive 
 
 - A scrape adds each saved page to the index, so a chaptered comic never needs re-walking.
 - After gaining pages, the updater aligns them and rewrites the chapter archives (in practice, the current
-  one). Off: `pack_chapters: false` or `--no-pack-chapters`; `chapters.py pack` catches up later.
+  one), however the scrape ended short of being stopped by hand. A comic in chapters that has never been
+  packed - set to be cut once it had caught up, say - is packed by the next update even when it finds
+  nothing new. Off: `pack_chapters: false` or `--no-pack-chapters`; `chapters.py pack` catches up later.
+- A comic added with a chapter list or cut every so many pages is packed straight after its first scrape,
+  as part of the same job, even if that scrape failed on its last page. The [[Reader]] shows the new
+  archives after its next scan, within 15 minutes.
 - It then re-reads the remembered chapter list (off: `refresh_chapters: false` or `--no-refresh-chapters`).
   New chapters at the end are taken; a change moving an archived chapter is reported, and taken with
   `chapters.py chapters <folder> --save --force` once you have looked.
