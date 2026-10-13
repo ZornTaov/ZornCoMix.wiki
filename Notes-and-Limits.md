@@ -59,7 +59,10 @@ A comic remembers the image path that found its pages. On a page where that path
   else on the page is taken for the comic.
 - **Only where the container itself is gone** is the whole list of paths searched, and a path found that way
   is used for that page only. It becomes the comic's path once the old one has found nothing three pages
-  running, which is the site changing its layout rather than one odd page.
+  running, which is the site changing its layout rather than one odd page. A picture such a path finds that
+  the page before also showed, anywhere on it, is the site's own - a logo, an ad - and is left out. So a newest
+  page that is a teaser locked for subscribers, with nothing on it but the site's header, saves nothing: the
+  comic has caught up for now, and the next run carries on from the last real page.
 - **The same picture as the comic on 5 pages in a row** (code 11) stops the run: a menu drawn as a picture
   below every comic, say, found by a path meant for another site. The message names the path that found it
   and the pages already saved as it, to take out, and suggests `--check` on the page to find the right path.
