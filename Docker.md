@@ -2,30 +2,62 @@
 
 Running the updater in a container, its environment variables, and running edited scripts without rebuilding.
 
-The image pins Chromium and a matching ChromeDriver together and carries the scripts, so it needs only your
-library and a settings folder mounted.
+The image, `ghcr.io/zorntaov/comics-updater`, is built from the repository and published to the GitHub
+container registry for amd64 and arm64. It pins Chromium and a matching ChromeDriver together and carries
+the scripts, so it needs only your library and a settings folder mounted - nothing to clone or build. It runs
+the same on any Docker host - a NAS, a Linux server, Docker Desktop - and the compose file,
+[`docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/docker-compose.yml), works
+with `docker compose` or with any GUI that takes a compose file (Container Station, Portainer, Unraid's
+compose plugin and the like).
+
+Download [`docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/docker-compose.yml),
+edit it as below, and beside it:
 
 ```sh
-docker build -t comics-updater:1.0 .
 docker compose up -d
 docker compose logs -f
 ```
 
-The build is separate, and `docker-compose.yml` has no `build:` key, because QNAP Container Station tries
-to build from a context it lacks and leaves a useless second image.
+## Updating
+
+```sh
+docker compose pull
+docker compose up -d
+```
+
+| Tag | What it is |
+| --- | --- |
+| `:latest` | The newest build of `main`. What the compose file uses. |
+| `:sha-<commit>` | One particular build, for pinning to one that worked should a newer one misbehave. |
+| `:1.2.3`, `:1.2` | A tagged release, when there is one. |
+
+## Building it yourself
+
+To run your own changes in an image, rather than [mounting them](#changing-the-scripts-without-rebuilding),
+build from a clone of the repository and put your tag in the compose file's `image:`:
+
+```sh
+docker build -t comics-updater:local .
+```
+
+The compose file has no `build:` key on purpose: some compose GUIs try to build from a context they do not
+have and leave a useless second image.
 
 ## Before the first run: edit `docker-compose.yml`
 
+Every line to change is marked `CHANGE ME` in
+[the file](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/docker-compose.yml).
+
 | Setting | What to set |
 | --- | --- |
-| `volumes` | Your library as `/library`, and a settings folder as `/app/config` (holds `ComicScraper.json`, element paths, `index/`; without it they are lost when the container is recreated). |
+| `volumes` | Your library as `/library`, and a settings folder as `/app/config` (holds `ComicScraper.json`, element paths, `index/`; without it they are lost when the container is recreated). The left-hand paths are wherever those folders are on your host. |
 | `TZ` | **Required**, or the schedule runs on UTC. |
-| `user` | The library folder's owner (`ls -n`), so pages are not owned by root. |
+| `user` | The library folder's owner (`ls -n` on the host), so pages are not owned by root. |
+| `ports` | The web page's port; change the left number to serve it on another. |
 | `command` | Schedule and jobs; see [[Running Unattended]]. Keep `restart: unless-stopped` for [restart files](Running-Unattended#restarting-without-reaching-the-container). |
 
-On QNAP, set memory limits in Container Station's Advanced Settings (it rejects `mem_limit`). A build failing
-on a home-directory permission error: `HOME=/tmp DOCKER_CONFIG=/tmp/.docker docker build ...`. Rebuilding an
-existing tag leaves `<none>` images; `docker image prune` clears them.
+A memory limit is optional; one headless Chromium is a few hundred MB per job, so 4 GB is headroom rather than
+a target. Pulling or building over an existing tag leaves `<none>` images; `docker image prune` clears them.
 
 ## Environment variables
 
@@ -42,21 +74,34 @@ Not flags on purpose, so they never get baked into a comic's saved command.
 
 ## Changing the scripts without rebuilding
 
-Uncomment the compose file's last volume to run the scripts from the share instead of the image:
+Uncomment the compose file's last volume to run the scripts from a folder on the host instead of the image:
 
 ```yaml
-      - /share/Container/ComicScraper:/app
+      - /path/to/ComicScraper:/app
 ```
 
-The mount replaces `/app`, so the folder must hold the five `.py` scripts, `web_page/`, `comiclib/` and a
-writable `config/` (drop the separate settings volume). **An empty or missing folder mounts an empty `/app`
-and nothing starts**; check before switching. To go back, comment it out and restore the settings volume.
+The mount replaces `/app`, so the folder must hold the six `.py` scripts (`mirror_base`, `chapters`,
+`update_comics`, `adopt_comic`, `web_ui`, `run_plugin`), `web_page/`, `comiclib/` and a writable `config/`
+(drop the separate settings volume). **An empty or missing folder mounts an empty `/app` and nothing
+starts**; check before switching. To go back, comment it out and restore the settings volume.
 
 | Changed | Needs |
 | --- | --- |
-| `mirror_base.py`, `chapters.py`, `adopt_comic.py` | Nothing; each run starts them afresh, so even a run in progress picks up the change for comics not reached yet. |
+| `mirror_base.py`, `chapters.py`, `adopt_comic.py`, `run_plugin.py` | Nothing; each run starts them afresh, so even a run in progress picks up the change for comics not reached yet. |
 | `web_page/`, settings, element paths, a newly adopted comic | Nothing; read on each page load or each run. |
-| `update_comics.py`, `web_ui.py`, `comiclib/` | A container restart (Container Station's button, or a `restart.txt` in the library root). |
+| `update_comics.py`, `web_ui.py`, `comiclib/` | A container restart (`docker compose restart`, your GUI's restart button, or a `restart.txt` in the library root). |
 
-The image then only carries Python, Chromium and ChromeDriver, and needs rebuilding only when those or
+The image then only carries Python, Chromium and ChromeDriver, and needs pulling again only when those or
 `requirements.txt` change.
+
+## Notes for particular hosts
+
+**QNAP Container Station.** Create the container under Applications from the compose file, or run
+`docker compose up -d` over ssh. Library paths are under `/share/...` (for example `/share/Media/Comics`).
+Container Station rejects `mem_limit` in the compose file; set memory in the container's Advanced Settings
+instead. Building there yourself and failing on a home-directory permission error over ssh:
+`HOME=/tmp DOCKER_CONFIG=/tmp/.docker docker build ...`.
+
+**Docker Desktop (Windows, macOS).** Mount host folders by their full path (`C:/Comics:/library` or
+`/Users/you/Comics:/library`). `user` can be left out, since files written to a Windows or macOS folder
+take the host user's ownership regardless.

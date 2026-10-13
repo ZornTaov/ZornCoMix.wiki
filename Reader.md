@@ -81,14 +81,17 @@ turn is instant. Volume keys cannot turn pages in a browser; a page-turner or ke
 
 ## Running it
 
-Build the image from the repo root (the web page is built inside it, so only Docker is needed):
+The image, `ghcr.io/zorntaov/comic-reader`, is published from the repository the way the updater's is
+(see [[Docker]] for the tags and updating), so running it needs only
+[`reader/docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/reader/docker-compose.yml)
+and `docker compose up -d` beside it. To build your own instead, from the repo root (the web page is built
+inside it, so only Docker is needed), and put its tag in the compose file's `image:`:
 
 ```sh
-docker build -f reader/Dockerfile -t comic-reader:0.1 .
+docker build -f reader/Dockerfile -t comic-reader:local .
 ```
 
-[`reader/docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/reader/docker-compose.yml)
-takes its paths from the environment:
+The compose file takes its paths from the environment:
 
 | Variable | |
 | --- | --- |
