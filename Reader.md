@@ -101,6 +101,12 @@ The compose file takes its paths from the environment:
 | `READER_PORT` | Default 8082 |
 | `READER_SCAN_MINUTES` | How often the library is looked over; default 15. A comic found missing from where the last scan saw it (moved or renamed) brings the next scan forward to a few seconds later |
 | `READER_USER` | Default `1001:100`, the library's owner |
+| `READER_LOG_LEVEL` | Default `warning`. `info` adds the server's own lines, every request among them; for chasing a fault |
+
+The container's log (`docker compose logs -f`) says how the reader started - port, library, data folder,
+whether there is a password - and what the first scan found, then a line whenever a scan finds a different
+number of comics. A first scan that finds none says so, with what to check: usually the library mounted at
+the wrong path, or a `READER_USER` that cannot read it.
 
 On a phone, *Add to home screen* opens it full screen like an app.
 
