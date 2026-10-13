@@ -25,6 +25,11 @@ trigger them.
 
 - **Log:** live output; lost on restart. **Recent:** the last week's jobs, restarts included, kept in
   `config/recent.json`.
+- **A comic's own log:** the log above is the updater's summary, one line per comic. Everything the comic
+  itself said - the scraper's or a plugin's program's every line, then its chapter steps - is kept a file
+  per run in `logs/` beside the config folder (`/app/logs` in the container), for a week. The **log** link
+  beside a comic in Running now and Recent opens that run as text, and a run still going shows what it has
+  said so far. A progress bar is kept once, as it was last drawn.
 
   ![The log, following a page check and a scrape](images/web-log.png)
   ![Recent: a batch of new comics with one failure, a prime, two checks, a stopped scrape](images/web-recent.png)
@@ -96,7 +101,8 @@ and the card says so. Uploads wait in `.uploads` at the library root until put i
 ## Edit
 
 **Edit** shows a comic's settings (next start page, page number, archive path, scrape options, ended)
-beside pages held, last file saved, where and why the last run stopped, and recent runs. Point a comic
+beside pages held, last file saved, where and why the last run stopped, and recent runs - with a link to
+each of the week's updates of it in full, those that found nothing new included. Point a comic
 stuck on a broken page at the next one and press **Save and update now**. A comic being scraped cannot be
 edited; a save is refused if the file changed since opening; every change is logged in `history.edits`.
 

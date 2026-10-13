@@ -38,6 +38,7 @@ Not flags on purpose, so they never get baked into a comic's saved command.
 | `MIRROR_BROWSER_IMAGES` | `1` lets the browser load images. Off, since images are fetched with `requests`; for debugging only. |
 | `MIRROR_WEB_PASSWORD` | Password for [[The Web Page]]. |
 | `MIRROR_CONFIG`, `MIRROR_ELEMENTS` | The settings folder and element-path file; see [[Settings and Metadata]]. |
+| `MIRROR_LOGS` | Where each comic's output from an update is kept; default `logs/` beside the settings folder. In an image without the scripts mounted, point it at a mounted folder to keep the logs across a recreate. |
 
 ## Changing the scripts without rebuilding
 
