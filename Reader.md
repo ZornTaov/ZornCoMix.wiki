@@ -18,6 +18,14 @@ library are what you say a comic is, from its info page, and the covers you choo
   archive per hundred pages or per issue, the next archive once it arrives after you finished the last),
   *Continue reading*, *Not
   started*, *Caught up* and *Ended*. A comic is only "ended" when you mark it so in the scraper.
+- **Random**, beside *Refresh*, picks something to read for you, from wherever you are: the whole library
+  at the top, or only the folder, series or author you're in. Each folder there has the same chance first,
+  then a comic or series inside it, so a folder of forty one-shots doesn't crowd out everything else. A
+  series opens at its first part you haven't read through, counted from its start (a series whose latest
+  chapter you read before its first still starts at the first); one read part way opens where you left
+  it. Nothing read through is picked. A random pick is only on trial: your place in it is kept once
+  you've seen five of its pages or reached its last one, so one you open and put down never shows under
+  *Continue reading*.
 - **The ⋯ on a cover** reads a comic from the start or marks it read or unread. Inside a folder or series it
   can also mark it *read up to here*, everything before it on that shelf included, for catching up on a
   comic started somewhere else. On a folder, series or author it marks everything in it at once.
