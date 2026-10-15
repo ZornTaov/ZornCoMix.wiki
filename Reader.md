@@ -83,7 +83,10 @@ A chapter jump stays inside the comic where its chapters are in one archive, and
 previous archive where each chapter (or each numbered part of a series) is its own. Back goes to the start
 of the chapter you are in first, and only from there to the one before.
 
-Settings are kept on the server, for every comic or for one comic, so a phone and a tablet read alike.
+Settings are kept on the server, so a phone and a tablet read alike: for every comic, for one comic, or -
+where each chapter is its own archive, as with a comic another program scraped - for **this series**, every
+chapter of it at once. A chapter's own settings win over its series', and the series' over every comic's;
+a change made for the series takes the same setting off the chapter you are in, so it shows straight away.
 Pages around the one shown are fetched and decoded ahead, and a page once seen is cached for good, so a
 turn is instant. Volume keys cannot turn pages in a browser; a page-turner or keyboard can.
 
