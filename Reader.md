@@ -119,7 +119,102 @@ whether there is a password - and what the first scan found, then a line wheneve
 number of comics. A first scan that finds none says so, with what to check: usually the library mounted at
 the wrong path, or a `READER_USER` that cannot read it.
 
-On a phone, *Add to home screen* opens it full screen like an app.
+## Installing on a phone or computer
+
+The reader is an installable web app (PWA), not an App Store or Play Store download. One web manifest
+serves Android and desktop browsers; Apple home-screen icons and metadata support iPhone and iPad.
+It opens full screen where the platform supports it, with its own icon and no browser address bar.
+The library and reading progress are still kept by your reader server, not copied into a separate app.
+
+Use a reader build containing the current install assets. While
+[PR #1](https://github.com/ZornTaov/ZC-ComicUpdater/pull/1) is open, its test image is
+`ghcr.io/zorntaov/comic-reader:pr-1`; see [testing a pull request](Docker#testing-a-pull-request) for how
+to pull and recreate the container. This tag moves as the PR is updated and is removed on close/merge;
+afterward use a nightly or release that contains the changes, rather than a removed PR tag.
+
+**Open the reader over HTTPS before installing it.** Put a TLS reverse proxy in front of the reader's
+port, using a certificate the device trusts. A plain `http://` address on a LAN is enough for reading in
+a browser, but does not qualify for normal PWA installation. `http://localhost` and loopback addresses
+are exceptions for local development on that same device, not a way to install from another computer's
+LAN address. Keep the reader at the root of its own origin, not under a path such as `/reader/`.
+
+### Android: install and open full screen
+
+1. Open the reader's HTTPS address in **Chrome** or **Edge** in a normal browser tab and sign in if
+   prompted. Do not use a private/incognito tab or another app's embedded browser.
+2. Open the browser's **⋮ menu** and choose **Install app** or **Add to home screen**. If a submenu offers
+   **Install** and **Create shortcut**, choose **Install**, then confirm. The wording varies by browser
+   and Android version; a plain shortcut that opens a browser tab is not the installed app experience.
+3. Leave the browser and launch **Comic Reader / Comics** from the new home-screen or app-drawer icon.
+   The installed reader requests fullscreen mode and opens without the browser's address and tab bars.
+   Opening the address in a normal browser tab again does not use this installed mode.
+
+If a previous attempt left a shortcut that still opens a browser tab, remove that shortcut and install
+again. Android and the browser control the remaining system UI, so a gesture/navigation indicator may
+still be visible. The reader's **Full screen** menu button is an additional option where the browser
+supports it; it is not a substitute for installing and launching the app.
+
+### iPhone and iPad: add to Home Screen and open as an app
+
+1. Open the reader's HTTPS address in **Safari** and sign in if prompted.
+2. Tap **Share**, then **Add to Home Screen**. If that action is missing, use **Edit Actions** to add it
+   to the Share menu.
+3. Leave **Open as Web App** enabled if Safari shows that option, then tap **Add**.
+4. Leave Safari and launch **Comic Reader** from its new Home Screen icon. Opening a Safari tab or a
+   bookmark instead will still show Safari's browser controls.
+
+The Home Screen app opens in iOS's standalone mode without Safari's address and tab bars. iOS may keep
+its status bar and home indicator: it does not promise Android-style removal of all system UI. Use the
+Home Screen app for this browser-free reading experience rather than relying on the reader's
+**Full screen** button inside a Safari tab. If an older Home Screen icon opens as a normal webpage,
+remove it and add it again with **Open as Web App** enabled where offered.
+
+### Desktop
+
+| Browser | Install |
+| --- | --- |
+| Chrome / Edge on Windows, Linux or macOS | Use the install icon in the address bar or the browser's **Install** menu item. Launch the reader from its installed app icon. |
+| Safari on macOS Sonoma or newer | Use **File → Add to Dock**, then launch it from the Dock. |
+
+### Android install icons
+
+The install manifest uses PNG icons with explicit 192×192 and 512×512 sizes, with separate maskable
+icons for Android's adaptive icon shapes. It does not offer the SVG favicon to the installer, avoiding
+an Android WebAPK compatibility issue with scalable icons. Apple home-screen icons are unchanged.
+After pulling an updated reader image, recreate the container and reload the reader before retrying
+installation so Android fetches the current manifest.
+
+### Passwords and Cloudflare Access
+
+If the reader has its own `READER_PASSWORD`, sign in when prompted. The reader exempts only its bundled
+manifest, app icons and pinned-tile metadata from that password, so the operating system can fetch
+those install assets. The reader page, library and API remain password-protected. That exemption does
+not bypass authentication imposed by a reverse proxy in front of the reader.
+
+**Cloudflare Access can get in the way of installing the app in Chromium browsers on Android, even
+after you have authenticated and can read comics.** The browser's manifest request may not carry the
+authentication needed by Access and can receive an Access login page or denial instead of the manifest.
+Safari on iOS authenticates the manifest request correctly in the same setup, so installing on an
+Access-protected iPhone can work even when Android installation fails.
+
+This is not a private-network or TLS problem: a public domain with Cloudflare-provided HTTPS can still
+hit this authentication difference. If Android offers only a shortcut or no install option, check
+whether `/manifest.webmanifest` and the PNG icons are being returned as the actual install assets, not
+an Access login page. For remote Chrome DevTools, **Application → Manifest** and the Network panel show
+these requests. Do not disable protection for the reader or API just to try installation. No
+Cloudflare-specific authentication code is required or added by the reader.
+
+**Installing does not enable offline reading.** The server and its library must still be reachable;
+there is no service worker downloading comics or queuing progress changes while disconnected. The
+browser's existing page cache and prefetch still make nearby page turns fast. There is no push
+notification permission or background download to enable.
+
+The install metadata and icons are bundled with the reader's built web page. To deploy changes to
+them, **rebuild and recreate the reader container**, or pull a newly published reader image and recreate
+it. A restart alone cannot rebuild the frontend. For a source install, run `npm run build` in
+`reader/web` and restart the reader server after backend changes. No new runtime dependencies are
+needed. Installed apps use the current reader when reopened; a device may keep an old home-screen
+icon until it refreshes or the app is removed and added again.
 
 ## Developing
 
