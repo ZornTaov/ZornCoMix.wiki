@@ -31,8 +31,42 @@ docker compose up -d
 | `:1.2.0`, `:1.2`, `:1` | A release, or the newest within that minor or major version: pin one to stay put, should a newer one misbehave. |
 | `:nightly` | `main` as of last night, rebuilt only on a night it changed: what is coming in the next release, before it is released. |
 | `:sha-<commit>` | One particular nightly. |
+| `:pr-<number>` | The latest successful build of an open PR from a branch in this repository, for testing before merge. Moves after each new commit and is removed when the PR closes or merges. |
 
 The updater and the [[Reader]] are released together and share a version number.
+
+## Testing a pull request
+
+Each PR from a branch in this repository builds **both** images for **amd64 and arm64**, when opened,
+updated or reopened. Its number is its tag; for PR #1:
+
+```text
+ghcr.io/zorntaov/comics-updater:pr-1
+ghcr.io/zorntaov/comic-reader:pr-1
+```
+
+Set the service's `image:` to the matching image and PR tag, then pull and recreate the container:
+
+```sh
+docker compose pull
+docker compose up -d
+```
+
+**The tag moves.** Pull again after the PR's **PR images** workflow succeeds to try its newest commit;
+a running container is not updated merely by a push or a finished build. An older build cannot replace a
+newer PR commit's image, and a failed build leaves the last published tag alone. These builds never move
+`:latest`, release version tags, `:nightly` or nightly `:sha-<commit>` tags. Fork PRs do not publish images,
+so code from a fork never receives registry write access.
+
+Closing or merging the PR cancels unfinished builds and automatically removes its `pr-<number>` tags
+from both images. The cleanup does not delete release/nightly images, another PR's tags, or images
+already downloaded to your host. After testing, switch back to `:latest` or `:nightly` and pull/recreate
+again; a closed PR's tag cannot be pulled. Reopening it builds and publishes the PR tag again.
+
+The PR workflow and registry helper are read from the base branch. Workflow changes must reach `main`
+before they can govern PR builds; editing them only in the PR does not change how it is published.
+No updater/reader restart or rebuild is needed to enable the CI itself. For the updater, a scripts folder
+mounted over `/app` still overrides the scripts baked into any test image, just as for a release.
 
 ## Building it yourself
 
