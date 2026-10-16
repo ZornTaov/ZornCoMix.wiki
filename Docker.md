@@ -2,15 +2,15 @@
 
 Running the updater in a container, its environment variables, and running edited scripts without rebuilding.
 
-The image, `ghcr.io/zorntaov/comics-updater`, is built from the repository and published to the GitHub
+The image, `ghcr.io/zorntaov/zcm-updater`, is built from the repository and published to the GitHub
 container registry for amd64 and arm64. It pins Chromium and a matching ChromeDriver together and carries
 the scripts, so it needs only your library and a settings folder mounted - nothing to clone or build. It runs
 the same on any Docker host - a NAS, a Linux server, Docker Desktop - and the compose file,
-[`docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/docker-compose.yml), works
+[`docker-compose.yml`](https://github.com/ZornTaov/ZornCoMix/blob/main/docker-compose.yml), works
 with `docker compose` or with any GUI that takes a compose file (Container Station, Portainer, Unraid's
 compose plugin and the like).
 
-Download [`docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/docker-compose.yml),
+Download [`docker-compose.yml`](https://github.com/ZornTaov/ZornCoMix/blob/main/docker-compose.yml),
 edit it as below, and beside it:
 
 ```sh
@@ -35,14 +35,31 @@ docker compose up -d
 
 The updater and the [[Reader]] are released together and share a version number.
 
+### Moving from `comics-updater`
+
+Before the project was ZornCoMix, the image was `ghcr.io/zorntaov/comics-updater` and the container
+`comics-updater`. Releases are still published under the old name for now, so an untouched compose file keeps
+updating, but that name will be dropped in a later release. To move over, change two lines in your compose
+file:
+
+```yaml
+    image: ghcr.io/zorntaov/zcm-updater:latest
+    container_name: zcm-updater
+```
+
+then `docker compose pull && docker compose up -d`. Compose replaces the old container with one of the new
+name; everything it keeps is in the folders mounted into it, so nothing is lost. Anything of your own that
+names the container - a script running `docker exec comics-updater ...` - needs the new name too. The
+[[Reader]] moves the same way, from `comic-reader` to `zcm-reader`.
+
 ## Testing a pull request
 
 Each PR from a branch in this repository builds **both** images for **amd64 and arm64**, when opened,
 updated or reopened. Its number is its tag; for PR #1:
 
 ```text
-ghcr.io/zorntaov/comics-updater:pr-1
-ghcr.io/zorntaov/comic-reader:pr-1
+ghcr.io/zorntaov/zcm-updater:pr-1
+ghcr.io/zorntaov/zcm-reader:pr-1
 ```
 
 Set the service's `image:` to the matching image and PR tag, then pull and recreate the container:
@@ -67,6 +84,7 @@ The PR workflow and registry helper are read from the base branch. Workflow chan
 before they can govern PR builds; editing them only in the PR does not change how it is published.
 No updater/reader restart or rebuild is needed to enable the CI itself. For the updater, a scripts folder
 mounted over `/app` still overrides the scripts baked into any test image, just as for a release.
+PR images are published under the `zcm-` names only, never the old ones.
 
 ## Building it yourself
 
@@ -74,7 +92,7 @@ To run your own changes in an image, rather than [mounting them](#changing-the-s
 build from a clone of the repository and put your tag in the compose file's `image:`:
 
 ```sh
-docker build -t comics-updater:local .
+docker build -t zcm-updater:local .
 ```
 
 The compose file has no `build:` key on purpose: some compose GUIs try to build from a context they do not
@@ -83,7 +101,7 @@ have and leave a useless second image.
 ## Before the first run: edit `docker-compose.yml`
 
 Every line to change is marked `CHANGE ME` in
-[the file](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/docker-compose.yml).
+[the file](https://github.com/ZornTaov/ZornCoMix/blob/main/docker-compose.yml).
 
 | Setting | What to set |
 | --- | --- |

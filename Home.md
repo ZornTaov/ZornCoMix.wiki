@@ -1,6 +1,8 @@
-# ZC-ComicUpdater
+# ZornCoMix
 
-ZC-ComicUpdater (the "Comic Mirror" scripts) downloads a webcomic page by page, packs it into a `.cbz`, and
+ZornCoMix - formerly ZC-ComicUpdater - is two programs: **ZornCoMix Updater** and the [[Reader]].
+
+The updater (the "Comic Mirror" scripts) downloads a webcomic page by page, packs it into a `.cbz`, and
 remembers enough to carry on where it stopped next time. Point it at a library folder and it updates every
 comic in it unattended, on a timer, in a container if you like.
 

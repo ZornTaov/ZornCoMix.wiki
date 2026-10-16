@@ -92,14 +92,15 @@ turn is instant. Volume keys cannot turn pages in a browser; a page-turner or ke
 
 ## Running it
 
-The image, `ghcr.io/zorntaov/comic-reader`, is published from the repository the way the updater's is
+The image, `ghcr.io/zorntaov/zcm-reader` (formerly `comic-reader`, still published for now - see
+[moving from comics-updater](Docker#moving-from-comics-updater), which this moves the same way), is published from the repository the way the updater's is
 (see [[Docker]] for the tags and updating), so running it needs only
-[`reader/docker-compose.yml`](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/reader/docker-compose.yml)
+[`reader/docker-compose.yml`](https://github.com/ZornTaov/ZornCoMix/blob/main/reader/docker-compose.yml)
 and `docker compose up -d` beside it. To build your own instead, from the repo root (the web page is built
 inside it, so only Docker is needed), and put its tag in the compose file's `image:`:
 
 ```sh
-docker build -f reader/Dockerfile -t comic-reader:local .
+docker build -f reader/Dockerfile -t zcm-reader:local .
 ```
 
 The compose file takes its paths from the environment:
@@ -126,11 +127,8 @@ serves Android and desktop browsers; Apple home-screen icons and metadata suppor
 It opens full screen where the platform supports it, with its own icon and no browser address bar.
 The library and reading progress are still kept by your reader server, not copied into a separate app.
 
-Use a reader build containing the current install assets. While
-[PR #1](https://github.com/ZornTaov/ZC-ComicUpdater/pull/1) is open, its test image is
-`ghcr.io/zorntaov/comic-reader:pr-1`; see [testing a pull request](Docker#testing-a-pull-request) for how
-to pull and recreate the container. This tag moves as the PR is updated and is removed on close/merge;
-afterward use a nightly or release that contains the changes, rather than a removed PR tag.
+Use a reader build containing the install assets: `:nightly`, or any release after
+[PR #1](https://github.com/ZornTaov/ZornCoMix/pull/1), which added them.
 
 **Open the reader over HTTPS before installing it.** Put a TLS reverse proxy in front of the reader's
 port, using a certificate the device trusts. A plain `http://` address on a LAN is enough for reading in
@@ -145,7 +143,7 @@ LAN address. Keep the reader at the root of its own origin, not under a path suc
 2. Open the browser's **⋮ menu** and choose **Install app** or **Add to home screen**. If a submenu offers
    **Install** and **Create shortcut**, choose **Install**, then confirm. The wording varies by browser
    and Android version; a plain shortcut that opens a browser tab is not the installed app experience.
-3. Leave the browser and launch **Comic Reader / Comics** from the new home-screen or app-drawer icon.
+3. Leave the browser and launch **ZornCoMix Reader / ZCM Reader** from the new home-screen or app-drawer icon.
    The installed reader requests fullscreen mode and opens without the browser's address and tab bars.
    Opening the address in a normal browser tab again does not use this installed mode.
 
@@ -160,7 +158,7 @@ supports it; it is not a substitute for installing and launching the app.
 2. Tap **Share**, then **Add to Home Screen**. If that action is missing, use **Edit Actions** to add it
    to the Share menu.
 3. Leave **Open as Web App** enabled if Safari shows that option, then tap **Add**.
-4. Leave Safari and launch **Comic Reader** from its new Home Screen icon. Opening a Safari tab or a
+4. Leave Safari and launch **ZCM Reader** from its new Home Screen icon. Opening a Safari tab or a
    bookmark instead will still show Safari's browser controls.
 
 The Home Screen app opens in iOS's standalone mode without Safari's address and tab bars. iOS may keep

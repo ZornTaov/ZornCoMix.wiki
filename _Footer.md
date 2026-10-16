@@ -1,1 +1,1 @@
-ZC-ComicUpdater is licensed under the [PolyForm Noncommercial License 1.0.0](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/LICENSE). Based on a script by AChillVamp; see [NOTICE](https://github.com/ZornTaov/ZC-ComicUpdater/blob/main/NOTICE).
+ZornCoMix is licensed under the [PolyForm Noncommercial License 1.0.0](https://github.com/ZornTaov/ZornCoMix/blob/main/LICENSE). Based on a script by AChillVamp; see [NOTICE](https://github.com/ZornTaov/ZornCoMix/blob/main/NOTICE).
