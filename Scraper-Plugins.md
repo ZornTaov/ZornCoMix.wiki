@@ -73,7 +73,9 @@ made-up series rather than fetching one, so it can be tried with nothing downloa
 - **`needs`** lists the other programs it runs, such as `["ffmpeg"]`. These are only checked: a plugin
   needing one the image lacks has its runs fail with a message naming it.
 - **`output`** says what the program leaves in the folder it is run in:
-  - `pages`: pictures, possibly in subfolders.
+  - `pages`: pictures, possibly in subfolders. Videos (`.mp4`, `.webm`, `.m4v`, `.mov`, `.mkv`) and Flash
+    (`.swf`) are pages too: the folder keeps them as they are, and archives hold a stand-in for each. The same
+    goes for the pages of `chapter-folders` and `chapter-cbz`.
   - `chapter-folders`: a folder of pictures per chapter, named for the chapter.
   - `chapter-cbz`: an archive (`.cbz` or `.zip`) per chapter, named for the chapter.
 - **`fields`** are the comic's settings for this plugin. Each has a `key`, a `type` (`url`, `text`, `count`
