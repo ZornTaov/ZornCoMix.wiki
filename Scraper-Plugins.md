@@ -95,6 +95,34 @@ made-up series rather than fetching one, so it can be tried with nothing downloa
   field puts in its `option` when ticked and nothing otherwise. A placeholder that names nothing is an
   error, so a typo is caught.
 - **`remembers`**: names that a `plugin.py` `remember` keeps, so the command may use them.
+- **`setup`**: the plugin's own settings, the same for every comic of it, such as an account on the site and
+  its key. They are listed like `fields`, with one more type, `secret`, and an optional `env` (see below).
+
+## The plugin's own settings
+
+`fields` are a comic's settings. `setup` is for what belongs to the plugin as a whole, set once and used by
+every comic of it:
+
+```json
+"setup": [
+  {"key": "username", "type": "text", "label": "Account", "env": "SITE_USERNAME"},
+  {"key": "api_key", "type": "secret", "label": "API key", "env": "SITE_API_KEY"},
+  {"key": "agent", "type": "text", "label": "User-Agent", "default": "MyPlugin/1.0"}
+]
+```
+
+- **Where they are set:** the **Settings** button beside the plugin in the Plugins dialog. A `secret` is
+  shown masked until **Show** is pressed; whoever can reach the page can see and change it, as with
+  everything else there. Saving takes effect from the plugin's next run.
+- **Where they are kept:** `config/plugin-setup/<id>.json`, readable only by the user the updater runs as.
+  Not in the plugin's own folder, so updating or reinstalling the plugin keeps them.
+- **How the program gets them:** in its environment, each as its `env` name, or `ZCM_` and its key in
+  capitals (`ZCM_AGENT`). A flag is `1` when ticked; a setting with no value is not set at all. A setting
+  nothing was saved for is handed over as its `default`.
+- **How `plugin.py` gets them:** as `settings["setup"]`, a dict by key, in every function it defines.
+- **In a command:** a non-secret setting can be a placeholder, `{agent}`, as a field can. A `secret` cannot:
+  the command is written into the log and the comic's run record, so a plugin.json that names one is refused
+  with a message saying which environment variable to read instead.
 
 ## plugin.py
 
