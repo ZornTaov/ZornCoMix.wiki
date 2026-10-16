@@ -135,12 +135,19 @@ Each of these is optional and replaces the default of the same name:
 | `remember(state, taken)` | Keep the last chapter and the last page taken in, as `last_chapter` and `last_page`. `taken` is `{"pages", "chapters", "skipped"}`. |
 | `ended(settings, state, taken)` | None: a comic is only ever marked ended by hand. |
 
-`ended` is for a plugin whose site says when a series is finished. It is asked after a run whose program
-finished (never one that failed or ran out of time), with the comic's settings, the state `remember` just
-kept, and what the run took in. Returning `True` (exactly `True`, not just something truthy) ticks the
-comic's **ended** box, so later updates leave it alone. It does this **once**: the metadata records it in
-`history.plugin_ended`, and a comic the person unticks afterwards is never marked again. An `ended` that
-raises is reported in the run's log and treated as "not ended".
+`ended` is for a plugin whose site says when a series is finished. It is asked after every run whose program
+finished (never one that failed or ran out of time) of a comic not already ended, with the comic's settings,
+the state `remember` just kept, and what the run took in. It answers `True` (complete), `False` (not
+complete) or anything else (no answer):
+
+- **`True`** ticks the comic's **ended** box, so later updates leave it alone, and the metadata notes it in
+  `history.plugin_ended`.
+- **Unticking** it by hand while the plugin still says `True` sticks: the comic is checked every run, and not
+  marked again.
+- **`False`**, a series that came back, clears that note, so the next `True` marks the comic ended again. A
+  series can die, come back and die again as often as it likes.
+- **No answer** changes nothing. An `ended` that raises is reported in the run's log and is no answer too, so
+  a check that fails once neither ends a comic nor makes it look as if the series came back.
 
 `plugin.py` is run only by the process that runs one of the plugin's comics. The web page reads only
 `plugin.json`.
