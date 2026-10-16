@@ -103,6 +103,14 @@ Each of these is optional and replaces the default of the same name:
 | `build_command(settings, state, staging)` | Fill in `plugin.json`'s `command`. |
 | `chapter_order(labels)` | Chapter names sorted with numbers as numbers, so Chapter 9 comes before Chapter 10. |
 | `remember(state, taken)` | Keep the last chapter and the last page taken in, as `last_chapter` and `last_page`. `taken` is `{"pages", "chapters", "skipped"}`. |
+| `ended(settings, state, taken)` | None: a comic is only ever marked ended by hand. |
+
+`ended` is for a plugin whose site says when a series is finished. It is asked after a run whose program
+finished (never one that failed or ran out of time), with the comic's settings, the state `remember` just
+kept, and what the run took in. Returning `True` (exactly `True`, not just something truthy) ticks the
+comic's **ended** box, so later updates leave it alone. It does this **once**: the metadata records it in
+`history.plugin_ended`, and a comic the person unticks afterwards is never marked again. An `ended` that
+raises is reported in the run's log and treated as "not ended".
 
 `plugin.py` is run only by the process that runs one of the plugin's comics. The web page reads only
 `plugin.json`.
