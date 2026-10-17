@@ -21,11 +21,15 @@ carry over between ComicInfos, so a page is measured once. Chapter archives add 
 bookmark, and the chapter's own number as `Number`: 391 for Chapter 391, 12.5 for an intermission after
 chapter 12 ([Packing](Chapters#packing)).
 
-What a reader can't work out - a proper title, the author, a summary, genre, tags - comes from the comic's
-`info` block in [`mirror_metadata.json`](Settings-and-Metadata#mirror_metadatajson). The next append or pack
-writes it into the archive; a chapter archive takes everything but the title and address, which stay the
-chapter's own. Editing `ComicInfo.xml` inside a scraped comic's archive by hand doesn't last: the next append
-rewrites it from the metadata.
+What a reader can't work out - a proper title, the author, a summary, genre, tags, and any other tag of the
+schema such as the publisher or the reading direction - comes from the comic's `info` block in
+[`mirror_metadata.json`](Settings-and-Metadata#mirror_metadatajson). The next append or pack writes it into the
+archive; a chapter archive takes everything but the title and address, which stay the chapter's own. Editing
+`ComicInfo.xml` inside a scraped comic's archive by hand doesn't last: the next append rewrites it from the
+metadata. Edit it instead with **Edit ComicInfo** in the comic's editor on [[The Web Page]], which writes it
+into every archive the comic already has, or from the [[Reader]], which can also change a whole folder or
+series at once, archives from elsewhere included. `Number`, `Count`, `Notes`, `PageCount` and `Pages` are
+always worked out and are not offered.
 
 A comic scraped through a [plugin](Scraper-Plugins) keeps the `ComicInfo.xml` its downloader wrote, with the
 chapter it came in (or with the comic), as `comicinfo` in the metadata. It often knows more: a chapter's

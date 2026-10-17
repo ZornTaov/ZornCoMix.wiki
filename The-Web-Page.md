@@ -138,6 +138,16 @@ to pick from, by number and name; an unwalked one takes a number or address. Eac
 
 ![Chapter boundaries for a comic of three chapters, each starting at its cover](images/web-chapter-boundaries.png)
 
+**Edit ComicInfo** says what the comic is, for the `ComicInfo.xml` in every archive it has: title, series,
+writer, artist, year, genre, tags, web address and summary, and any other tag of the schema added from *Add a
+field* at the end (publisher, language, reading direction, age rating and so on; a tag with a fixed list of
+values offers that list). A box left empty keeps what is worked out, shown greyed. It is kept in the comic's
+`info` block ([[Settings and Metadata]]), so every update after says the same, and saving queues a job that
+writes it into the archives already there - the single archive, every chapter archive, or every part of a
+comic cut every N pages - each chapter keeping its own title and address. Saved with nothing changed it still
+queues the job, which brings old archives up to what the comic says now. Only the ComicInfo at the end of each
+archive is rewritten; the pages are never touched ([[Archives and ComicInfo]]).
+
 **Settings** edits `config/ComicScraper.json` ([[Settings and Metadata]]), marking values fixed on the
 command line, which win. **Element paths** edits and checks the XPaths ([[Element Paths]]).
 

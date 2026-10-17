@@ -28,22 +28,31 @@ library are what you say a comic is, from its info page, and the covers you choo
   *Continue reading*.
 - **The ⋯ on a cover** reads a comic from the start or marks it read or unread. Inside a folder or series it
   can also mark it *read up to here*, everything before it on that shelf included, for catching up on a
-  comic started somewhere else. On a folder, series or author it marks everything in it at once.
+  comic started somewhere else. On a folder, series or author it marks everything in it at once. It also
+  opens the ComicInfo editors below: *Edit ComicInfo…* on a comic, *Edit ComicInfo for the whole series…* on
+  one chapter archive of several, and *Edit ComicInfo for all…* on a folder or series.
 - **Each comic has an info page**, from *About this comic* on its ⋯ or *Info* in the reader's menu: what its
   `ComicInfo.xml` says (series, writer, artist, year, genre, tags, summary), its addresses on the web (the
   comic's first page, where updates carry on from, a chapter's first page) to open or copy, where it is
-  kept in the library, and how its last update went. **Edit** changes its title, series, writer, artist,
-  year, genre, tags, web address and summary:
+  kept in the library, and how its last update went. **Edit** (or *Edit ComicInfo…* on its ⋯) changes its
+  title, series, writer, artist, year, genre, tags, web address and summary, shows any other tag its
+  ComicInfo has (language, reading direction, publisher, ...), and adds one from *Add a field*:
   - for a comic the scraper keeps, into the `info` block of its
     [`mirror_metadata.json`](Settings-and-Metadata#mirror_metadatajson), and its archives' `ComicInfo.xml` at
     once. A box left empty keeps what the scraper works out, shown greyed;
-  - for an archive from elsewhere, into its own `ComicInfo.xml`. A box left empty is taken out, and
-    everything the page doesn't show (language, manga, and so on) is left as it was.
+  - for an archive from elsewhere, into its own `ComicInfo.xml`. A box left empty, or a tag taken off with
+    ×, is taken out; anything else in it is left as it was.
+- **A whole folder or series at once:** *Edit ComicInfo for all…* shows each field as what every comic in it
+  says, or *mixed* where they differ, and writes **only the fields you change** into every archive in it -
+  every chapter of a chaptered comic, every part of one cut by size, every archive from elsewhere. A mixed box
+  left alone leaves each comic as it is; × takes that tag out of every one. Each comic keeps its own title. A
+  comic the scraper keeps has the change kept in its metadata too, so its next update says the same.
 
   Nothing is written while the library is being updated, or within five minutes of the scraper last
-  touching that comic, and a change made over one the page never saw is refused.
+  touching that comic - in a folder, one such comic holds back the whole change, not half of it - and a
+  change made over one the page never saw is refused.
 - **Covers are yours to choose.** *Cover…* in the reader's menu makes the page on screen the cover of the
-  comic, or of the folder, series or author it's in. *Edit…* on any ⋯ menu (or *Edit cover…* on the info
+  comic, or of the folder, series or author it's in. *Edit cover…* on any ⋯ menu (or on the info
   page) opens the cover dialog: upload a picture, fetch one from its web address, use a page of the comic by
   number, **rotate** it a quarter turn at a time (a wide logo stands up to fill a card), choose how it
   **fits** the card (*Fill*, cut to fit; *Whole width*; *Whole height* - a banner shows whole, with space

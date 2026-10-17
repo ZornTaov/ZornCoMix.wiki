@@ -37,7 +37,7 @@ The full list, with request and response schemas, is in the spec itself.
 
 ## Reader API
 
-The [[Reader]]'s API is under `http://localhost:<port>/api/…` (default 8000 in the Docker image). Its spec
+The [[Reader]]'s API is under `http://localhost:<port>/api/…` (8082 in the Docker image). Its spec
 is generated from the FastAPI routes:
 
 | Where | What |
@@ -51,8 +51,8 @@ To regenerate the exported copy after the routes change:
 python docs/generate_reader_spec.py
 ```
 
-The reader's endpoints cover the library listing, comic pages, reading progress, covers, settings, and a
-health check. The spec has the details.
+The reader's endpoints cover the library listing, comic pages, reading progress, covers, settings, what a
+comic - or a whole folder or series - says in its `ComicInfo.xml`, and a health check. The spec has the details.
 
 ## Keeping the specs current
 

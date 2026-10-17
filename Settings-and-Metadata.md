@@ -49,9 +49,12 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
 - **`state` and `history`** are what the scraper learned and did, rewritten each run. Web page edits are
   logged in `history.edits`; chapter corrections live in `chapters.fixes`.
 - **`info`** (optional) is what you say the comic is, for its `ComicInfo.xml`: `title`, `series`, `summary`,
-  `year`, `writer`, `penciller`, `genre`, `tags` and `web`. Anything said here wins over what the scraper
-  works out (the folder name as title and series, the site's front page as `web`), and every run and pack
-  carries it into the archives. Leave a key out to keep the worked-out value.
+  `year`, `writer`, `penciller`, `genre`, `tags` and `web`, and any other schema tag by its ComicInfo name
+  (`"Publisher": "SomePublisher"`, `"Manga": "YesAndRightToLeft"`, `"Volume": 2`). Anything said here wins
+  over what a plugin's downloader said and what the scraper works out (the folder name as title and series,
+  the site's front page as `web`), and every run and pack carries it into the archives. Leave a key out to
+  keep the worked-out value. A value the schema would refuse - a year or volume that isn't a whole number, a
+  reading direction not on its list - is dropped. **Edit ComicInfo** on the web page edits this block.
 - **`ended`** is yours; a scrape never sets it. `state.completed` only means that run reached the latest
   page. See [[Notes and Limits]].
 - `output` and `cbz_path` are relative to the library root, and `output` self-corrects when a comic is moved.
