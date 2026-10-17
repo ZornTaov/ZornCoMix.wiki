@@ -59,6 +59,21 @@ image: 1 of the known paths match; a scrape would use //*[@id="content"]/img
 
 A run that finds no image says the same from its side.
 
+## Sharing paths with someone else
+
+The **Element paths** dialog's **Export** and **Import…** pass paths between two libraries without
+touching anyone's config folder by hand.
+
+- **Export** saves `element-paths-<date>.json` with the paths you added, all three lists. Shipped paths
+  are left out, since the other copy has them already. To pick what goes, tick rows' **export** boxes
+  (shipped ones too), and the button becomes **Export ticked**, saving only those. Each path keeps its
+  note and whether it is on.
+- **Import…** reads an exported file, or anyone's `element_paths.json`. Its paths go to the **top** of their
+  lists, in the file's order, so they are tried before the general ones, and are marked until saved.
+  A path you already have is skipped and stays exactly as yours is. One that is not an xpath is skipped
+  too, and the dialog says how many of each.
+- Nothing is written until **Save**, so you can reorder, turn off or remove what came in first.
+
 ## element_paths.json
 
 The web page writes `config/element_paths.json`; editing by hand works too:

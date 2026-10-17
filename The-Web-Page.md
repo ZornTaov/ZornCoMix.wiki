@@ -149,7 +149,8 @@ queues the job, which brings old archives up to what the comic says now. Only th
 archive is rewritten; the pages are never touched ([[Archives and ComicInfo]]).
 
 **Settings** edits `config/ComicScraper.json` ([[Settings and Metadata]]), marking values fixed on the
-command line, which win. **Element paths** edits and checks the XPaths ([[Element Paths]]).
+command line, which win. **Element paths** edits and checks the XPaths, and exports and imports
+them to share with someone else ([[Element Paths]]).
 
 ![Settings, with the progress interval marked as set on the command line](images/web-settings.png)
 
