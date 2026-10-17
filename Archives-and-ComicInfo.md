@@ -40,9 +40,12 @@ and `Count` are never used: the pages are described from the archive itself, and
 comic to be marked ended.
 
 In a single archive the ComicInfo and metadata are the last two entries; an append rewrites them after the
-new pages, so every earlier byte stays put.
+new pages, so every earlier byte stays put. A chapter archive works the same way: a new page goes on the end
+of its chapter's archive, and a changed ComicInfo on the end of each.
 
-Older archives have none. This appends one to each, for a comic or a library (chaptered comics are packed):
+Older archives have none. This appends one to each, for a comic or a library. For a comic in chapters it
+writes only each chapter archive's ComicInfo (and renames any archive still named by its place, as packing
+does); pages scraped since are left for the next pack:
 
 ```sh
 python chapters.py comicinfo "D:/Comics" --dry-run
@@ -63,3 +66,8 @@ the page is and where. The original in the folder is never touched.
 
 The name and size rules keep a comic's readme from being taken for a page. The stand-in takes the
 original's name with `.png`, is identical in every kind of archive, and never breaks an address across lines.
+
+Drawing one takes a moment, so it is drawn only when it goes into an archive, and once per run. Packing
+checks each chapter archive holds its stand-ins at the size they draw to, and remembers those sizes in
+the metadata (`chapters.standins`, keyed by what each stand-in says), so later packs don't draw them again.
+A stand-in whose note changes is drawn again, since what it says has changed.

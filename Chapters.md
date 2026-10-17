@@ -117,7 +117,7 @@ re-working and the comic growing.
 and so on. Each has a [ComicInfo.xml](Archives-and-ComicInfo) with series, chapter and a first-page bookmark,
 as Kavita, Komga and PerfectViewer read; the chapter count appears only once the comic is marked ended. Only
 changed chapters are rewritten, a stale ComicInfo alone is appended without rewriting pages, and new pages
-join the chapter still being published. `--replace` gives up the single archive only once **every page is in
+join the chapter still being published, **appended** to the end of its archive rather than writing it again. `--replace` gives up the single archive only once **every page is in
 exactly one chapter archive at its on-disk size**, and turns the single archive off in settings.
 
 - **The number in the name**, `c001`, and the ComicInfo `Number` are the chapter's own number, read from
@@ -144,8 +144,9 @@ exactly one chapter archive at its on-disk size**, and turns the single archive 
 ## Keeping chapters current
 
 - A scrape adds each saved page to the index, so a chaptered comic never needs re-walking.
-- After gaining pages, the updater aligns them and rewrites the chapter archives (in practice, the current
-  one), however the scrape ended short of being stopped by hand. A comic in chapters that has never been
+- After gaining pages, the updater aligns them and adds them to the end of their chapter's archive (in
+  practice, the current one), however the scrape ended short of being stopped by hand. A chapter archive is
+  only written again whole when something it already holds changed. A comic in chapters that has never been
   packed - set to be cut once it had caught up, say - is packed by the next update even when it finds
   nothing new. Off: `pack_chapters: false` or `--no-pack-chapters`; `chapters.py pack` catches up later.
 - A comic added with a chapter list or cut every so many pages is packed straight after its first scrape,
