@@ -51,6 +51,14 @@ library are what you say a comic is, from its info page, and the covers you choo
   Nothing is written while the library is being updated, or within five minutes of the scraper last
   touching that comic - in a folder, one such comic holds back the whole change, not half of it - and a
   change made over one the page never saw is refused.
+
+  A comic in many chapters takes a while: every chapter archive is written, a few seconds each on a NAS,
+  so a comic of a hundred chapters can take minutes. While it does, a **bar along the foot of every screen**
+  shows how many archives are done and which one is being written - it stays across closing the dialog,
+  moving to another screen or reloading the page - and the reader goes on serving pages as usual. One
+  change is written at a time; another is refused until the first has finished. The reader's log
+  (`docker logs zcm-reader`) gets a line when a change of more than one archive begins, and one when it
+  ends or is refused.
 - **Covers are yours to choose.** *Cover…* in the reader's menu makes the page on screen the cover of the
   comic, or of the folder, series or author it's in. *Edit cover…* on any ⋯ menu (or on the info
   page) opens the cover dialog: upload a picture, fetch one from its web address, use a page of the comic by

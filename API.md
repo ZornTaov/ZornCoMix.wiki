@@ -52,7 +52,8 @@ python docs/generate_reader_spec.py
 ```
 
 The reader's endpoints cover the library listing, comic pages, reading progress, covers, settings, what a
-comic - or a whole folder or series - says in its `ComicInfo.xml`, and a health check. The spec has the details.
+comic - or a whole folder or series - says in its `ComicInfo.xml` (and how far a change of it being
+written has got), and a health check. The spec has the details.
 
 ## Keeping the specs current
 
