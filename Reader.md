@@ -46,7 +46,9 @@ library are what you say a comic is, from its info page, and the covers you choo
   says, or *mixed* where they differ, and writes **only the fields you change** into every archive in it -
   every chapter of a chaptered comic, every part of one cut by size, every archive from elsewhere. A mixed box
   left alone leaves each comic as it is; × takes that tag out of every one. Each comic keeps its own title. A
-  comic the scraper keeps has the change kept in its metadata too, so its next update says the same.
+  comic the scraper keeps has the change kept in its metadata too, so its next update says the same. The
+  library's own `Uncompressed` and `CBZs` folders don't offer it, since between them they hold every comic in
+  the library; any folder inside them does. Their covers can still be changed.
 
   Nothing is written while the library is being updated, or within five minutes of the scraper last
   touching that comic - in a folder, one such comic holds back the whole change, not half of it - and a
