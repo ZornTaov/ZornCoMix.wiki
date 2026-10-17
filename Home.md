@@ -31,7 +31,7 @@ have, and be driven from a small [web page](The-Web-Page).
 - **Running it:** [[Running Unattended]] · [[The Web Page]] · [[Docker]] · [[Scraper Plugins]]
 - **Reading:** [[Reader]], a web reader for the library in its own container
 - **Archives and chapters:** [[Archives and ComicInfo]] · [[Page Index and Alignment]] · [[Chapters]]
-- **Reference:** [[Settings and Metadata]] · [[Element Paths]] · [[Notes and Limits]] · [[Contributing]]
+- **Reference:** [[Settings and Metadata]] · [[Element Paths]] · [[API]] · [[Notes and Limits]] · [[Contributing]]
 
 ## Where did a README section go?
 
@@ -50,5 +50,6 @@ have, and be driven from a small [web page](The-Web-Page).
 - [[Chapters]]: Chapters · Putting a boundary right by hand · Packing · Keeping chapters current
 - [[Settings and Metadata]]: Settings · The metadata file
 - [[Element Paths]]: Element paths · Adding a path for a new comic · Several pages on one address
+- [[API]]: OpenAPI specs for both the updater and reader APIs
 - [[Notes and Limits]]: Notes and limits
 - [[Contributing]]: Running the tests · Credits and license

@@ -22,5 +22,6 @@
 **Reference**
 - [[Settings and Metadata]]
 - [[Element Paths]]
+- [[API]]
 - [[Notes and Limits]]
 - [[Contributing]]
