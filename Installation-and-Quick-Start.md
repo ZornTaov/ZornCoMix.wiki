@@ -32,6 +32,7 @@ later and it resumes from where it stopped, adding only new pages. For a whole l
 | `-ej`; `-f`; `-w N` | JavaScript on (off by default, for speed); Firefox instead of Chrome; wait N seconds per page. |
 | `--no-headless`; `-v` | Show the browser window; log every step. |
 | `--check` | Report which [element paths](Element-Paths) match a page, and stop. |
+| `--cookie NAME=VALUE` | A cookie the site wants first, usually its age gate's answer; repeatable. See [Sites with an age gate](Element-Paths#sites-with-an-age-gate). |
 | `--no-direction-check`, `-m`, `-n`; `--no-multi-page` | See [[Notes and Limits]]; [Several pages on one address](Element-Paths#several-pages-on-one-address). |
 
 ## How pages are named

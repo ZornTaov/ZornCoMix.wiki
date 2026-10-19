@@ -1,12 +1,13 @@
 # Element Paths
 
-The XPaths that find a page's comic image, next link and first-page link, and how to add your own (for exit
-code 3, a redesign, or several pages on one address).
+The XPaths that find a page's comic image, next link, first-page link and age gate's button, and how to add
+your own (for exit code 3, a redesign, several pages on one address, or a site that asks your age).
 
 ## How they are used
 
 Each list is tried in order until one matches; the winner is remembered per comic and tried first next
-time. The `first` list is only used by a walk to get back to page 1. The scripts ship a short generic set in
+time. The `first` list is only used by a walk to get back to page 1, and the `gate` list only on a page
+opened by its address ([below](#sites-with-an-age-gate)). The scripts ship a short generic set in
 `comiclib/elements.py`, mainly as examples; most libraries add a few of their own.
 
 | List | Shipped paths |
@@ -14,6 +15,7 @@ time. The `first` list is only used by a walk to get back to page 1. The scripts
 | `image` | inside `id="comic"` (most WordPress comic themes); `img#cc-comic` (ComicControl); an image whose id is `comic-image`, `comicimage` or `comic_image`; inside an element with class `comic`; an image with alt `Comic` |
 | `next` | `a[rel="next"]`; class `cc-next` (ComicControl); `comic-nav-next` (Comic Easel); `navi-next` (ComicPress); a link whose text starts "next"; a picture button with alt starting "next" |
 | `first` | `rel="first"`; ComicPress and Comic Easel first-link classes; title or alt `First`; a link whose text says "first"; a picture button whose image name contains "first" |
+| `gate` | a link or button that says "over 18", or "old enough"; a picture button whose alt says "over 18" |
 
 ## Adding a path for a new comic
 
@@ -82,7 +84,8 @@ The web page writes `config/element_paths.json`; editing by hand works too:
 {
   "image": [{ "xpath": "//img[@class=\"strip-art\"]", "note": "Odd Comic", "enabled": true }],
   "next":  [{ "xpath": "//*[@class=\"onwards\"]", "note": "Odd Comic", "enabled": true }],
-  "first": [{ "xpath": "//a[@class=\"to-start\"]", "note": "Odd Comic", "enabled": true }]
+  "first": [{ "xpath": "//a[@class=\"to-start\"]", "note": "Odd Comic", "enabled": true }],
+  "gate":  [{ "xpath": "//button[@id=\"enter\"]", "note": "Odd Comic", "enabled": true }]
 }
 ```
 
@@ -92,6 +95,42 @@ The web page writes `config/element_paths.json`; editing by hand works too:
 - It is looked for in the config folder, then the starting folder, then beside the script;
   `MIRROR_ELEMENTS` names it outright.
 - Site-specific paths belong here, not in the code.
+
+## Sites with an age gate
+
+Some sites show an "are you 18?" page first, and only show the comic once its button is pressed. The
+button sets a cookie, and the site checks it on every page and often every picture. Without it, a scrape
+sees only the gate: exit 3, or worse, a picture on the gate (a warning, a banner) taken for the comic.
+
+**The sure way is the cookie itself.** Pass the gate once in your own browser, open its developer tools
+(*Application* → *Cookies* in Chrome, *Storage* in Firefox) and find what it set: `AGE_CONFIRMED=yes`,
+`consent=given` and the like. Then type it into the comic's **Cookies** box on [[The Web Page]], or give
+it on the command line with `--cookie NAME=VALUE`. Several are put apart with `;` in the box, or by
+repeating `--cookie`. It is kept in the comic's settings ([[Settings and Metadata]]) and goes with
+everything that reads the site:
+
+- the browser, before it loads the first page, so the gate never appears
+- every picture fetched, sent to the comic's site and its neighbours (`static.example.com` beside
+  `www.example.com`) and nowhere else
+- walks, archive pages, `refetch` and `insert` (see [[Chapters]])
+
+A gate's cookie usually lasts a year in a browser, but the comic's copy never expires, since it is sent
+fresh every run. It is for a gate's answer, not a login: it is written in the comic's metadata and shows in
+its run record.
+
+**Or a gate path.** The `gate` list holds the button on a gate. When a page opened by its address (a run's
+first page, or the one a fresh browser picks up from) matches one, it is pressed *before* anything else is
+looked for, so nothing on the gate can become the comic's image path. Then the page wanted is opened again,
+since many gates send you to the front page. The cookie it set goes with the pictures for the rest of that
+run. The shipped paths only know the commonest wordings; a gate that says something else needs its own.
+
+```text
+https://example.com/age-check/?next=... is the site's age gate; pressing //button[@id="enter"] to pass it.
+```
+
+A gate whose button sets its cookie with a script does nothing in a scrape, which runs without JavaScript.
+The run says so, and points to `--cookie`. **Check this page** runs JavaScript, so it can pass a gate a
+scrape cannot; it says when it pressed one.
 
 ## Several pages on one address
 

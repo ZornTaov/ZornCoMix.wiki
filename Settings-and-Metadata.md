@@ -45,7 +45,9 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
 ```
 
 - **`settings` is the only part you edit, and the only part that decides anything.** Each run builds its
-  command from it, so setting `prefix` to `true` is all it takes. Every key is written, defaults included.
+  command from it, so setting `prefix` to `true` is all it takes. Every key is written, defaults included,
+  except `cookies`, which only a comic behind an age gate has: `"cookies": {"AGE_CONFIRMED": "yes"}`, sent
+  with everything that reads its site. See [Sites with an age gate](Element-Paths#sites-with-an-age-gate).
 - **`state` and `history`** are what the scraper learned and did, rewritten each run. Web page edits are
   logged in `history.edits`; chapter corrections live in `chapters.fixes`.
 - **`info`** (optional) is what you say the comic is, for its `ComicInfo.xml`: `title`, `series`, `summary`,
