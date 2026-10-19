@@ -39,6 +39,14 @@ another part of the site.
   itself, a picture inside the heading beside its name, or a storyline's thumbnail just above its header.
   A gallery of page thumbnails, or the site's logo in its title, is nobody's banner. `try` says how many
   it found. Packing saves them as covers (below).
+- **A grid of chapter covers** with no heading at all: one box per chapter, its cover inside and a
+  number or name under it, leading to the chapter's first page. Each box starts a chapter, and a box that
+  says only `12` is named *Chapter 12*. This needs the comic walked, since a gallery of every page looks
+  the same; what tells them apart is that the boxes lead to pages far apart, in order. A cover several
+  boxes share is the site's placeholder for one not drawn yet, so those chapters get no banner.
+- **Links that aren't links:** a box with `onclick="location.href='…'"` (or `window.location`,
+  `location.assign`, `location.replace`) is read as a link, and a picture drawn with
+  `background-image: url(…)` as a picture.
 - **Shortcuts are not chapters.** Once the archive has listed its chapters in order, a later link that points
   back into them, such as a "favourite moments" or gallery section below the list, starts nothing. Its page
   stays in the chapter it was published in.
