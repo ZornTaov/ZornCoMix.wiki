@@ -132,6 +132,10 @@ A gate whose button sets its cookie with a script does nothing in a scrape, whic
 The run says so, and points to `--cookie`. **Check this page** runs JavaScript, so it can pass a gate a
 scrape cannot; it says when it pressed one.
 
+To check a page behind a gate with no gate path, put the gate's cookie in the box beside the address
+(`consent=given`, several put apart with `;`, as in the comic's **Cookies** box). Without it the check sees
+only the gate, and suggests paths for the gate's own pictures and buttons.
+
 ## Several pages on one address
 
 Some comics switch to serving a scroll of pages, or six, per address; saving only *the* image would
