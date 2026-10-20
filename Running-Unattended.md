@@ -66,7 +66,7 @@ dropped alongside waits for the next updater.
 | 1 | interrupted |
 | 2 | bad arguments |
 | 3 | no image found; on a comic that used to work, the site changed and needs a new [element path](Element-Paths) |
-| 4 | a download failed after retries |
+| 4 | a download failed after retries; if the site closed the connection on every image, try another `user_agent` ([[Settings and Metadata]]) |
 | 5 | the browser or driver would not start |
 | 6 | a page never finished loading; usually transient, retry |
 | 7 | something unexpected, printed with the error |

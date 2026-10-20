@@ -33,6 +33,7 @@ later and it resumes from where it stopped, adding only new pages. For a whole l
 | `--no-headless`; `-v` | Show the browser window; log every step. |
 | `--check` | Report which [element paths](Element-Paths) match a page, and stop. |
 | `--cookie NAME=VALUE` | A cookie the site wants first, usually its age gate's answer; repeatable. See [Sites with an age gate](Element-Paths#sites-with-an-age-gate). |
+| `--user-agent TEXT` | The name to fetch this comic's images under, for a site that refuses the library's; kept in its settings. See [[Settings and Metadata]]. |
 | `--no-direction-check`, `-m`, `-n`; `--no-multi-page` | See [[Notes and Limits]]; [Several pages on one address](Element-Paths#several-pages-on-one-address). |
 
 ## How pages are named

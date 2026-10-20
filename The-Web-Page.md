@@ -103,7 +103,8 @@ and the card says so. Uploads wait in `.uploads` at the library root until put i
 ## Edit
 
 **Edit** shows a comic's settings (next start page, page number, archive path, scrape options, the cookies
-a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate)), ended)
+a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate)), ended, and
+under **Advanced settings** a User-Agent of its own for a site that refuses the library's)
 beside pages held, last file saved, where and why the last run stopped, and recent runs - with a link to
 each of the week's updates of it in full, those that found nothing new included. Point a comic
 stuck on a broken page at the next one and press **Save and update now**. A comic being scraped cannot be
@@ -150,7 +151,9 @@ queues the job, which brings old archives up to what the comic says now. Only th
 archive is rewritten; the pages are never touched ([[Archives and ComicInfo]]).
 
 **Settings** edits `config/ComicScraper.json` ([[Settings and Metadata]]), marking values fixed on the
-command line, which win. **Element paths** edits and checks the XPaths, and exports and imports
+command line, which win. Its **Advanced settings** hold the User-Agent images and chapter pages are
+fetched under; **Use this browser's** fills in the one of the browser the page is open in, a real and
+current name. The comic's own, in Edit, has the same button. **Element paths** edits and checks the XPaths, and exports and imports
 them to share with someone else ([[Element Paths]]).
 
 ![Settings, with the progress interval marked as set on the command line](images/web-settings.png)

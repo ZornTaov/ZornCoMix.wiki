@@ -22,6 +22,7 @@ Re-read before every run, except `schedule`, read once when the waiting loop sta
 | `progress` | 60 | Seconds between progress reports; 0 is off. |
 | `max_depth` | 5 | How deep to look for comics. |
 | `schedule` | none | Daily update time, `HH:MM`. |
+| `user_agent` | a current Chrome's | The User-Agent images and chapter pages are fetched under. A site that drops the connection on every image (`Remote end closed connection without response`) is often refusing the name. A comic's own `user_agent` beats it. The scrape's browser keeps its own name either way. |
 | `pack_chapters` | true | Rewrite chapter archives after an update ([details](Chapters#keeping-chapters-current)). |
 | `refresh_chapters` | true | Re-read a chaptered comic's chapter list after an update. |
 | `add_defaults` | `prime` false, `prefix` false, `increment` 1, `javascript` false, `waittime` 0, `cbz` true, `direction_check` true, `multi_page` true | What the add form starts with. |
@@ -48,6 +49,8 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
   command from it, so setting `prefix` to `true` is all it takes. Every key is written, defaults included,
   except `cookies`, which only a comic behind an age gate has: `"cookies": {"AGE_CONFIRMED": "yes"}`, sent
   with everything that reads its site. See [Sites with an age gate](Element-Paths#sites-with-an-age-gate).
+  Likewise `user_agent`, which only a comic whose site refuses the library's `user_agent` has: the name its
+  images and chapter pages are fetched under instead.
 - **`state` and `history`** are what the scraper learned and did, rewritten each run. Web page edits are
   logged in `history.edits`; chapter corrections live in `chapters.fixes`.
 - **`info`** (optional) is what you say the comic is, for its `ComicInfo.xml`: `title`, `series`, `summary`,
