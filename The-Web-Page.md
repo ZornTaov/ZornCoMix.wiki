@@ -104,7 +104,8 @@ and the card says so. Uploads wait in `.uploads` at the library root until put i
 
 **Edit** shows a comic's settings (next start page, page number, archive path, scrape options, the cookies
 a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate)), ended, and
-under **Advanced settings** a User-Agent of its own for a site that refuses the library's)
+under **Advanced settings** a User-Agent of its own for a site that refuses the library's, and the pictures
+it shows for a page not out yet ([Pages not out yet](Element-Paths#pages-not-out-yet)))
 beside pages held, last file saved, where and why the last run stopped, and recent runs - with a link to
 each of the week's updates of it in full, those that found nothing new included. Point a comic
 stuck on a broken page at the next one and press **Save and update now**. A comic being scraped cannot be

@@ -50,7 +50,8 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
   except `cookies`, which only a comic behind an age gate has: `"cookies": {"AGE_CONFIRMED": "yes"}`, sent
   with everything that reads its site. See [Sites with an age gate](Element-Paths#sites-with-an-age-gate).
   Likewise `user_agent`, which only a comic whose site refuses the library's `user_agent` has: the name its
-  images and chapter pages are fetched under instead.
+  images and chapter pages are fetched under instead. And `placeholders`, a list of the pictures a site shows
+  where a page will be once it is out, never saved ([Pages not out yet](Element-Paths#pages-not-out-yet)).
 - **`state` and `history`** are what the scraper learned and did, rewritten each run. Web page edits are
   logged in `history.edits`; chapter corrections live in `chapters.fixes`.
 - **`info`** (optional) is what you say the comic is, for its `ComicInfo.xml`: `title`, `series`, `summary`,

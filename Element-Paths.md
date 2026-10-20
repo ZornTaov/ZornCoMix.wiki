@@ -153,3 +153,17 @@ comic has started putting several pages on one address. Each is saved in turn, n
 `state` records `pages_per_url` and `multi_page_from`, and the index gets a line per page, so chapters still
 align. `--no-multi-page` takes one page per address and is remembered in the comic's settings. Use a path
 scoped to the container (`//*[@id="pages"]/img`); `--check` suggests one for images with no id, class or alt.
+
+### Pages not out yet
+
+A comic published a week to an address often fills it a day at a time, with the same "coming soon" picture
+in every slot not out yet. Saved, that picture is a page: numbered after the last real one, sorted before the
+first (a name like `000.jpg` reads as page 0), and in the place the real page will need. Alignment then can't
+place it, so the comic can't be cut into chapters.
+
+Name that picture in the comic's **Edit**, under **Advanced settings**, as **Not out yet**: its address from
+the browser's *Copy image address*, or its path from the first `/`. On the command line it is
+`--placeholder ADDRESS`, repeatable. It is never saved. A run saves the pages before it, stops as caught up,
+and the next run starts again at that address, so each page is numbered where it stands as it comes out. A
+walk for chapters stops there too. Kept in the comic's settings as `placeholders`
+([[Settings and Metadata]]).
