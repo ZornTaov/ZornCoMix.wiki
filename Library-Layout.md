@@ -28,6 +28,6 @@ folder of loose pages as a comic. It also lets `rsync` pull `CBZs/` alone to a p
   looks. Dot-folders such as `.replaced` and `.uploads` are skipped.
 - **Moving:** `output` and `cbz_path` are stored relative to the library root, so the library can move.
   To move one comic inside it, under its author for instance, use **Move to another folder** in the web
-  page's [Edit](The-Web-Page#edit) dialog. Moving only the pages folder by hand leaves the archive or chapter
+  page's [Edit](The-Web-Page#edit) dialog, under **Advanced settings**. Moving only the pages folder by hand leaves the archive or chapter
   archives where they were, so the next packing writes a second set. The updater does notice the folder no
   longer matches `output` and corrects it rather than scraping a fresh copy.

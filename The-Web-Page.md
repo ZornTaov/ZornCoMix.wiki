@@ -102,15 +102,22 @@ and the card says so. Uploads wait in `.uploads` at the library root until put i
 
 ## Edit
 
-**Edit** shows a comic's settings (next start page, page number, archive path, scrape options, ended, and
-under **Advanced settings** the cookies a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate)),
-the **Image path** and **Next path** it remembers having found its pages by ([below](#putting-a-comics-paths-right)),
-a User-Agent of its own for a site that refuses the library's, and the pictures it shows for a page not out
-yet ([Pages not out yet](Element-Paths#pages-not-out-yet)))
-beside pages held, last file saved, where and why the last run stopped, and recent runs - with a link to
-each of the week's updates of it in full, those that found nothing new included. Point a comic
-stuck on a broken page at the next one and press **Save and update now**. A comic being scraped cannot be
-edited; a save is refused if the file changed since opening; every change is logged in `history.edits`.
+**Edit** shows a comic's settings beside pages held, last file saved, where and why the last run stopped,
+and recent runs - with a link to each of the week's updates of it in full, those that found nothing new
+included. Up front are the everyday ones: next start page, page number, the wait before next, javascript,
+firefox, make cbz, the chapter list, and ended. Point a comic stuck on a broken page at the next one and
+press **Save and update now**.
+
+Folded away under **Advanced settings** is everything that, set wrongly, can save the wrong pages, number them
+wrongly or put the comic somewhere else: the archive path; **number pages**, **direction check** and
+**several pages an address**; the cookies a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate));
+the **Image path** and **Next path** it remembers having found its pages by ([below](#putting-a-comics-paths-right));
+a User-Agent of its own for a site that refuses the library's; the pictures it shows for a page not out yet
+([Pages not out yet](Element-Paths#pages-not-out-yet)); and **Move to another folder** and **Go back to an
+earlier page**. It opens by itself for a comic with cookies, a User-Agent or pictures not out yet of its own.
+
+A comic being scraped cannot be edited; a save is refused if the file changed since opening; every change is
+logged in `history.edits`.
 
 ### Putting a comic's paths right
 
@@ -124,7 +131,7 @@ shape is checked: one XPath, starting with `/`.
 
 ### Going back to an earlier page
 
-**Go back to an earlier page** (beside **Move to another folder**) takes a comic back so the next update
+**Go back to an earlier page** (under **Advanced settings**) takes a comic back so the next update
 fetches its newest pages again. It is for pages saved as the wrong picture, or saved past a next link that
 went wrong. Put the path right first, then:
 
@@ -149,7 +156,7 @@ plugin's program keeps where it is up to itself. The same from the command line 
 
 ![Editing a comic chaptered from its archive page](images/web-edit.png)
 
-**Move to another folder** (folded away under Status) moves a comic, under its author for instance. Type
+**Move to another folder** (under **Advanced settings**) moves a comic, under its author for instance. Type
 or pick the folder, such as `Uncompressed/SomeAuthor`. Every folder under Uncompressed is offered, and so
 is every folder on the CBZs shelf, as its matching Uncompressed folder: an author whose archives are filed
 on the shelf is offered before any of their comics' pages are there. Then
