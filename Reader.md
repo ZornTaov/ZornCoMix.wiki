@@ -16,8 +16,9 @@ library are what you say a comic is, from its info page, and the covers you choo
 - **New pages, not unread issues.** The library has shelves for *New pages* (comics you had caught up on
   that have gained pages since; opening one starts at the first new page - and, for a series kept as one
   archive per hundred pages or per issue, the next archive once it arrives after you finished the last),
-  *Continue reading*, *Not
-  started*, *Caught up* and *Ended*. A comic is only "ended" when you mark it so in the scraper.
+  *Continue reading* and *Recently updated*, at the top of the library and of any folder, series or author
+  you're in, above its folders and comics. A comic read through that is marked ended in the scraper says
+  *Ended* on its cover; it is only "ended" when you mark it so there.
 - **Recently updated** lists every comic that has gained pages lately, read or not, newest first, with
   what it gained and when in the corner of its cover. The ⚙ beside *Refresh* sets how many days a comic
   stays there (14 to start with; 0 leaves the shelf out), and whether reading a comic's new pages - reading
