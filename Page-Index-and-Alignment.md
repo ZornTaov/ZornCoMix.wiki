@@ -17,7 +17,10 @@ The walk follows the comic from page one recording each page's address, image an
 nothing**. It writes as it goes, so a stopped walk resumes. `--start URL` says where the comic begins;
 `--first` follows the comic's first-page link when the metadata only knows a later page. If no
 [first-page path](Element-Paths) matches, it stops without writing, since an index begun mid-comic numbers
-every page wrong. The index is kept under `config/index/` and can be deleted at any time; a walk rebuilds it.
+every page wrong. It finds the image and presses next by the paths the comic's scrapes remember
+(`state.image_xpath` and `state.next_xpath`, set right under **Advanced settings**), so it follows the
+links an update follows. The index is kept under `config/index/` and can be deleted at any time; a walk
+rebuilds it. `--restart` deletes the index there is before walking.
 
 ### WordPress: no walk needed
 
