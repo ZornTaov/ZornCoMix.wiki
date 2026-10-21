@@ -102,14 +102,50 @@ and the card says so. Uploads wait in `.uploads` at the library root until put i
 
 ## Edit
 
-**Edit** shows a comic's settings (next start page, page number, archive path, scrape options, the cookies
-a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate)), ended, and
-under **Advanced settings** a User-Agent of its own for a site that refuses the library's, and the pictures
-it shows for a page not out yet ([Pages not out yet](Element-Paths#pages-not-out-yet)))
+**Edit** shows a comic's settings (next start page, page number, archive path, scrape options, ended, and
+under **Advanced settings** the cookies a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate)),
+the **Image path** and **Next path** it remembers having found its pages by ([below](#putting-a-comics-paths-right)),
+a User-Agent of its own for a site that refuses the library's, and the pictures it shows for a page not out
+yet ([Pages not out yet](Element-Paths#pages-not-out-yet)))
 beside pages held, last file saved, where and why the last run stopped, and recent runs - with a link to
 each of the week's updates of it in full, those that found nothing new included. Point a comic
 stuck on a broken page at the next one and press **Save and update now**. A comic being scraped cannot be
 edited; a save is refused if the file changed since opening; every change is logged in `history.edits`.
+
+### Putting a comic's paths right
+
+An update tries the image and next paths it remembers before any list, and keeps them for as long as they
+match anything. One that matches the wrong thing is never corrected by itself: an image path that finds the
+site's logo or a user icon saves it as page after page, and a next path that stays on the page makes every
+update stop there as caught up. **Advanced settings** shows both, with the library's element paths offered
+under each box. Pick or type the right one (the page check under **Element paths** says which match a page),
+or empty the box to have the next update search the lists again and keep the first that matches. Only the
+shape is checked: one XPath, starting with `/`.
+
+### Going back to an earlier page
+
+**Go back to an earlier page** (beside **Move to another folder**) takes a comic back so the next update
+fetches its newest pages again. It is for pages saved as the wrong picture, or saved past a next link that
+went wrong. Put the path right first, then:
+
+- Type the first page to take off in **From page**, or press **Undo** beside a run under **Recent runs and
+  edits** to go back to the page that run started on.
+- Press **See what would go**. It lists the pages and archives that would be set aside, where the next
+  update would start, and which chapters change. **Go back** only becomes available after that.
+- That page and every page after it go into the comic's `.set aside` folder; nothing is deleted. The record
+  of which page is which and its alignment are cut back, with a copy of each kept beside it in
+  `config/index` (`….rewound-<time>.jsonl`). A record read from a site's own list of posts is kept whole,
+  since it is the site's. A chapter that started among the pages taken off is taken out and its archive set
+  aside; the chapter they joined is cut short and its archive written again. A single archive is written
+  afresh from the pages left.
+- The next start page and page number are set to the first page taken off, and the change shows under the
+  comic's edits, with each go-back recorded in `history.rewinds`.
+
+Going back is a queued job, so it never runs during a scrape. The comic can't be edited while it waits.
+Then reopen the comic and press **Save and update now**. Only **Its address** needs filling in, and only
+when the comic was never walked and no run started at that page. A plugin's comic can't go back, since its
+plugin's program keeps where it is up to itself. The same from the command line is
+[`chapters.py rewind`](Page-Index-and-Alignment#going-back-to-an-earlier-page).
 
 ![Editing a comic chaptered from its archive page](images/web-edit.png)
 

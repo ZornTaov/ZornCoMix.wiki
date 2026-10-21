@@ -66,6 +66,10 @@ A comic remembers the image path that found its pages. On a page where that path
 - **The same picture as the comic on 5 pages in a row** (code 11) stops the run: a menu drawn as a picture
   below every comic, say, found by a path meant for another site. The message names the path that found it
   and the pages already saved as it, to take out, and suggests `--check` on the page to find the right path.
+- **A remembered path that keeps matching the wrong picture** - fewer than five pages running, or each one
+  different - goes on being used. Put it right in the comic's **Edit**, under **Advanced settings**, and take
+  the pages it saved back off with [Going back to an earlier page](The-Web-Page#going-back-to-an-earlier-page),
+  which puts the index, the chapters and the next start page back to before them as well.
 
 ## Filenames
 

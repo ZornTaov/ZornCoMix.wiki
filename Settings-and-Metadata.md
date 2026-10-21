@@ -53,7 +53,10 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
   images and chapter pages are fetched under instead. And `placeholders`, a list of the pictures a site shows
   where a page will be once it is out, never saved ([Pages not out yet](Element-Paths#pages-not-out-yet)).
 - **`state` and `history`** are what the scraper learned and did, rewritten each run. Web page edits are
-  logged in `history.edits`; chapter corrections live in `chapters.fixes`.
+  logged in `history.edits`; chapter corrections live in `chapters.fixes`. `state.image_xpath` and
+  `state.next_xpath` are the paths it found the comic by, tried first next time; edit them in the web page's
+  **Advanced settings** rather than here. Each time the comic was taken back to an earlier page is in
+  `history.rewinds`, with the files that were set aside.
 - **`info`** (optional) is what you say the comic is, for its `ComicInfo.xml`: `title`, `series`, `summary`,
   `year`, `writer`, `penciller`, `genre`, `tags` and `web`, and any other schema tag by its ComicInfo name
   (`"Publisher": "SomePublisher"`, `"Manga": "YesAndRightToLeft"`, `"Volume": 2`). Anything said here wins

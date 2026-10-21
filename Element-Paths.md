@@ -6,7 +6,10 @@ your own (for exit code 3, a redesign, several pages on one address, or a site t
 ## How they are used
 
 Each list is tried in order until one matches; the winner is remembered per comic and tried first next
-time. The `first` list is only used by a walk to get back to page 1, and the `gate` list only on a page
+time, for as long as it matches anything. A remembered path that matches the wrong thing is put right in the
+comic's **Edit**, under **Advanced settings** ([Putting a comic's paths right](The-Web-Page#putting-a-comics-paths-right)),
+and pages already saved wrongly are taken back with [Going back to an earlier page](The-Web-Page#going-back-to-an-earlier-page).
+The `first` list is only used by a walk to get back to page 1, and the `gate` list only on a page
 opened by its address ([below](#sites-with-an-age-gate)). The scripts ship a short generic set in
 `comiclib/elements.py`, mainly as examples; most libraries add a few of their own.
 

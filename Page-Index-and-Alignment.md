@@ -90,6 +90,27 @@ it. Later chapters start one page later and are flagged for repacking. It needs 
 `renumber` first otherwise), and in a 500-page comic renames about 400 files, hence `--dry-run`. Also in
 the web page under **Chapter boundaries**.
 
+## Going back to an earlier page
+
+When a run saved the wrong picture page after page, or followed the wrong next link, put the comic's path
+right and take it back to before those pages:
+
+```sh
+python chapters.py rewind "D:/Comics/Uncompressed/MyComic" --from 2686 --dry-run   # say what would go
+python chapters.py rewind "D:/Comics/Uncompressed/MyComic" --from 2686 --root "D:/Comics"
+python chapters.py rewind "D:/Comics/Uncompressed/MyComic" --run 0f3a…   # to where a run in history.runs started
+```
+
+Page 2686 and every page after it move into the comic's `.set aside` folder. The index and alignment are
+cut back to page 2685, with a copy of each kept beside it as `….rewound-<time>.jsonl` and
+`….rewound-<time>.align.json`. An index read from a site's list of posts reaches past the files and is kept
+whole, the alignment forgetting only which file was which. The next start page and page number become page
+2686's, chapters past it are taken out and their archives set aside, and the archives left are packed again.
+The alignment decides which file is which page where it places one, the number in its name otherwise, so a
+comic never walked goes back by its numbered files. Where page 2686 is comes from the index, or the run that
+started there; when neither knows, give it with `--url`. Also in the web page, under
+[Going back to an earlier page](The-Web-Page#going-back-to-an-earlier-page).
+
 ## A page the site itself has lost
 
 A page the site no longer has (the links jump past `issue-1-page-25`) can only come from elsewhere, such as
