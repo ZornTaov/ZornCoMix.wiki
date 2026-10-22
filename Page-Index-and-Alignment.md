@@ -56,7 +56,9 @@ Then two checks:
   **another** file in the folder is a conflict.
 
 Alignment must **settle** before chaptering or renumbering. Pages missing from the folder are listed but
-block nothing; files that fit no page, and size conflicts, do block it.
+block nothing; files that fit no page, and size conflicts, do block it. When names and sizes cannot settle
+it, [say which file is which page](#saying-which-file-is-which-page) by hand. `chapters.py align <folder>
+--dry-run` lines the comic up and says what it comes to without writing anything.
 
 **Pages the folder lost** (deleted, or never saved because something else was saved in their place):
 `chapters.py refetch <folder> --missing` fetches every page the walk has and the folder doesn't, named as a
@@ -127,7 +129,43 @@ python chapters.py recovered "D:/Comics/Uncompressed/MyComic" --file X --forget
 ```
 
 Name the file so it **sorts where it reads**; that decides its place. It skips alignment, joins the chapter
-of the page before it, and keeps its note so nobody has to work out its story again.
+of the page before it, and keeps its note so nobody has to work out its story again. To place it after a
+particular page whatever its name, use `pagefix --file X --after N` (below) instead.
+
+## Saying which file is which page
+
+Some comics no rule can line up: a site showing the page before's picture in a page's slot (so the site's
+size for that page belongs to another file), a site showing one page twice at two addresses, a page found
+elsewhere. `chapters.py pagefix` says what the truth is, and the comic is lined up again at once:
+
+```sh
+python chapters.py pagefix "D:/Comics/Uncompressed/MyComic" --at 1428 --file "1428.jpg" --note "the site shows 1427 here"
+python chapters.py pagefix "D:/Comics/Uncompressed/MyComic" --at "https://example.com/comic/40-2/" --drop
+python chapters.py pagefix "D:/Comics/Uncompressed/MyComic" --file "found.png" --after 25
+python chapters.py pagefix "D:/Comics/Uncompressed/MyComic" --at 1428 --picture "D:/Downloads/the-real-1428.png"
+python chapters.py pagefix "D:/Comics/Uncompressed/MyComic"                      # list what has been said
+python chapters.py pagefix "D:/Comics/Uncompressed/MyComic" --at 1428 --forget   # or --file X --forget, or --clear
+```
+
+- **Pin** (`--at` with `--file`): that page is that file, whatever names and sizes say. Pins are what the
+  rest of the comic is lined up between, the site's size for a pinned page is not held against it, and a
+  `refetch` leaves a pinned page alone (fetched again, it would become the very picture it was pinned
+  against) unless `--page` names it.
+- **Drop** (`--at` with `--drop`): that line of the walk is no page. It keeps its number, since position is
+  meaning in the index, and holds no file; `refetch --missing` does not count it missing.
+- **Place** (`--file` with `--after`): a file the walk never saw reads after that page, wherever its name
+  sorts. Without `--after` it reads where its name sorts, as `recovered` does.
+- **New picture** (`--at` with `--picture`, a file or an address): saves the right picture for the page in
+  place of the one held for it, which goes into the comic's `.set aside` folder, keeping its name with the
+  ending its bytes call for, and pins the page to it.
+
+`--at` takes a page number or address; for an address holding several pictures, `--src` says which. Each fix
+is kept in the comic's metadata as `page_fixes`, named by the page's address, so it outlives every scrape, a
+fresh walk and a fresh alignment, and still means the same page after the comic grows. Renumbering, `insert`
+and `refetch --as-named` carry a fix along with its file. A fix that cannot be used (a pin to a file no longer
+here, two pins that read out of order) is said, and the comic does not settle until it is put right; one
+whose page the index does not reach yet waits. Also in the web page, under
+**Pages** in the [comic's editor](The-Web-Page#edit).
 
 ## Lining up by write time
 

@@ -27,7 +27,7 @@ return `{"queued": <id>, "label": "..."}` and their progress appears in `GET /ap
 | --- | --- | --- |
 | Library | Comics in the library and their details | `GET /api/comics`, `GET /api/comic?name=…` |
 | Running | Updates, the job queue, and stopping jobs | `GET /api/state`, `POST /api/update`, `POST /api/stop` |
-| Chapters | Chapter detection, correction, page insertion | `POST /api/chapterize`, `POST /api/pages` |
+| Chapters | Chapter detection, correction, page insertion, which file is which page | `POST /api/chapterize`, `POST /api/pages`, `POST /api/pagefix` |
 | Elements | XPath element paths for finding images and links | `GET /api/elements`, `POST /api/check` |
 | Config | Library-wide settings | `GET /api/config`, `POST /api/config` |
 | Plugins | Scraper plugins — listing, installing, setup | `GET /api/plugins`, `POST /api/plugins/install` |

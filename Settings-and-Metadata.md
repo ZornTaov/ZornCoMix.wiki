@@ -64,6 +64,11 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
   the site's front page as `web`), and every run and pack carries it into the archives. Leave a key out to
   keep the worked-out value. A value the schema would refuse - a year or volume that isn't a whole number, a
   reading direction not on its list - is dropped. **Edit ComicInfo** on the web page edits this block.
+- **`page_fixes`** (optional) is which file is which page, said by hand where lining the comic up cannot
+  settle it: `{"what": "pin", "url": "...", "file": "1428.jpg"}`, `{"what": "drop", "url": "..."}` or
+  `{"what": "stray", "file": "found.png", "after": "..."}`, each with when it was `made` and an optional
+  `note`. Every scrape carries it and every alignment uses it. **Pages** on the web page, or
+  `chapters.py pagefix`, edit it ([details](Page-Index-and-Alignment#saying-which-file-is-which-page)).
 - **`ended`** is yours; a scrape never sets it. `state.completed` only means that run reached the latest
   page. See [[Notes and Limits]].
 - `output` and `cbz_path` are relative to the library root, and `output` self-corrects when a comic is moved.

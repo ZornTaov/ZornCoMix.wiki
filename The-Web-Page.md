@@ -184,6 +184,17 @@ to pick from, by number and name; an unwalked one takes a number or address. Eac
 
 ![Chapter boundaries for a comic of three chapters, each starting at its cover](images/web-chapter-boundaries.png)
 
+**Pages** shows which file is which page, as the comic was last lined up against its walk, and says whether
+it settled and what stood in the way: a page whose size by the site is another file's, a file that is not
+the picture the site shows, a stretch that does not count out, a file no page claims. It opens on *what needs
+looking at*, each with a page either side; it can show *what was said by hand* or *every page*, or go to a
+page by number. On each page, **Pin** says the page is the file in its box (pick or type another), **Not a
+page** says the line is no page at all, and **New picture** saves the right picture for it, chosen from this
+computer or given by its address, setting the old file aside and pinning the page to the new one. A file
+no page claims can be placed after a page. **Undo** takes one back, **Undo every page fix** all of them.
+Every change is kept in the comic's metadata and the comic is lined up again at once
+([details](Page-Index-and-Alignment#saying-which-file-is-which-page)).
+
 **Edit ComicInfo** says what the comic is, for the `ComicInfo.xml` in every archive it has: title, series,
 writer, artist, year, genre, tags, web address and summary, and any other tag of the schema added from *Add a
 field* at the end (publisher, language, reading direction, age rating and so on; a tag with a fixed list of
