@@ -187,8 +187,9 @@ to pick from, by number and name; an unwalked one takes a number or address. Eac
 **Pages** shows which file is which page, as the comic was last lined up against its walk, and says whether
 it settled and what stood in the way: a page whose size by the site is another file's, a file that is not
 the picture the site shows, a stretch that does not count out, a file no page claims. It opens on *what needs
-looking at*, each with a page either side; it can show *what was said by hand* or *every page*, or go to a
-page by number. On each page, **Pin** says the page is the file in its box (pick or type another), **Not a
+looking at*, each with a page either side; it can show *what was said by hand* or *every page*, a hundred
+rows at a time (**Earlier** and **Later** move between them), or go to a page by number, which opens the
+hundred holding it. On each page, **Pin** says the page is the file in its box (pick or type another), **Not a
 page** says the line is no page at all, and **New picture** saves the right picture for it, chosen from this
 computer or given by its address, setting the old file aside and pinning the page to the new one. A file
 no page claims can be placed after a page. **Undo** takes one back, **Undo every page fix** all of them.
