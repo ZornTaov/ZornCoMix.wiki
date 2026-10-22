@@ -113,7 +113,10 @@ buttons at the foot are the tab's own:
 - **Pages**: which file is which page, **Walk it again**, and **Go back to an earlier page** ([below](#pages)).
 - **ComicInfo**: what the comic's archives say it is ([below](#comicinfo)).
 - **History**: its recent runs, a link to each of the week's updates of it in full (those that found nothing
-  new included), and its edits.
+  new included), and its edits. **Undo** beside a run takes the comic back to where that run started
+  ([below](#going-back-to-an-earlier-page)).
+
+![The History tab with one run and its log](images/web-edit-history.png)
 
 A plugin's comic has no Chapters or Pages tab, since its plugin's runs number its pages.
 
@@ -226,6 +229,8 @@ writes it into the archives already there - the single archive, every chapter ar
 comic cut every N pages - each chapter keeping its own title and address. Saved with nothing changed it still
 queues the job, which brings old archives up to what the comic says now. Only the ComicInfo at the end of each
 archive is rewritten; the pages are never touched ([[Archives and ComicInfo]]).
+
+![The ComicInfo tab of a comic kept as three chapter archives](images/web-edit-comicinfo.png)
 
 **Settings** edits `config/ComicScraper.json` ([[Settings and Metadata]]), marking values fixed on the
 command line, which win. Its **Advanced settings** hold the User-Agent images and chapter pages are
