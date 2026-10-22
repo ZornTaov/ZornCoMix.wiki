@@ -117,6 +117,8 @@ buttons at the foot are the tab's own:
 
 A plugin's comic has no Chapters or Pages tab, since its plugin's runs number its pages.
 
+![The Settings tab of a comic chaptered from its archive page](images/web-edit.png)
+
 Folded away under **Advanced settings** is everything that, set wrongly, can save the wrong pages, number them
 wrongly or put the comic somewhere else: the archive path; **number pages**, **direction check** and
 **several pages an address**; the cookies a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate));
@@ -163,8 +165,6 @@ when the comic was never walked and no run started at that page. A plugin's comi
 plugin's program keeps where it is up to itself. The same from the command line is
 [`chapters.py rewind`](Page-Index-and-Alignment#going-back-to-an-earlier-page).
 
-![Editing a comic chaptered from its archive page](images/web-edit.png)
-
 **Move to another folder** (under **Advanced settings**) moves a comic, under its author for instance. Type
 or pick the folder, such as `Uncompressed/SomeAuthor`. Every folder under Uncompressed is offered, and so
 is every folder on the CBZs shelf, as its matching Uncompressed folder: an author whose archives are filed
@@ -194,7 +194,7 @@ Below, **Where each chapter starts** lists chapters by the title of their first 
 to pick from, by number and name; an unwalked one takes a number or address. Each change is a lasting
 [correction](Chapters#putting-a-boundary-right-by-hand).
 
-![Chapter boundaries for a comic of three chapters, each starting at its cover](images/web-chapter-boundaries.png)
+![The Chapters tab of a comic of three chapters, each starting at its cover](images/web-chapter-boundaries.png)
 
 ### Pages
 
@@ -212,6 +212,8 @@ old record set aside, for a record nothing else can put right (the tab follows t
 open).
 Every change is kept in the comic's metadata and the comic is lined up again at once
 ([details](Page-Index-and-Alignment#saying-which-file-is-which-page)).
+
+![The Pages tab showing every page of a settled comic](images/web-edit-pages.png)
 
 ### ComicInfo
 
