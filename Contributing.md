@@ -11,9 +11,26 @@ python -m pytest -m "not browser"    # only what needs no browser, in seconds
 python -m pytest -n 0                # one test at a time, for reading output
 ```
 
+The tests are kept in a folder per area of the code - `scrape`, `chapters`, `archives`, `library`,
+`plugins` and `web` - so you can run just the part you are working on:
+
+```sh
+python -m pytest tests/web                       # one area
+python -m pytest -m "chapters and not browser"   # an area's offline tests
+python -m pytest --affected                      # the areas your branch has changed since origin/main
+python -m pytest --affected=main                 # ... since another starting point
+```
+
+`--affected` lists at the top of the run which changed files picked which areas. A change to something
+every area depends on, or to a file it does not know, runs everything.
+
 The tests serve made-up comics on a local port and run the real scripts against them, each in its own
 library and settings folder, touching nothing of yours and nothing online. Tests needing Chrome skip
-themselves without it. The container needs none of this. Developer notes are in
+themselves without it. The container needs none of this. The reader's tests are separate: run
+`python -m pytest` in `reader/`, and `npm test` in `reader/web`.
+
+Every pull request runs all of them on GitHub - the updater's tests with and without a browser, and both
+of the reader's - and shows the result on the pull request. Developer notes are in
 [CLAUDE.md](https://github.com/ZornTaov/ZornCoMix/blob/main/CLAUDE.md).
 
 ## Credits
