@@ -26,7 +26,7 @@ schema such as the publisher or the reading direction - comes from the comic's `
 [`mirror_metadata.json`](Settings-and-Metadata#mirror_metadatajson). The next append or pack writes it into the
 archive; a chapter archive takes everything but the title and address, which stay the chapter's own. Editing
 `ComicInfo.xml` inside a scraped comic's archive by hand doesn't last: the next append rewrites it from the
-metadata. Edit it instead with **Edit ComicInfo** in the comic's editor on [[The Web Page]], which writes it
+metadata. Edit it instead on the **ComicInfo** tab of the comic's editor on [[The Web Page]], which writes it
 into every archive the comic already has, or from the [[Reader]], which can also change a whole folder or
 series at once, archives from elsewhere included. `Number`, `Count`, `Notes`, `PageCount` and `Pages` are
 always worked out and are not offered.

@@ -96,7 +96,7 @@ python chapters.py insert "D:/Comics/Uncompressed/MyComic" --dry-run --url "http
 changes nothing; then later files shift along one, the index learns the page, and alignment re-runs to prove
 it. Later chapters start one page later and are flagged for repacking. It needs page-numbered files (run
 `renumber` first otherwise), and in a 500-page comic renames about 400 files, hence `--dry-run`. Also in
-the web page under **Chapter boundaries**.
+the web page, on a comic's **Chapters** tab.
 
 ## Going back to an earlier page
 

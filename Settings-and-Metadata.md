@@ -63,7 +63,7 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
   over what a plugin's downloader said and what the scraper works out (the folder name as title and series,
   the site's front page as `web`), and every run and pack carries it into the archives. Leave a key out to
   keep the worked-out value. A value the schema would refuse - a year or volume that isn't a whole number, a
-  reading direction not on its list - is dropped. **Edit ComicInfo** on the web page edits this block.
+  reading direction not on its list - is dropped. The **ComicInfo** tab of a comic's editor on the web page edits this block.
 - **`page_fixes`** (optional) is which file is which page, said by hand where lining the comic up cannot
   settle it: `{"what": "pin", "url": "...", "file": "1428.jpg"}`, `{"what": "drop", "url": "..."}` or
   `{"what": "stray", "file": "found.png", "after": "..."}`, each with when it was `made` and an optional

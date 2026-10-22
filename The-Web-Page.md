@@ -74,7 +74,7 @@ ones named in Settings:
 Options apply to every row, so add comics needing different options in separate batches. A folder that is
 already a comic is refused.
 
-**Check chapter list** (beside Settings, and in Edit) reads an archive page and says what it would be
+**Check chapter list** (beside Settings, and as **Check it** on a comic's **Chapters** tab) reads an archive page and says what it would be
 read as: how many chapters, what each is called and where it starts. It downloads, walks and saves
 nothing, so it is the cheap way to find out whether a page is usable before giving it to a comic.
 
@@ -102,19 +102,28 @@ and the card says so. Uploads wait in `.uploads` at the library root until put i
 
 ## Edit
 
-**Edit** shows a comic's settings beside pages held, last file saved, where and why the last run stopped,
-and recent runs - with a link to each of the week's updates of it in full, those that found nothing new
-included. Up front are the everyday ones: next start page, page number, the wait before next, javascript,
-firefox, make cbz, the chapter list, and ended. Point a comic stuck on a broken page at the next one and
-press **Save and update now**.
+**Edit** opens a comic's editor, in five tabs; each reads what it needs the first time it is shown, and the
+buttons at the foot are the tab's own:
+
+- **Settings**: pages held, last file saved, where and why the last run stopped, and the everyday settings -
+  next start page, page number, the wait before next, javascript, firefox, make cbz, and ended. Point a comic
+  stuck on a broken page at the next one and press **Save and update now**.
+- **Chapters**: the chapter list or **Or cut every**, **Work out chapters**, and where each chapter starts
+  ([below](#chaptering)).
+- **Pages**: which file is which page, **Walk it again**, and **Go back to an earlier page** ([below](#pages)).
+- **ComicInfo**: what the comic's archives say it is ([below](#comicinfo)).
+- **History**: its recent runs, a link to each of the week's updates of it in full (those that found nothing
+  new included), and its edits.
+
+A plugin's comic has no Chapters or Pages tab, since its plugin's runs number its pages.
 
 Folded away under **Advanced settings** is everything that, set wrongly, can save the wrong pages, number them
 wrongly or put the comic somewhere else: the archive path; **number pages**, **direction check** and
 **several pages an address**; the cookies a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate));
 the **Image path** and **Next path** it remembers having found its pages by ([below](#putting-a-comics-paths-right));
 a User-Agent of its own for a site that refuses the library's; the pictures it shows for a page not out yet
-([Pages not out yet](Element-Paths#pages-not-out-yet)); and **Move to another folder** and **Go back to an
-earlier page**. It opens by itself for a comic with cookies, a User-Agent or pictures not out yet of its own.
+([Pages not out yet](Element-Paths#pages-not-out-yet)); and **Move to another folder**. It opens by itself for
+a comic with cookies, a User-Agent or pictures not out yet of its own.
 
 A comic being scraped cannot be edited; a save is refused if the file changed since opening; every change is
 logged in `history.edits`.
@@ -131,12 +140,12 @@ shape is checked: one XPath, starting with `/`.
 
 ### Going back to an earlier page
 
-**Go back to an earlier page** (under **Advanced settings**) takes a comic back so the next update
+**Go back to an earlier page** (on the **Pages** tab) takes a comic back so the next update
 fetches its newest pages again. It is for pages saved as the wrong picture, or saved past a next link that
 went wrong. Put the path right first, then:
 
-- Type the first page to take off in **From page**, or press **Undo** beside a run under **Recent runs and
-  edits** to go back to the page that run started on.
+- Type the first page to take off in **From page**, or press **Undo** beside a run under **History** to go
+  back to the page that run started on.
 - Press **See what would go**. It lists the pages and archives that would be set aside, where the next
   update would start, and which chapters change. **Go back** only becomes available after that.
 - That page and every page after it go into the comic's `.set aside` folder; nothing is deleted. The record
@@ -171,12 +180,15 @@ another comic. Folders left empty, such as an old author's, are removed. The mov
 edits. A cover the [[Reader]] wrote beside the archive moves with it. The reader's next scan carries over
 where you were up to, the comic's reader settings and its chosen cover.
 
-**Chaptering a library comic:** set its **chapter list** to the archive page (walked once if there is no
-index; the single archive goes once every page is placed), or leave it blank to read chapters from the page
-addresses (`/comic/issue-4-page-7`), or blank with **Or cut every** N
-([details](Chapters#every-so-many-pages)); then press **Work out chapters**.
+### Chaptering
 
-**Chapter boundaries** lists chapters by the title of their first page. Rename one, move its start, mark it
+On the **Chapters** tab, set the **chapter list** to the archive page (walked once if there is no index; the
+single archive goes once every page is placed), or leave it blank to read chapters from the page addresses
+(`/comic/issue-4-page-7`), or blank with **Or cut every** N ([details](Chapters#every-so-many-pages)); then press
+**Work out chapters**. **Check it** reads the chapter list page and says what it would be read as, changing
+nothing.
+
+Below, **Where each chapter starts** lists chapters by the title of their first page. Rename one, move its start, mark it
 *not a chapter*, add one by page number and name, or insert a skipped page
 ([details](Page-Index-and-Alignment#a-page-the-comics-own-links-skip)). A walked comic offers its own pages
 to pick from, by number and name; an unwalked one takes a number or address. Each change is a lasting
@@ -184,7 +196,9 @@ to pick from, by number and name; an unwalked one takes a number or address. Eac
 
 ![Chapter boundaries for a comic of three chapters, each starting at its cover](images/web-chapter-boundaries.png)
 
-**Pages** shows which file is which page, as the comic was last lined up against its walk, and says whether
+### Pages
+
+The **Pages** tab shows which file is which page, as the comic was last lined up against its walk, and says whether
 it settled and what stood in the way: a page whose size by the site is another file's, a file that is not
 the picture the site shows, a stretch that does not count out, a file no page claims. It opens on *what needs
 looking at*, each with a page either side; it can show *what was said by hand* or *every page*, a hundred
@@ -194,11 +208,14 @@ page** says the line is no page at all, and **New picture** saves the right pict
 computer or given by its address, setting the old file aside and pinning the page to the new one. A file
 no page claims can be placed after a page. **Undo** takes one back, **Undo every page fix** all of them.
 **Line it up again** reads the folder afresh; **Walk it again** queues a walk from the comic's first page, its
-old record set aside, for a record nothing else can put right (the dialog follows the walk while it is open).
+old record set aside, for a record nothing else can put right (the tab follows the walk while the editor is
+open).
 Every change is kept in the comic's metadata and the comic is lined up again at once
 ([details](Page-Index-and-Alignment#saying-which-file-is-which-page)).
 
-**Edit ComicInfo** says what the comic is, for the `ComicInfo.xml` in every archive it has: title, series,
+### ComicInfo
+
+The **ComicInfo** tab says what the comic is, for the `ComicInfo.xml` in every archive it has: title, series,
 writer, artist, year, genre, tags, web address and summary, and any other tag of the schema added from *Add a
 field* at the end (publisher, language, reading direction, age rating and so on; a tag with a fixed list of
 values offers that list). A box left empty keeps what is worked out, shown greyed. It is kept in the comic's
