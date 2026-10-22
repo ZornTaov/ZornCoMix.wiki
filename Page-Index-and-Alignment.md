@@ -20,7 +20,10 @@ nothing**. It writes as it goes, so a stopped walk resumes. `--start URL` says w
 every page wrong. It finds the image and presses next by the paths the comic's scrapes remember
 (`state.image_xpath` and `state.next_xpath`, set right under **Advanced settings**), so it follows the
 links an update follows. The index is kept under `config/index/` and can be deleted at any time; a walk
-rebuilds it. `--restart` deletes the index there is before walking.
+rebuilds it. `--restart` walks from the first page again, setting the index there is (and its alignment)
+aside as `….replaced-<time>.jsonl` first: for an index begun part way through, or one an older scrape got
+wrong by folding the several pictures of one address into one line, since a walk only ever adds to the end.
+The web page's **Walk it again**, in a comic's **Pages**, does the same as a queued job.
 
 ### WordPress: no walk needed
 

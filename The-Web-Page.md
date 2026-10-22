@@ -193,6 +193,8 @@ hundred holding it. On each page, **Pin** says the page is the file in its box (
 page** says the line is no page at all, and **New picture** saves the right picture for it, chosen from this
 computer or given by its address, setting the old file aside and pinning the page to the new one. A file
 no page claims can be placed after a page. **Undo** takes one back, **Undo every page fix** all of them.
+**Line it up again** reads the folder afresh; **Walk it again** queues a walk from the comic's first page, its
+old record set aside, for a record nothing else can put right (the dialog follows the walk while it is open).
 Every change is kept in the comic's metadata and the comic is lined up again at once
 ([details](Page-Index-and-Alignment#saying-which-file-is-which-page)).
 
