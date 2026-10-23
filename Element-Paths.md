@@ -43,6 +43,10 @@ saving nothing.
 ### Writing paths that last
 
 - **Image paths end on the `<img>`**, whose `src` is saved: `//*[@id="comic"]//img`, not `//*[@id="comic"]`.
+- **Or on a link to the full-size picture.** On a site that shows each page small, linked to the same page
+  at full size, end the path on the `<a>`: `//*[@id="strip"]/a[img]` saves what the link's `href` points
+  to. Only the link the path itself picks out counts. A picture inside a link to the next page, as most
+  comic themes have, is still saved by its own `src`.
 - **Use `id`s and `class`es, not positions:** `//div[@id="strip"]/img` survives a redesign;
   *Copy XPath*'s `/html/body/div[3]/div[1]/img` does not.
 - **Keep next paths to `<a>`:** a `<link rel="next">` matches too but goes nowhere. Next links to another
