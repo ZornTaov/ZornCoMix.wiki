@@ -52,8 +52,9 @@ saving nothing.
 - **Keep next paths to `<a>`:** a `<link rel="next">` matches too but goes nowhere. Next links to another
   site are never followed.
 - **A next path may match the nav bar twice.** When a page draws its navigation above and below the comic
-  and one copy's next points back at the page itself, the copy that leads on is pressed. Only when every
-  match leads back to the page is it taken as the newest page.
+  and one copy's next points back - at the page itself, or at a page already passed - the copy that leads
+  on is pressed. A page counts as passed when this run saved it or the comic's page index puts it earlier.
+  Only when every match leads back is it taken as the newest page, or as a comic wrapping to its start.
 - **Order matters:** the first match wins, so put comic-specific paths above general ones (drag the handle
   or use the arrows).
 - **Note what it is for**, usually the comic's name; it is the only record of why it is there.
