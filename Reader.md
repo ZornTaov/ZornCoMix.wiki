@@ -101,7 +101,8 @@ library are what you say a comic is, from its info page, and the covers you choo
 | | |
 | --- | --- |
 | Turn | Tap the left or right side, swipe, arrow keys, Page Up/Down, Space, or a Bluetooth page-turner |
-| Menu | Tap the middle (page slider, chapters, view options) |
+| Menu | Tap the middle (page slider, bookmarks, view options) |
+| Bookmarks | ☆ beside the title bookmarks the page on screen (★ takes it off again). The *Bookmarks* list goes to any of them, and to the bookmarks the comic's archives carry, such as a chapter's name on its first page; yours are marked ★. A bookmark stays on its page when the comic is renumbered or moved, and is kept by the reader, so every device sees it |
 | Jump | Around the slider: first and last page, ten pages back or on, the previous or next chapter. Type a page number into the *Page* box to go straight to it |
 | Jump keys | Home and End for the first and last page, Shift with an arrow for ten pages, `[` and `]` for the previous and next chapter |
 | Zoom | Pinch, or double-tap the middle; drag to pan |
