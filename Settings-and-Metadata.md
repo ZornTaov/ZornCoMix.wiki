@@ -74,13 +74,3 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
 - `output` and `cbz_path` are relative to the library root, and `output` self-corrects when a comic is moved.
 
 See a comic's actual command: `python update_comics.py "D:/Comics" --only MyComic --dry-run`.
-
-### Older metadata files
-
-Old versions stored the rendered command in three or four places, so hand edits silently did nothing. They
-are still read; this rewrites them in the current shape, and is safe to run twice:
-
-```sh
-python adopt_comic.py --migrate --root "D:/Comics" --dry-run
-python adopt_comic.py --migrate --root "D:/Comics"
-```

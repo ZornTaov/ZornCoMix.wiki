@@ -54,6 +54,3 @@ python adopt_comic.py "CBZs/MyComic/MyComic.cbz" --unpack-to "Uncompressed/MyCom
 
 Checked first: the folder is empty or absent, the archive's pages are in one folder, and an address or
 `--ended` is given. Pages are unpacked beside the folder and moved in once all are out.
-
-Old-format metadata is upgraded with `--migrate`; see
-[Older metadata files](Settings-and-Metadata#older-metadata-files).
