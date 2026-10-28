@@ -20,7 +20,7 @@ nothing**. It writes as it goes, so a stopped walk resumes. `--start URL` says w
 every page wrong. It finds the image and presses next by the paths the comic's scrapes remember
 (`state.image_xpath` and `state.next_xpath`, set right under **Advanced settings**), so it follows the
 links an update follows. The index is kept under `config/index/` and can be deleted at any time; a walk
-rebuilds it. `--restart` walks from the first page again, setting the index there is (and its alignment)
+rebuilds it. `--cache FILE` uses an index kept somewhere else. `--restart` walks from the first page again, setting the index there is (and its alignment)
 aside as `….replaced-<time>.jsonl` first: for an index begun part way through, or one an older scrape got
 wrong by folding the several pictures of one address into one line, since a walk only ever adds to the end.
 The web page's **Walk it again**, in a comic's **Pages**, does the same as a queued job.
@@ -190,5 +190,7 @@ python chapters.py renumber "D:/Comics/Uncompressed/MyComic"
 renumbers rather than double-numbers so it is safe to repeat, renames nothing unless every new name is free
 and unique, and turns `prefix` on for new pages. `--site-names` uses the site's image name instead, as a
 `--prefix` scrape would (`0042.png` becomes `0043_strip-0043-jan12.jpeg`), with the extension from the
-file's own bytes. Afterwards run `chapters.py repack`, or `pack` for a chaptered comic, since the archive
+file's own bytes. `--original` gives each file exactly the site's name for its image, the name that finds
+the page again in a search, and numbers them too only when those names would not read in order or two
+pages share one. Afterwards run `chapters.py repack`, or `pack` for a chaptered comic, since the archive
 still holds the old names.

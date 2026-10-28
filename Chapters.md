@@ -27,6 +27,9 @@ another part of the site.
 ### An archive page
 
 `--archive URL`. Links are checked against the walked addresses, and titles come from headings above them.
+An archive that nests its chapters inside larger parts (books, volumes, years) takes `--outer` to be cut by
+the larger parts instead: one archive per book, holding every chapter in it. It is remembered, so later
+readings cut the same way.
 
 - A link *inside* its heading reads the same: `<h4>1. <a href="c1/p1">First Steps</a> <span>(6 pages)</span></h4>`.
 - One table per chapter, named in its `<th>`, reads like `<h2>` headings, even with no number or "chapter".
@@ -127,6 +130,7 @@ as Kavita, Komga and PerfectViewer read; the chapter count appears only once the
 changed chapters are rewritten, a stale ComicInfo alone is appended without rewriting pages, and new pages
 join the chapter still being published, **appended** to the end of its archive rather than writing it again. `--replace` gives up the single archive only once **every page is in
 exactly one chapter archive at its on-disk size**, and turns the single archive off in settings.
+`--cbz-folder PATH` packs into another folder than the comic's own on the shelf.
 
 - **The number in the name**, `c001`, and the ComicInfo `Number` are the chapter's own number, read from
   its label:

@@ -40,6 +40,9 @@ python adopt_comic.py "Uncompressed/MyComic" --root "D:/Comics" \
     --cbz-path "CBZs/MyComic.cbz" --dry-run
 ```
 
+`--next-url URL` in place of `--last-url` names the first page you do **not** have, for a comic whose last
+page would be saved again under a different name.
+
 ## A comic you only have as an archive
 
 Make an empty folder and pass `--cbz-path`: count and numbering are read from the archive, and the folder
@@ -53,4 +56,6 @@ python adopt_comic.py "CBZs/MyComic/MyComic.cbz" --unpack-to "Uncompressed/MyCom
 ```
 
 Checked first: the folder is empty or absent, the archive's pages are in one folder, and an address or
-`--ended` is given. Pages are unpacked beside the folder and moved in once all are out.
+`--ended` is given. Pages are unpacked beside the folder and moved in once all are out. An archive kept the
+way its site kept the images, a folder a month, takes `--flatten`: every folder's pages go into the one,
+refused if two folders hold a page of the same name.
