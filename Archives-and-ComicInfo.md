@@ -28,8 +28,14 @@ archive; a chapter archive takes everything but the title and address, which sta
 `ComicInfo.xml` inside a scraped comic's archive by hand doesn't last: the next append rewrites it from the
 metadata. Edit it instead on the **ComicInfo** tab of the comic's editor on [[The Web Page]], which writes it
 into every archive the comic already has, or from the [[Reader]], which can also change a whole folder or
-series at once, archives from elsewhere included. `Number`, `Count`, `Notes`, `PageCount` and `Pages` are
-always worked out and are not offered.
+series at once, archives from elsewhere included. `Notes`, `PageCount` and `Pages` are always worked out and
+are not offered. `Number` (which part of its series an archive is) and `Count` (how many parts there are) are
+worked out but can be said by hand, from *Add a field*: that is how a volume named by its year rather than its
+number is put in its place. `Number` is each comic's own, so it isn't offered for a whole folder or series, and
+said of a comic kept in chapters it changes none of them, since each chapter keeps its own.
+
+An archive from elsewhere that keeps its pages under a folder of its own name - as most do - is described
+from that folder, whatever the comic's folder is called.
 
 A comic scraped through a [plugin](Scraper-Plugins) keeps the `ComicInfo.xml` its downloader wrote, with the
 chapter it came in (or with the comic), as `comicinfo` in the metadata. It often knows more: a chapter's

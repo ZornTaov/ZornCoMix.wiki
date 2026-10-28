@@ -9,6 +9,12 @@ library are what you say a comic is, from its info page, and the covers you choo
 - **A comic is one stream of pages**, however it is kept: a single archive that grows, one archive per
   chapter read in `c001`, `c002`… order, or a folder of loose pages. Chapter labels (from each archive's
   `ComicInfo.xml`, or its file name) are the table of contents.
+- **A series is in its own order**: by `Volume`, then `Number`, then title, from each archive's
+  `ComicInfo.xml`. A folder of archives numbered one after another (`v01`, `v02`…, `Ch.01`…, `001`…) with no
+  `Number` of their own is numbered by their names, and a comic the scraper keeps sitting among them - the
+  first volume put in through the web page, the rest copied beside it - is numbered with them. Anything
+  with no number at all, like an epilogue named by its year, comes after the numbered parts; to place it
+  anywhere else, give it a `Number` (or `Volume`) from its info page.
 - **Your place is the page, not its number.** Progress is kept by what the page is, so it stays put when a
   comic is renumbered, a skipped page is put in before it, or it is cut into chapters. A comic moved with the
   web page's *Move to another folder* keeps your place, its settings and its cover. One moved by hand starts
