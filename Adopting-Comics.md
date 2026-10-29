@@ -11,7 +11,13 @@ python adopt_comic.py --read-report comics.csv --root "D:/Comics"       # 3. rea
 ```
 
 1. **Scan.** Every folder or `.cbz` holding pages but no metadata becomes a row, with page count and
-   numbering filled in.
+   numbering filled in. Left out:
+   - **Archives a comic already keeps.** That covers its archive wherever its settings put it, and each
+     chapter archive packing wrote for it. Anything else in a comic's archive folder, such as archives from
+     before it was adopted, is still listed.
+   - **Covers.** A folder whose only pictures are covers is not a row: `cover`, `folder` or `poster` pictures,
+     or `MyComic.jpg` beside `MyComic.cbz`, the same pictures the [[Reader]] shows as covers. A folder of
+     pages counts every picture, since a comic's first page is often called `cover.jpg`.
 2. **Fill in what only you know** (see `comics.example.csv`):
 
    | Column | Meaning |
