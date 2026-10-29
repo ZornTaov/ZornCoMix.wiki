@@ -18,6 +18,11 @@ python adopt_comic.py --read-report comics.csv --root "D:/Comics"       # 3. rea
    - **Covers.** A folder whose only pictures are covers is not a row: `cover`, `folder` or `poster` pictures,
      or `MyComic.jpg` beside `MyComic.cbz`, the same pictures the [[Reader]] shows as covers. A folder of
      pages counts every picture, since a comic's first page is often called `cover.jpg`.
+   - **What an `.adopt-ignore` says to leave out**, for comics you will never adopt: ended, their site gone, or
+     a collection of other people's. An empty `.adopt-ignore` leaves out its whole folder, nested folders
+     included. One that names files or folders, one per line, leaves out only those, so an ended comic can be
+     left out beside one still going. Names are matched regardless of case, and a line starting with `#` is
+     a note. `--scan --all` still lists them, marked `ignored`.
 2. **Fill in what only you know** (see `comics.example.csv`):
 
    | Column | Meaning |
