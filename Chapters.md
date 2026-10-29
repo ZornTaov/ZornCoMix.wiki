@@ -129,7 +129,10 @@ and so on. Each has a [ComicInfo.xml](Archives-and-ComicInfo) with series, chapt
 as Kavita, Komga and PerfectViewer read; the chapter count appears only once the comic is marked ended. Only
 changed chapters are rewritten, a stale ComicInfo alone is appended without rewriting pages, and new pages
 join the chapter still being published, **appended** to the end of its archive rather than writing it again. `--replace` gives up the single archive only once **every page is in
-exactly one chapter archive at its on-disk size**, and turns the single archive off in settings.
+exactly one chapter archive at its on-disk size**, and turns the single archive off in settings. A cover
+beside the single archive under its name (`MyComic.png` next to `MyComic.cbz`) becomes `cover.png` in the
+chapters' folder, as the same picture, unless that folder has a cover already. A cover chosen in the
+[[Reader]] follows it there.
 `--cbz-folder PATH` packs into another folder than the comic's own on the shelf.
 
 - **The number in the name**, `c001`, and the ComicInfo `Number` are the chapter's own number, read from
