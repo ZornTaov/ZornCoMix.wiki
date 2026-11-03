@@ -110,6 +110,7 @@ library are what you say a comic is, from its info page, and the covers you choo
 | Fit | Screen, width, height, or actual size. A page taller than the screen is read down before it turns |
 | Direction | Left to right or right to left; taps, swipes and arrows follow it |
 | More | Background colour, tap-zone width, swapping the sides, how many pages to have ready |
+| Help | `?`, or the **?** button, lists the keys and gestures for what is on screen - see below |
 
 A chapter jump stays inside the comic where its chapters are in one archive, and goes on to the next or
 previous archive where each chapter (or each numbered part of a series) is its own. Back goes to the start
@@ -121,6 +122,50 @@ chapter of it at once. A chapter's own settings win over its series', and the se
 a change made for the series takes the same setting off the chapter you are in, so it shows straight away.
 Pages around the one shown are fetched and decoded ahead, and a page once seen is cached for good, so a
 turn is instant. Volume keys cannot turn pages in a browser; a page-turner or keyboard can.
+
+### Keys and gestures
+
+Press `?` anywhere, or the **?** button - beside ⚙ on the shelves, at the bottom left of the reader's menu -
+for the keys and gestures of what is on screen. The reader's list is worked out for the comic as it is being
+read: the arrow that goes on, which side of the screen turns forward (drawn at your tap-zone width), and only
+the gestures its view has. **More… → Every key and gesture** lists all of them at once.
+
+#### On the shelves
+
+| | |
+| --- | --- |
+| Tap or click a comic | Open it where you left it; one read to its end that has since grown opens on its first new page |
+| Tap or click a folder or series | Go into it |
+| ⋯ on a cover | Read from the start, mark read or unread, edit its ComicInfo or cover |
+| `Esc` | Close a ⋯ menu |
+
+#### Keys while reading
+
+Reading right to left, `←` and `→` swap.
+
+| | |
+| --- | --- |
+| `→`, `Space`, `Page Down`, `Enter` | Next page (scrolling: down a screen, and on into the next chapter at the very end) |
+| `←`, `Shift`+`Space`, `Page Up`, `Backspace` | Previous page (scrolling: up a screen) |
+| `Shift`+`→` / `Shift`+`←` | Ten pages on / back |
+| `]` / `[` | Next chapter / start of this chapter, then the one before |
+| `Home` / `End` | First / last page |
+| `↓` / `↑` | Move the page a little: a page taller than the screen, a zoomed one, or the strip when scrolling |
+| `M` | Show or hide the menu |
+| `Esc` | Close the menu; with it closed, back to the library |
+| `F` | Full screen |
+| `?` | These keys and gestures |
+
+#### Touch and mouse while reading
+
+| | One page and Two pages | Scroll |
+| --- | --- | --- |
+| Tap or click a side | Turn the page: the right side goes on reading left to right, the left reading right to left, the other way with the sides swapped | Down or up a screen, the same way round |
+| Tap or click the middle | Show or hide the menu | Show or hide the menu |
+| Double-tap the middle | Zoom in there, or back out | - |
+| Swipe | Turn the page, the way a page would be pulled | - |
+| Pinch / drag | Zoom / move around a zoomed page, or down one taller than the screen | Scroll, as any page does |
+| Mouse wheel | Turn the page; a page taller than the screen is scrolled to its end first | Scroll |
 
 ## Running it
 
