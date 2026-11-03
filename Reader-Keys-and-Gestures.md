@@ -9,7 +9,11 @@ screen turns forward (drawn at your tap-zone width), and only the gestures its v
 key and gesture** lists all of them at once. It closes with **Done**, `Esc`, `?` again, or a click or tap
 outside it.
 
+![The help in a comic: the keys, then each gesture with a picture, the tap zones drawn at their real width](images/reader-help.png)
+
 ## On the shelves
+
+![The help on the shelves](images/reader-help-library.png)
 
 | | |
 | --- | --- |
