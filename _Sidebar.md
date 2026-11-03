@@ -13,6 +13,7 @@
 
 **Reading**
 - [[Reader]]
+- [[Reader Keys and Gestures]]
 
 **Archives and chapters**
 - [[Archives and ComicInfo]]
