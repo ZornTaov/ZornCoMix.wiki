@@ -110,6 +110,7 @@ library are what you say a comic is, from its info page, and the covers you choo
 | Fit | Screen, width, height, or actual size. A page taller than the screen is read down before it turns |
 | Direction | Left to right or right to left; taps, swipes and arrows follow it |
 | More | Background colour, tap-zone width, swapping the sides, how many pages to have ready |
+| Help | `?`, or the **?** button, lists the keys and gestures for what is on screen - all of them are on [[Reader Keys and Gestures]] |
 
 A chapter jump stays inside the comic where its chapters are in one archive, and goes on to the next or
 previous archive where each chapter (or each numbered part of a series) is its own. Back goes to the start
@@ -121,6 +122,9 @@ chapter of it at once. A chapter's own settings win over its series', and the se
 a change made for the series takes the same setting off the chapter you are in, so it shows straight away.
 Pages around the one shown are fetched and decoded ahead, and a page once seen is cached for good, so a
 turn is instant. Volume keys cannot turn pages in a browser; a page-turner or keyboard can.
+
+Every key and gesture, on the shelves and while reading, is on [[Reader Keys and Gestures]]; `?` lists the
+ones for what is on screen.
 
 ## Running it
 
