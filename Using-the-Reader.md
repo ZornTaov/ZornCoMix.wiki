@@ -113,7 +113,7 @@ remembers how far down the page you are.
 | --- | --- |
 | Remember for | **every comic**, **this comic only**, or **this series** for a comic kept one archive per chapter |
 | Background | The colour around the page |
-| Side padding | Empty space either side, so a page fitted to a wide monitor isn't too big |
+| Side padding | Empty space either side, so a page fitted to a wide monitor isn't too big. Landscape and portrait keep a padding each: the slider sets the one for the way the screen is now, and turning a phone over switches to the other. Until portrait is set, it uses the landscape padding |
 | Space above and below pages | A gap between pages in Scroll view |
 | Tap zone width | How far in from each side a tap turns the page |
 | Left side goes forward | Swap the sides, for reading one-handed |
