@@ -100,7 +100,9 @@ Tap a cover to open it where you left off. Turn pages by tapping the sides, swip
 
 <img src="images/reader-scroll.png" width="260" alt="A long strip read in Scroll view">
 
-A page taller than the screen is scrolled down before it turns. In **Scroll** view, the reader also
+A page taller than the screen is scrolled down before it turns. A page wider than the screen, such as
+a long strip at **Actual size**, is dragged across, and a swipe turns it only once it's at its edge.
+Swipes don't turn a zoomed page: tap a side to zoom back out. In **Scroll** view, the reader also
 remembers how far down the page you are.
 
 Zooming works the same in every view. **Double-tap the middle** to zoom in there, and again to zoom
