@@ -100,16 +100,19 @@ Tap a cover to open it where you left off. Turn pages by tapping the sides, swip
 
 <img src="images/reader-scroll.png" width="260" alt="A long strip read in Scroll view">
 
-A page taller than the screen is scrolled down before it turns. A page wider than the screen, such as
-a long strip at **Actual size**, is dragged across, and a swipe turns it only once it's at its edge.
-Swipes don't turn a zoomed page: tap a side to zoom back out. In **Scroll** view, the reader also
-remembers how far down the page you are.
+A page bigger than the screen is read through before it turns, the way text is read. A tap on a side, or
+a swipe once you've dragged to the page's edge, moves along the row, then down a screen and back to
+the start of the next row. Only past the end of the last row does the page turn. Rows start on the left
+in **Left to right** and on the right in **Right to left**. A page wider than the screen only moves
+across, and one taller only moves down. In **Scroll** view, the reader also remembers how far down the
+page you are.
 
 Zooming works the same in every view. **Double-tap the middle** to zoom in there, and again to zoom
 back out. **Pinch** to zoom by as much as your fingers spread, and **drag with two fingers** to move
 the page along with them. A zoomed page can't be pushed off the screen. One finger moves around a
-zoomed page in **One page** and **Two pages**. In **Scroll**, one finger scrolls the strip, across as
-well as down once it's zoomed.
+zoomed page in **One page** and **Two pages**, and taps and swipes read through it row by row, as
+above. Past its end, the next page opens at the same zoom, at the start of its first row. In
+**Scroll**, one finger scrolls the strip, across as well as down once it's zoomed.
 
 ### Reading settings
 
