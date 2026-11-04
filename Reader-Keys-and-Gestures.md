@@ -29,8 +29,8 @@ Reading right to left, `←` and `→` swap.
 
 | | |
 | --- | --- |
-| `→`, `Space`, `Page Down`, `Enter` | Next page (scrolling: down a screen, and on into the next chapter at the very end) |
-| `←`, `Shift`+`Space`, `Page Up`, `Backspace` | Previous page (scrolling: up a screen) |
+| `→`, `Space`, `Page Down`, `Enter` | Next page; a page bigger than the screen, or zoomed, is [read through](#reading-a-page-bigger-than-the-screen) first (scrolling: down a screen, and on into the next chapter at the very end) |
+| `←`, `Shift`+`Space`, `Page Up`, `Backspace` | Previous page, back through a big or zoomed page first (scrolling: up a screen) |
 | `Shift`+`→` / `Shift`+`←` | Ten pages on / back |
 | `]` / `[` | Next chapter / start of this chapter, then the one before |
 | `Home` / `End` | First / last page |
@@ -47,12 +47,29 @@ Volume keys cannot turn pages in a browser.
 
 | | One page and Two pages | Scroll |
 | --- | --- | --- |
-| Tap or click a side | Turn the page: the right side goes on reading left to right, the left reading right to left, the other way with the sides swapped | Down or up a screen, the same way round |
+| Tap or click a side | Turn the page: the right side goes on reading left to right, the left reading right to left, the other way with the sides swapped. A page bigger than the screen, or zoomed, is [read through](#reading-a-page-bigger-than-the-screen) first | Down or up a screen, the same way round |
 | Tap or click the middle | Show or hide the menu | Show or hide the menu |
-| Double-tap the middle | Zoom in there, or back out | - |
-| Swipe | Turn the page, the way a page would be pulled | - |
-| Pinch / drag | Zoom / move around a zoomed page, or down one taller than the screen | Scroll, as any page does |
+| Double-tap the middle | Zoom in there (2.5×), or back out | Zoom in there (2.5×), or back out |
+| Swipe | Turn the page, the way a page would be pulled. A page wider than the screen, or zoomed, only once it's dragged to its edge: a swipe still dragging it across just moves it | - |
+| Pinch | Zoom by as much as your fingers spread, up to 6× | The same |
+| Drag with two fingers | Move the page along with your fingers | The same |
+| Drag | Move around a zoomed page, or one bigger than the screen | Scroll; zoomed, across as well as down |
 | Mouse wheel | Turn the page; a page taller than the screen is scrolled to its end first | Scroll |
 
 How wide the sides are, and whether they are swapped, is set under **More…** in the reader: *Tap zone width*
 and *Left side goes forward*.
+
+## Reading a page bigger than the screen
+
+In **One page** and **Two pages**, a page bigger than the screen is read through before it turns, the way
+text is read. That covers a long strip at **Actual size** and any page you've zoomed into. Each turn, by
+key, side tap or a swipe at its edge, moves it on:
+
+1. Along the row, most of a screen at a time.
+2. At the row's end, down a screen and back to the start of the next row.
+3. Past the end of the last row, to the next page. If you were zoomed in, the next page opens at the
+   same zoom, at the start of its first row.
+
+Turning back runs the same way in reverse. Rows start on the left reading left to right, and on the right
+reading right to left. A page bigger the one way only moves that way: down a tall page, across a wide one.
+A side tap on a zoomed page reads on rather than zooming out; double-tap the middle or pinch to zoom out.
