@@ -103,6 +103,12 @@ Tap a cover to open it where you left off. Turn pages by tapping the sides, swip
 A page taller than the screen is scrolled down before it turns. In **Scroll** view, the reader also
 remembers how far down the page you are.
 
+Zooming works the same in every view. **Double-tap the middle** to zoom in there, and again to zoom
+back out. **Pinch** to zoom by as much as your fingers spread, and **drag with two fingers** to move
+the page along with them. A zoomed page can't be pushed off the screen. One finger moves around a
+zoomed page in **One page** and **Two pages**. In **Scroll**, one finger scrolls the strip, across as
+well as down once it's zoomed.
+
 ### Reading settings
 
 <img src="images/reader-settings.png" width="300" alt="The reading settings over a page">
