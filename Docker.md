@@ -38,8 +38,8 @@ The updater and the [[Reader]] are released together and share a version number.
 ### Moving from `comics-updater`
 
 Before the project was ZornCoMix, the image was `ghcr.io/zorntaov/comics-updater` and the container
-`comics-updater`. Releases are still published under the old name for now, so an untouched compose file keeps
-updating, but that name will be dropped in a later release. To move over, change two lines in your compose
+`comics-updater`. That name stopped at v1.2.0: it can still be pulled, but nothing later is published under it,
+so a compose file still naming it stays on 1.2.0 for good. To move over, change two lines in your compose
 file:
 
 ```yaml

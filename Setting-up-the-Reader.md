@@ -5,7 +5,7 @@ Running the [[Reader]] with Docker, its settings, and installing it as an app on
 ## Running it
 
 The image is `ghcr.io/zorntaov/zcm-reader`, published with the updater's (see [[Docker]] for tags and
-updating; it was `comic-reader` before, and moves the same way as described under
+updating; it was `comic-reader` before, which stopped at v1.2.0, and moves the same way as described under
 [moving from comics-updater](Docker#moving-from-comics-updater)).
 
 1. Download [`reader/docker-compose.yml`](https://github.com/ZornTaov/ZornCoMix/blob/main/reader/docker-compose.yml).
