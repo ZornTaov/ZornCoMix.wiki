@@ -173,13 +173,14 @@ plugin's program keeps where it is up to itself. The same from the command line 
 
 **Move to another folder** (under **Advanced settings**) moves a comic, under its author for instance. Type
 or pick the folder, such as `Uncompressed/SomeAuthor`. Every folder under Uncompressed is offered, and so
-is every folder on the CBZs shelf, as its matching Uncompressed folder: an author whose archives are filed
+is every folder on the archive shelf (`Webcomics`, or `CBZs` in a library made before), as its matching
+Uncompressed folder: an author whose archives are filed
 on the shelf is offered before any of their comics' pages are there. Every other
 [shelf](Settings-and-Metadata#shelves) is offered the same way, as `Uncompressed/Manga` and the folders
 under it, so moving a comic there files its archives on that shelf. Then
 press **See what would move**. **Move it** only becomes available after that. The comic keeps its name. The
-single archive or the folder of chapter archives moves to the matching place on the CBZs shelf
-(`CBZs/SomeAuthor/…`), and `cbz_path`, `output` and the recorded chapter folder are rewritten to match. The
+single archive or the folder of chapter archives moves to the matching place on its shelf
+(`Webcomics/SomeAuthor/…`), and `cbz_path`, `output` and the recorded chapter folder are rewritten to match. The
 index stays in `config/index` under its old name, and the comic records that name so it is still found.
 An archive filed somewhere that doesn't match the pages is listed as staying where it is. The move is a
 queued job, so it never runs during a scrape. It only renames: a move that fails part way puts back

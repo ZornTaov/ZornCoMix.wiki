@@ -14,7 +14,7 @@ updating; it was `comic-reader` before, which stopped at v1.2.0, and moves the s
 
 | Variable | |
 | --- | --- |
-| `LIBRARY` | The library root, holding `CBZs/` and `Uncompressed/`. Mounted read-write so ComicInfo edits and covers can be saved; add `:ro` to the mount to keep it read-only |
+| `LIBRARY` | The library root, holding `Uncompressed/` and the archive folders (`Webcomics/`, or `CBZs/` in a library made before, and any other shelves). Mounted read-write so ComicInfo edits and covers can be saved; add `:ro` to the mount to keep it read-only |
 | `READER_DATA_DIR` | An empty folder for the reader's progress, settings and covers |
 | `READER_PASSWORD` | Optional. The browser asks for it, with any user name |
 | `READER_PORT` | Default `8082` |

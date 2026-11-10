@@ -124,7 +124,7 @@ re-working and the comic growing.
 
 ## Packing
 
-`chapters.py pack <folder> --root "D:/Comics"` writes `CBZs/SomeAuthor/TheirComic/TheirComic - c001 - Chapter 1.cbz`
+`chapters.py pack <folder> --root "D:/Comics"` writes `Webcomics/SomeAuthor/TheirComic/TheirComic - c001 - Chapter 1.cbz`
 and so on. Each has a [ComicInfo.xml](Archives-and-ComicInfo) with series, chapter and a first-page bookmark,
 as Kavita, Komga and PerfectViewer read; the chapter count appears only once the comic is marked ended. Only
 changed chapters are rewritten, a stale ComicInfo alone is appended without rewriting pages, and new pages

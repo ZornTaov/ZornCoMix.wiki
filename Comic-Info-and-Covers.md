@@ -41,7 +41,7 @@ one chapter of several) edits every comic in it at once.
 - **Only the boxes you change are written.** A *mixed* box left alone leaves each comic as it is; × takes
   that tag out of every one.
 - Each comic keeps its own title.
-- The top folders (`CBZs`, `Uncompressed`, and any beside them) don't offer it, since each is a whole tree
+- The top folders (`Webcomics`, `Uncompressed`, and any beside them) don't offer it, since each is a whole tree
   of the library. Any folder inside them does.
 
 A comic of many chapters takes a while: every chapter's archive is written again, a few seconds each on

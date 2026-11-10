@@ -2,7 +2,7 @@
 
 Some sites are better served by a downloader that already exists than by `mirror_base.py`. A **plugin**
 runs that other program for a comic, then takes in what it fetched, so the comic is kept like any other:
-loose pages in `Uncompressed/<Comic>`, archives on the `CBZs` shelf, chapters, ComicInfo, the [[Reader]],
+loose pages in `Uncompressed/<Comic>`, archives on the `Webcomics` shelf (or another), chapters, ComicInfo, the [[Reader]],
 the schedule, and [[The Web Page]].
 
 ## Where plugins live

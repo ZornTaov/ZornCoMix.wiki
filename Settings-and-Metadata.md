@@ -16,7 +16,7 @@ Re-read before every run, except `schedule`, read once when the waiting loop sta
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `pages_folder`, `cbz_folder` | `Uncompressed`, `CBZs` | Where **Add comics** puts pages and archives, so a row just says `MyComic`. `cbz_folder` is the default shelf. |
+| `pages_folder`, `cbz_folder` | `Uncompressed`, the library's | Where **Add comics** puts pages and archives, so a row just says `MyComic`. `cbz_folder` is the default shelf; left blank it is whichever of `CBZs` and `Webcomics` the library has, or `Webcomics` for a new one ([Library Layout](Library-Layout)). |
 | `shelves` | none | Other shelves beside the default, as a folder under `Uncompressed` to the shelf its comics' archives go on: `{"Manga": "Manga", "Comic": "Shelves/Comic"}`. See [below](#shelves). |
 | `jobs` | 1 | Comics updated at once. |
 | `timeout` | 1800 | Seconds before a comic is killed. |
@@ -37,9 +37,9 @@ folder, and a reader that mounts the library's folder once can be pointed at eac
 ```text
 Library/
   Uncompressed/
-    MyComic/              → CBZs/MyComic/MyComic.cbz
+    MyComic/              → Webcomics/MyComic/MyComic.cbz
     Manga/SomeSeries/     → Manga/SomeSeries/SomeSeries.cbz
-  CBZs/                   the default shelf, cbz_folder
+  Webcomics/              the default shelf, cbz_folder (CBZs/ in a library made before)
   Manga/                  a shelf named in shelves
 ```
 
@@ -67,7 +67,7 @@ In each comic's folder and packed into its archive; plain JSON, made for hand ed
   "schema": 2,
   "settings": {
     "url": "https://example.com/comic/412", "output": "Uncompressed/MyComic",
-    "cbz_path": "CBZs/MyComic.cbz", "increment": 412, "prefix": true, "javascript": false,
+    "cbz_path": "Webcomics/MyComic.cbz", "increment": 412, "prefix": true, "javascript": false,
     "firefox": false, "waittime": 0, "cbz": true, "direction_check": true, "multi_page": true,
     "ended": false
   },

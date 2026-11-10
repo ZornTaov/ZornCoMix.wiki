@@ -17,8 +17,8 @@ python mirror_base.py --output "Uncompressed/MyComic" "https://example.com/comic
 ```
 
 It finds the image and the next link, walks forward until there is no next page, saves each image, and
-writes `mirror_metadata.json` in the folder plus a `.cbz`: under a sibling `CBZs/` tree when one exists
-beside `Uncompressed/`, otherwise beside the folder (details in [[Library Layout]]). Run the same command
+writes `mirror_metadata.json` in the folder plus a `.cbz`: under a sibling `Webcomics/` tree (or `CBZs/`, in a
+library made before) when one exists beside `Uncompressed/`, otherwise beside the folder (details in [[Library Layout]]). Run the same command
 later and it resumes from where it stopped, adding only new pages. For a whole library, see
 [[Running Unattended]].
 

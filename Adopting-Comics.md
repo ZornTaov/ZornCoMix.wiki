@@ -48,7 +48,7 @@ A single comic, by flags:
 ```sh
 python adopt_comic.py "Uncompressed/MyComic" --root "D:/Comics" \
     --last-url "https://example.com/comic/412" --increment 412 --prefix \
-    --cbz-path "CBZs/MyComic.cbz" --dry-run
+    --cbz-path "Webcomics/MyComic.cbz" --dry-run
 ```
 
 `--next-url URL` in place of `--last-url` names the first page you do **not** have, for a comic whose last
@@ -62,7 +62,7 @@ fills as pages arrive. It can be updated but not walked or chaptered, which need
 archive as the comic's own:
 
 ```sh
-python adopt_comic.py "CBZs/MyComic/MyComic.cbz" --unpack-to "Uncompressed/MyComic" \
+python adopt_comic.py "Webcomics/MyComic/MyComic.cbz" --unpack-to "Uncompressed/MyComic" \
     --root "D:/Comics" --ended
 ```
 
