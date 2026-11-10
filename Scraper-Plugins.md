@@ -48,6 +48,19 @@ unless it is a git clone.
 made-up series rather than fetching one, so it can be tried with nothing downloaded: copy the folder into
 `config/plugins/`.
 
+### A plugin's shelf
+
+Once Settings name a [shelf](Settings-and-Metadata#shelves) beside the default, every plugin's
+**Settings** in the Plugins dialog has a **Shelf**: the one **Add comics** starts its comics on when it is
+picked as the scraper, so a plugin for manga files them with the manga without being asked each time.
+Another shelf can still be picked on the form. It is kept with the plugin's own settings in
+`config/plugin-setup/`, but it is the updater's, not the plugin's, and is never handed to its program or its
+`plugin.py`.
+
+`run_plugin.py --add` has no shelf option. Give it a folder inside the shelf's, such as
+`Uncompressed/Manga/SomeSeries`, and the comic is filed on that shelf with its archive's place written in
+its settings.
+
 ## plugin.json
 
 ```json

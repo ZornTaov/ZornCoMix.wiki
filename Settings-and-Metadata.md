@@ -16,7 +16,8 @@ Re-read before every run, except `schedule`, read once when the waiting loop sta
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `pages_folder`, `cbz_folder` | `Uncompressed`, `CBZs` | Where **Add comics** puts pages and archives, so a row just says `MyComic`. |
+| `pages_folder`, `cbz_folder` | `Uncompressed`, `CBZs` | Where **Add comics** puts pages and archives, so a row just says `MyComic`. `cbz_folder` is the default shelf. |
+| `shelves` | none | Other shelves beside the default, as a folder under `Uncompressed` to the shelf its comics' archives go on: `{"Manga": "Manga", "Comic": "Shelves/Comic"}`. See [below](#shelves). |
 | `jobs` | 1 | Comics updated at once. |
 | `timeout` | 1800 | Seconds before a comic is killed. |
 | `progress` | 60 | Seconds between progress reports; 0 is off. |
@@ -26,6 +27,35 @@ Re-read before every run, except `schedule`, read once when the waiting loop sta
 | `pack_chapters` | true | Rewrite chapter archives after an update ([details](Chapters#keeping-chapters-current)). |
 | `refresh_chapters` | true | Re-read a chaptered comic's chapter list after an update. |
 | `add_defaults` | `prime` false, `prefix` false, `increment` 1, `javascript` false, `waittime` 0, `cbz` true, `direction_check` true, `multi_page` true | What the add form starts with. |
+
+### Shelves
+
+A shelf is a folder of archives that another reader can take as a library of its own: webcomics on one,
+manga on another. Every shelf sits inside the one library, so the containers still mount only the library
+folder, and a reader that mounts the library's folder once can be pointed at each shelf inside it.
+
+```text
+Library/
+  Uncompressed/
+    MyComic/              → CBZs/MyComic/MyComic.cbz
+    Manga/SomeSeries/     → Manga/SomeSeries/SomeSeries.cbz
+  CBZs/                   the default shelf, cbz_folder
+  Manga/                  a shelf named in shelves
+```
+
+A comic is on a shelf when its pages are in that shelf's folder under `Uncompressed`. A comic straight
+under `Uncompressed` that happens to be called `Manga` is still a comic on the default shelf.
+
+- Name shelves in **Settings**, one a line: `Manga`, or `Comic = Shelves/Comic` for a shelf whose folder
+  has another name. A shelf is refused when its folder under `Uncompressed` already holds comics whose
+  archives are somewhere else, since their next archive would be written a second time on the new shelf.
+  Move those first.
+- **Add comics** has a **Shelf** picker once one is named, and a plugin can have its own shelf to start on
+  ([Scraper Plugins](Scraper-Plugins#a-plugins-shelf)).
+- **Move to another folder** offers every shelf's folders, so a comic already in the library is moved onto
+  one whole, its archives renamed rather than packed again.
+- A comic on a shelf other than the default always has its archive, or its chapter folder, written in its
+  settings. The reader has none of the updater's settings and would look on the default shelf otherwise.
 
 ## mirror_metadata.json
 

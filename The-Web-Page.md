@@ -55,6 +55,9 @@ ones named in Settings:
 
 ![Add comics with four comics filled in, one with a chapter list, and number pages ticked](images/web-add-comics.png)
 
+- **Shelf**, shown once Settings name another shelf: the rows go in that shelf's folder under
+  `Uncompressed` and their archives on that shelf ([Shelves](Settings-and-Metadata#shelves)). A plugin
+  picked as the scraper starts on its own shelf.
 - **Archive blank:** beside its siblings in a group folder, else in a folder of its own (some readers
   dislike loose archives in a root folder). **Paste a list** to fill rows, split on `|`, tabs or spaces.
 - **Make cbz:** whether the comic keeps archives at all (one per chapter if it has chapters, else one).
@@ -171,7 +174,9 @@ plugin's program keeps where it is up to itself. The same from the command line 
 **Move to another folder** (under **Advanced settings**) moves a comic, under its author for instance. Type
 or pick the folder, such as `Uncompressed/SomeAuthor`. Every folder under Uncompressed is offered, and so
 is every folder on the CBZs shelf, as its matching Uncompressed folder: an author whose archives are filed
-on the shelf is offered before any of their comics' pages are there. Then
+on the shelf is offered before any of their comics' pages are there. Every other
+[shelf](Settings-and-Metadata#shelves) is offered the same way, as `Uncompressed/Manga` and the folders
+under it, so moving a comic there files its archives on that shelf. Then
 press **See what would move**. **Move it** only becomes available after that. The comic keeps its name. The
 single archive or the folder of chapter archives moves to the matching place on the CBZs shelf
 (`CBZs/SomeAuthor/…`), and `cbz_path`, `output` and the recorded chapter folder are rewritten to match. The
