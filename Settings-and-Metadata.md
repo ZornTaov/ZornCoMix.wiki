@@ -46,8 +46,9 @@ Library/
 A comic is on a shelf when its pages are in that shelf's folder under `Uncompressed`. A comic straight
 under `Uncompressed` that happens to be called `Manga` is still a comic on the default shelf.
 
-- Name shelves in **Settings**, one a line: `Manga`, or `Comic = Shelves/Comic` for a shelf whose folder
-  has another name. A shelf is refused when its folder under `Uncompressed` already holds comics whose
+- Name shelves in **Settings**, one per line. `Manga` means pages in `Uncompressed/Manga/` and archives in
+  `Manga/`. To use a different archive folder, write both: `Comic = Shelves/Comic` sends
+  `Uncompressed/Comic/` to `Shelves/Comic/`. A shelf is refused when its folder under `Uncompressed` already holds comics whose
   archives are somewhere else, since their next archive would be written a second time on the new shelf.
   Move those first.
 - **Add comics** has a **Shelf** picker once one is named, and a plugin can have its own shelf to start on
