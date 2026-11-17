@@ -89,6 +89,11 @@ the file's header (`.mp4`, `.m4v`, `.mov` and `.swf`), and 16:9 for a note namin
 that plays the real thing in the page's place, as the [[Reader]] does, fills the page instead of sitting
 in a tall box. Anything whose shape can't be read is drawn as a tall page of words, as before.
 
+`chapters.py pack` redraws a stand-in in a chapter archive whenever what it should look like changes. A
+comic's single archive only ever gains pages, so after such a change run `chapters.py standins <folder>
+--root <library>` (`--dry-run` first to see which). It swaps each changed stand-in on the end of the archive
+and writes nothing else again.
+
 Drawing one takes a moment, so it is drawn only when it goes into an archive, and once per run. Packing
 checks each chapter archive holds its stand-ins at the size they draw to, and remembers those sizes in
 the metadata (`chapters.standins`, keyed by what each stand-in says), so later packs don't draw them again.
