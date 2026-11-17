@@ -11,6 +11,11 @@ btrfs snapshots do not grow by a whole archive per update. Pages are stored, not
 gain nothing from it. Archives are written aside and moved into place, so an interrupted run leaves nothing
 half-written.
 
+A run starts by saving again the page it stopped on last time. If that page comes back different - a
+site that swapped its newest picture, or a note that now names the video the page plays - the run says
+the page *changed since it was last saved*. A single archive takes the new copy in place of the old one
+(appended, like a new page), and an update packs a comic kept in chapters again, though it gained no page.
+
 ## ComicInfo.xml
 
 Every archive (single, per chapter, repacked or adopted) carries a `ComicInfo.xml` to the
@@ -78,6 +83,11 @@ called the video); desktops ignore that section.
 
 The name and size rules keep a comic's readme from being taken for a page. The stand-in takes the
 original's name with `.png`, is identical in every kind of archive, and never breaks an address across lines.
+
+A stand-in is drawn the shape of what it stands for: a video or flash file's own frame size, read from
+the file's header (`.mp4`, `.m4v`, `.mov` and `.swf`), and 16:9 for a note naming a video. So a reader
+that plays the real thing in the page's place, as the [[Reader]] does, fills the page instead of sitting
+in a tall box. Anything whose shape can't be read is drawn as a tall page of words, as before.
 
 Drawing one takes a moment, so it is drawn only when it goes into an archive, and once per run. Packing
 checks each chapter archive holds its stand-ins at the size they draw to, and remembers those sizes in
