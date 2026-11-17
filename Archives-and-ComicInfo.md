@@ -69,6 +69,12 @@ the page is and where. The original in the folder is never touched.
 | `.mp4`, `.m4v`, `.webm`, `.mov`, `.mkv` | "This page is a video", and its filename |
 | `.swf` | "This page was Flash", and its filename |
 | `.txt`, `.url` or `.webloc` named like a page (`0102.txt`), 1 KB or less, holding a web address | "This page is a video", the note's title for it, and the address |
+| A note the scraper wrote for a page that played a video | "This page is a video", the video's title, the video's address, and the comic's page it was on |
+| A note the scraper wrote for a page with nothing it could keep | "This page is not a picture", and the page's address to open on the site |
+
+A note the scraper writes is an ordinary internet shortcut: `URL=` is what a desktop opens, the video where
+there was one. Below it, a `[ZornCoMix]` section holds `Page=` (the comic's page) and `Title=` (what the page
+called the video); desktops ignore that section.
 
 The name and size rules keep a comic's readme from being taken for a page. The stand-in takes the
 original's name with `.png`, is identical in every kind of archive, and never breaks an address across lines.

@@ -57,6 +57,10 @@ A comic remembers the image path that found its pages. On a page where that path
   container but no picture in it. It is kept as a link note, `1608_link.url`, holding the page's address: it
   keeps its number, archives draw a page saying where it is, and the [[Reader]] offers *Open link*. Nothing
   else on the page is taken for the comic.
+- **A page that plays a video where the comic goes** - a YouTube or Vimeo frame, a `<video>`, an old
+  `<embed>` - is kept as the same kind of note, but the note opens the video itself (a YouTube embed
+  becomes its ordinary `watch?v=` address), and also records the comic's page and the video's title, so
+  the stand-in shows both addresses.
 - **Only where the container itself is gone** is the whole list of paths searched, and a path found that way
   is used for that page only. It becomes the comic's path once the old one has found nothing three pages
   running, which is the site changing its layout rather than one odd page. A picture such a path finds that
