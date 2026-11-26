@@ -126,6 +126,7 @@ above. Past its end, the next page opens at the same zoom, at the start of its f
 | Background | The colour around the page |
 | Side padding | Empty space either side, so a page fitted to a wide monitor isn't too big. Landscape and portrait keep a padding each: the slider sets the one for the way the screen is now, and turning a phone over switches to the other. Until portrait is set, it uses the landscape padding |
 | Space above and below pages | A gap between pages in Scroll view |
+| Scrolling: a turn stops at the next page's top | In Scroll view, a turn stops with the next page at the top of the screen once its edge is in sight (see [Turning in Scroll view](Reader-Keys-and-Gestures#turning-in-scroll-view)). On by default; turn it off for a comic drawn as one endless strip |
 | Tap zone width | How far in from each side a tap turns the page |
 | Left side goes forward | Swap the sides, for reading one-handed |
 | First page alone in two-page view | Show the cover on its own, as a printed book opens |

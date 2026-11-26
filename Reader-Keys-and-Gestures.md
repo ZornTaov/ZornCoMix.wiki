@@ -29,14 +29,14 @@ Reading right to left, `←` and `→` swap.
 
 | | |
 | --- | --- |
-| `→`, `Space`, `Page Down`, `Enter` | Next page; a page bigger than the screen, or zoomed, is [read through](#reading-a-page-bigger-than-the-screen) first (scrolling: down a screen, and on into the next chapter at the very end) |
-| `←`, `Shift`+`Space`, `Page Up`, `Backspace` | Previous page, back through a big or zoomed page first (scrolling: up a screen) |
+| `→`, `Space`, `Page Down`, `Enter` | Next page; a page bigger than the screen, or zoomed, is [read through](#reading-a-page-bigger-than-the-screen) first (scrolling: down a screen, [stopping at the next page's top](#turning-in-scroll-view), and on into the next chapter at the very end) |
+| `←`, `Shift`+`Space`, `Page Up`, `Backspace` | Previous page, back through a big or zoomed page first (scrolling: up a screen, stopping at the end of the page above) |
 | `Shift`+`→` / `Shift`+`←` | Ten pages on / back |
 | `]` / `[` | Next chapter / start of this chapter, then the one before |
 | `Home` / `End` | First / last page |
 | `↓` / `↑` | Move the page a little: a page taller than the screen, a zoomed one, or the strip when scrolling |
 | `M` | Show or hide the menu |
-| `Esc` | Close the menu; with it closed, back to the library |
+| `Esc` | Close the reading settings, then the menu; with both closed, back to the library |
 | `F` | Full screen |
 | `?` | These keys and gestures |
 
@@ -47,7 +47,7 @@ Volume keys cannot turn pages in a browser.
 
 | | One page and Two pages | Scroll |
 | --- | --- | --- |
-| Tap or click a side | Turn the page: the right side goes on reading left to right, the left reading right to left, the other way with the sides swapped. A page bigger than the screen, or zoomed, is [read through](#reading-a-page-bigger-than-the-screen) first | Down or up a screen, the same way round |
+| Tap or click a side | Turn the page: the right side goes on reading left to right, the left reading right to left, the other way with the sides swapped. A page bigger than the screen, or zoomed, is [read through](#reading-a-page-bigger-than-the-screen) first | Down or up a screen, the same way round, [stopping at a page's edge](#turning-in-scroll-view) |
 | Tap or click the middle | Show or hide the menu | Show or hide the menu |
 | Double-tap the middle | Zoom in there (2.5×), or back out | Zoom in there (2.5×), or back out |
 | Swipe | Turn the page, the way a page would be pulled. A page wider than the screen, or zoomed, only once it's dragged to its edge: a swipe still dragging it across just moves it | - |
@@ -73,3 +73,17 @@ key, side tap or a swipe at its edge, moves it on:
 Turning back runs the same way in reverse. Rows start on the left reading left to right, and on the right
 reading right to left. A page bigger the one way only moves that way: down a tall page, across a wide one.
 A side tap on a zoomed page reads on rather than zooming out; double-tap the middle or pinch to zoom out.
+
+## Turning in Scroll view
+
+In **Scroll**, a turn by key or side tap moves most of a screen, so a tall page is read through. Once the
+next page's top is on screen, or the page you're on ends right at the bottom of the screen, the turn goes
+just far enough to put the next page at the top of the screen, never part way down it. Short pages turn
+one at a time. Turning back is the same the other way round: the page above ends at the bottom of the
+screen.
+
+A turn only ever moves the way you asked. `↓`, `↑`, dragging and the mouse wheel move the strip freely.
+
+A comic drawn as one endless strip, cut into pictures wherever its site happened to cut it, reads better
+without the stop. Turn off *Scrolling: a turn stops at the next page's top* under **More…**, kept for the
+series with **Remember for**, and every turn moves a full step.
