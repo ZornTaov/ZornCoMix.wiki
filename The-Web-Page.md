@@ -67,6 +67,10 @@ ones named in Settings:
 - **Cut every** N pages: parts of that size from the first scrape, no walk (see
   [Every so many pages](Chapters#every-so-many-pages)). A primed comic remembers it and the update that
   fetches the rest writes the parts. A row's own chapter list wins.
+- **A chapter each address:** for a comic that puts a whole episode on one page as a scroll of images, each
+  episode its own archive, named from its page's title (see
+  [A chapter at each address](Chapters#a-chapter-at-each-address)). Not with *cut every*; a row's own
+  chapter list wins.
 - **Prime only:** save just the first page. A full scrape has no time limit; a stalled page still ends by
   itself and anything can be stopped.
 - **Scraper** (shown once a [plugin](Scraper-Plugins) is installed): another downloader to scrape these
@@ -111,7 +115,8 @@ buttons at the foot are the tab's own:
 - **Settings**: pages held, last file saved, where and why the last run stopped, and the everyday settings -
   next start page, page number, the wait before next, javascript, firefox, make cbz, and ended. Point a comic
   stuck on a broken page at the next one and press **Save and update now**.
-- **Chapters**: the chapter list or **Or cut every**, **Work out chapters**, and where each chapter starts
+- **Chapters**: the chapter list, **Or cut every** or **Or a chapter at each address**, **Work out
+  chapters**, and where each chapter starts
   ([below](#chaptering)).
 - **Pages**: which file is which page, **Walk it again**, and **Go back to an earlier page** ([below](#pages)).
 - **ComicInfo**: what the comic's archives say it is ([below](#comicinfo)).
@@ -193,7 +198,9 @@ where you were up to, the comic's reader settings and its chosen cover.
 
 On the **Chapters** tab, set the **chapter list** to the archive page (walked once if there is no index; the
 single archive goes once every page is placed), or leave it blank to read chapters from the page addresses
-(`/comic/issue-4-page-7`), or blank with **Or cut every** N ([details](Chapters#every-so-many-pages)); then press
+(`/comic/issue-4-page-7`), or blank with **Or cut every** N ([details](Chapters#every-so-many-pages)), or
+blank with **Or a chapter at each address** ticked, an episode a chapter
+([details](Chapters#a-chapter-at-each-address)); then press
 **Work out chapters**. **Check it** reads the chapter list page and says what it would be read as, changing
 nothing.
 

@@ -9,6 +9,7 @@ python chapters.py chapters "D:/Comics/Uncompressed/MyComic" --archive "https://
 python chapters.py chapters "D:/Comics/Uncompressed/MyComic"               # from the addresses, or what it remembers
 python chapters.py chapters "D:/Comics/Uncompressed/MyComic" --list starts.txt
 python chapters.py chapters "D:/Comics/Uncompressed/MyComic" --every 100   # a part every 100 pages
+python chapters.py chapters "D:/Comics/Uncompressed/MyComic" --each-address   # an episode a chapter
 python chapters.py try "D:/Comics/Uncompressed/MyComic" --archive "https://example.com/archive/"
 python chapters.py try . --archive "https://example.com/archive/" --like "https://example.com/comic/1"
 ```
@@ -94,9 +95,31 @@ chapter is named by what most of its pages say.
   (renamed aside in the config folder); or **Walk it instead**.
 - A primed comic's one-page archive is given up when the update fills the parts and every page is placed.
 
+### A chapter at each address
+
+`--each-address` is for a comic that puts a whole episode on one page as a long vertical scroll of images:
+a chapter starts wherever the page's address changes, so each episode is its own archive. Scrape it with **several pages an address** on (the default), so every image of an episode is saved.
+
+- Each chapter is **named from its page's title**, less the part every title ends with: pages titled
+  `Tea for two – MyComic` and `Goodbye – MyComic` give *Tea for two* and *Goodbye*. A comic one episode in
+  has nothing to compare with, so the part after the last dash (or `|`, `:`, `·` with spaces round it) goes.
+  A page with no title, or titles that only name the comic, give *Chapter 1*, *Chapter 2* and so on.
+- A chapter **keeps the name it was saved under**, so a title read differently later never renames an
+  archive. Rename one with `fix` (below).
+- Archives are numbered by **place** (`c001`, `c002`), never by a number in the title: *Walk with me 2* is
+  the episode's name, not chapter 2.
+- It is remembered, and each episode an update saves becomes a chapter of its own. A comic one episode in is
+  saved as one chapter.
+- It needs the comic's addresses, so a comic with no record of which page is which is walked once first.
+- An episode **not out yet** (a page for patrons only, released later) shows no picture where the comic's
+  are, so a scrape stops there as caught up and the next one carries on once it is out. Give the comic an
+  image path that matches only the episode's own pictures, not a banner or a row of thumbnails beside them,
+  or those are saved as the episode instead.
+
 ### Rules for every source
 
-- A result of **one chapter over the whole comic** is refused (no headings found).
+- A result of **one chapter over the whole comic** is refused (no headings found), except when cutting
+  every so many pages or at each address.
 - A chapter runs until the next, so filler, guest art and flash pages stay where published.
 - Chapters are numbered in reading order whatever their labels, so year-labelled specials are not sorted last.
 - Corrections by hand apply on top of any source.
@@ -142,8 +165,8 @@ chapters' folder, as the same picture, unless that folder has a cover already. A
   - A chapter whose label has no number takes a half step after the one before it: an intermission after
     12 is `c012.5` (a second in a row is 12.6), and a prologue ahead of Chapter 1 is `c000`.
   - **The comic keeps plain places 1, 2, 3 instead** when its labels do not number it in order. That covers
-    titles only, numbers that go back, "Part 3" counted afresh for each story, and a comic cut every so many
-    pages.
+    titles only, numbers that go back, "Part 3" counted afresh for each story, a comic cut every so many
+    pages, and a comic with a chapter at each address.
   - Packing **renames** an archive still named by its place to its number, with the cover beside it, rather
     than writing it again. It records the rename so the [[Reader]] keeps where you were in that chapter.
   - Use `chapters.py comicinfo <library> --dry-run` to list what a library would rename.
@@ -164,12 +187,14 @@ chapters' folder, as the same picture, unless that folder has a cover already. A
   only written again whole when something it already holds changed. A comic in chapters that has never been
   packed - set to be cut once it had caught up, say - is packed by the next update even when it finds
   nothing new. Off: `pack_chapters: false` or `--no-pack-chapters`; `chapters.py pack` catches up later.
-- A comic added with a chapter list or cut every so many pages is packed straight after its first scrape,
+- A comic added with a chapter list, cut every so many pages or with a chapter at each address is packed
+  straight after its first scrape,
   as part of the same job, even if that scrape failed on its last page. The [[Reader]] shows the new
   archives after its next scan, within 15 minutes.
 - It then re-reads the remembered chapter list (off: `refresh_chapters: false` or `--no-refresh-chapters`).
   New chapters at the end are taken; a change moving an archived chapter is reported, and taken with
   `chapters.py chapters <folder> --save --force` once you have looked.
-- A comic cut every N pages is re-cut after every update regardless of `refresh_chapters`.
+- A comic cut every N pages, or with a chapter at each address, is re-cut after every update regardless of
+  `refresh_chapters`.
 - **A walk that stopped short** (a site refusing a long walk) is not built on: a scrape adds nothing to it,
   and says so, and **Work out chapters** carries the walk on from where it stopped.
