@@ -55,8 +55,8 @@ new pages, so every earlier byte stays put. A chapter archive works the same way
 of its chapter's archive, and a changed ComicInfo on the end of each.
 
 Older archives have none. This appends one to each, for a comic or a library. For a comic in chapters it
-writes only each chapter archive's ComicInfo (and renames any archive still named by its place, as packing
-does); pages scraped since are left for the next pack:
+writes only each chapter archive's ComicInfo (and renames any archive still named by its place or by a
+label since put right, as packing does); pages scraped since are left for the next pack:
 
 ```sh
 python chapters.py comicinfo "D:/Comics" --dry-run
