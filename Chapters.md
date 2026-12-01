@@ -169,6 +169,10 @@ chapters' folder, as the same picture, unless that folder has a cover already. A
     pages, and a comic with a chapter at each address.
   - Packing **renames** an archive still named by its place to its number, with the cover beside it, rather
     than writing it again. It records the rename so the [[Reader]] keeps where you were in that chapter.
+  - **A label you put right** renames that chapter's archive and cover the same way, even a change of case
+    only, and brings its ComicInfo up to date on its end. It is found by the comic's name and the chapter's
+    number, so a new label that also changes the number is packed afresh. An archive under an old label
+    left beside the new one (packed before this) is named in a warning and left for you to delete.
   - Use `chapters.py comicinfo <library> --dry-run` to list what a library would rename.
 - **The shelf** is the one recorded in `chapters.folder` once a comic has been packed, so archives you move
   by hand (fixing that folder in the metadata) stay where you put them. Packed the first time, a comic goes
