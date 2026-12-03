@@ -80,9 +80,11 @@ from both images. The cleanup does not delete release/nightly images, another PR
 already downloaded to your host. After testing, switch back to `:latest` or `:nightly` and pull/recreate
 again; a closed PR's tag cannot be pulled. Reopening it builds and publishes the PR tag again.
 
-The PR workflow and registry helper are read from the base branch. Workflow changes must reach `main`
-before they can govern PR builds; editing them only in the PR does not change how it is published.
-No updater/reader restart or rebuild is needed to enable the CI itself. For the updater, a scripts folder
+A PR with merge conflicts builds nothing until they are resolved, and one closed with them keeps its images
+until they are deleted from the repository's packages by hand.
+
+The PR workflow and registry helper are read from the PR itself, so a change to them is tried by the PR that
+makes it. No updater/reader restart or rebuild is needed to enable the CI itself. For the updater, a scripts folder
 mounted over `/app` still overrides the scripts baked into any test image, just as for a release.
 PR images are published under the `zcm-` names only, never the old ones.
 
