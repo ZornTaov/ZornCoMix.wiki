@@ -179,15 +179,18 @@ their timestamps mean nothing.
 
 ## Numbering the files
 
-Once alignment is settled, page numbers can be written into the names of a comic scraped without `--prefix`:
+Page numbers can be written into the names of a comic scraped without `--prefix`. On the web page, press
+**Number the files** on the comic's **Pages** tab: it shows the first few new names, then queues a job that
+renames the files and writes the archive again. From the command line:
 
 ```sh
 python chapters.py renumber "D:/Comics/Uncompressed/MyComic" --dry-run   # say what would change
 python chapters.py renumber "D:/Comics/Uncompressed/MyComic"
 ```
 
-`jan.png` becomes `0001_jan.png`. It refuses unless settled (a guess would be written into the names),
-renumbers rather than double-numbers so it is safe to repeat, renames nothing unless every new name is free
+`jan.png` becomes `0001_jan.png`. The numbers come from the alignment. Where it can't settle because the names
+sort in no useful order, they come from the index, if it names every file in the folder exactly once. Otherwise
+it refuses (a guess would be written into the names). It renumbers rather than double-numbers so it is safe to repeat, renames nothing unless every new name is free
 and unique, and turns `prefix` on for new pages. `--site-names` uses the site's image name instead, as a
 `--prefix` scrape would (`0042.png` becomes `0043_strip-0043-jan12.jpeg`), with the extension from the
 file's own bytes. `--original` gives each file exactly the site's name for its image, the name that finds
