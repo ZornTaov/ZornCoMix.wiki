@@ -118,7 +118,8 @@ buttons at the foot are the tab's own:
 - **Chapters**: the chapter list, **Or cut every** or **Or a chapter at each address**, **Work out
   chapters**, and where each chapter starts
   ([below](#chaptering)).
-- **Pages**: which file is which page, **Walk it again**, and **Go back to an earlier page** ([below](#pages)).
+- **Pages**: which file is which page, **Walk it again**, **Number the files**, and **Go back to an earlier
+  page** ([below](#pages)).
 - **ComicInfo**: what the comic's archives say it is ([below](#comicinfo)).
 - **History**: its recent runs, a link to each of the week's updates of it in full (those that found nothing
   new included), and its edits. **Undo** beside a run takes the comic back to where that run started
@@ -230,7 +231,9 @@ computer or given by its address, setting the old file aside and pinning the pag
 no page claims can be placed after a page. **Undo** takes one back, **Undo every page fix** all of them.
 **Line it up again** reads the folder afresh; **Walk it again** queues a walk from the comic's first page, its
 old record set aside, for a record nothing else can put right (the tab follows the walk while the editor is
-open).
+open). **Number the files** puts each page's number in front of its file's name, for a comic added without
+**number pages** that reads out of order, and writes the archive again
+([details](Page-Index-and-Alignment#numbering-the-files)).
 Every change is kept in the comic's metadata and the comic is lined up again at once
 ([details](Page-Index-and-Alignment#saying-which-file-is-which-page)).
 
