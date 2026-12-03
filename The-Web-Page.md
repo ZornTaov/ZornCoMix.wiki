@@ -194,6 +194,11 @@ another comic. Folders left empty, such as an old author's, are removed. The mov
 edits. A cover the [[Reader]] wrote beside the archive moves with it. The reader's next scan carries over
 where you were up to, the comic's reader settings and its chosen cover.
 
+If a comic's chapter archives ended up in a folder of its name inside another of its name
+(`Webcomics/My_Comic/My_Comic`), leave the folder as the one the comic is already in and press **See what would
+move**. The archives come up into the outer folder and the pages stay where they are. It is refused if the outer
+folder holds other comics too.
+
 ### Chaptering
 
 On the **Chapters** tab, set the **chapter list** to the archive page (walked once if there is no index; the
