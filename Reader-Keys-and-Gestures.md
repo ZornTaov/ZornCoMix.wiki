@@ -20,6 +20,14 @@ outside it.
 | Tap or click a comic | Open it where you left it; one read to its end that has since grown opens on its first new page |
 | Tap or click a folder or series | Go into it |
 | ⋯ on a cover | Read from the start, mark read or unread, edit its ComicInfo or cover |
+| `←` `→` `↑` `↓` | Choose a comic or folder. Nothing is chosen until you press one: the first only shows where you are, then the arrows move as the covers lie, `↓` to the cover under this one, on to the next shelf |
+| `Page Up` or `Shift`+`↑` | Start of this shelf; from there, the shelf before |
+| `Page Down` or `Shift`+`↓` | Next shelf |
+| `Home` / `End` | First or last on the page |
+| `Enter` | Open the comic chosen, or go into the folder. Coming back, it is still chosen |
+| `M` | The chosen cover's ⋯ menu: `↑` `↓` to a choice, `Enter` to take it |
+| `Backspace` | Up a folder, or from a series or author back to the top |
+| `/` | Find a comic: `↓` from there to what was found, `Esc` to clear it and put the shelves back |
 | `Esc` | Close a ⋯ menu |
 | `?` | These keys and gestures |
 
