@@ -150,5 +150,6 @@ own settings win over its series', and the series' over every comic's.
 - **A folder holding a single comic named after it** (`Webcomics/MyComic/MyComic.cbz`) is shown as that comic.
 - **It keeps up with the updater.** A comic is checked as you open it, and an archive being added to is
   read as it was a moment before.
-- **Stand-in pages** for a video, a link or a Flash file open the real thing.
+- **Stand-in pages** for a video, a link or a Flash file open the real thing. Flash this browser can't play
+  goes back to its stand-in, with an **Open flash file** button.
 - **Volume keys can't turn pages** in a browser. A keyboard or a Bluetooth page-turner can.
