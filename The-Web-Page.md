@@ -8,6 +8,9 @@ Start it with `python update_comics.py "D:/Comics" --web 8080` (add `--schedule 
 `http://localhost:8080/` or the NAS's address. Without `--schedule` the updater stays running and does only
 what the page or an `update-now` file asks.
 
+The **Colours** select at the right of the header picks light, dark, or the same as the device. It is kept
+in that browser only, so each machine you open the page on keeps its own.
+
 **Security:** no login unless `MIRROR_WEB_PASSWORD` is set (any username). Otherwise anyone reaching the
 port can start scrapes, so keep it off the internet. Actions accept only JSON, so other sites cannot
 trigger them. Installing a plugin runs its code, so the **Plugins** dialog installs only behind a password,
