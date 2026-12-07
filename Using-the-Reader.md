@@ -152,5 +152,6 @@ own settings win over its series', and the series' over every comic's.
   read as it was a moment before.
 - **Stand-in pages** for a video, a link or a Flash file open the real thing. One that won't play - a video
   this browser can't decode, a YouTube or Vimeo video that's gone or can't be embedded, Flash Ruffle can't
-  run - goes back to its stand-in, with a button to open it.
+  run - goes back to its stand-in, with a button on it to open it. You can link to any page yourself:
+  `#/read/<comic>/<page>`.
 - **Volume keys can't turn pages** in a browser. A keyboard or a Bluetooth page-turner can.
