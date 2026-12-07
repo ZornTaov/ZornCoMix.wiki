@@ -32,7 +32,7 @@ The bar along the top:
 | **Folders** ▾ | Lay the library out by folder, series, author, or all comics in one list |
 | **Random** | Open something you haven't finished, picked from where you are |
 | **Refresh** | Look over the library for new pages now, instead of waiting for the next scan |
-| ⚙ | How long *Recently updated* keeps a comic (14 days to start; 0 hides the shelf), and whether reading its new pages takes it off straight away. Also **Colours**: light, dark, or the same as the device, kept on that device only, so a laptop can stay dark while a phone follows its own setting |
+| ⚙ | How long *Recently updated* keeps a comic (14 days to start; 0 hides the shelf), and whether reading its new pages takes it off straight away. Also **Theme**: light, dark, or the same as the device, kept on that device only, so a laptop can stay dark while a phone follows its own setting |
 | **?** | The keys and gestures for the shelves |
 
 <img src="images/reader-library-phone.png" width="300" alt="The same shelves on a phone">

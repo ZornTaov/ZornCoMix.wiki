@@ -264,7 +264,7 @@ archive is rewritten; the pages are never touched ([[Archives and ComicInfo]]).
   in, a real and current name; the comic's own, in Edit, has the same button. Values fixed on the command
   line are marked, and win. One **Save** covers both tabs.
 - **Plugins** lists, installs, updates and removes plugins ([[Scraper Plugins]]).
-- **Colours** picks light, dark, or the same as the device, kept in that browser only, so each machine you
+- **Theme** picks light, dark, or the same as the device, kept in that browser only, so each machine you
   open the page on keeps its own. It changes at once.
 
 What **Add comics** starts with (prime only, number pages, make cbz and the rest) is set on Add comics itself:
