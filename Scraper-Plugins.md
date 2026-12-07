@@ -22,7 +22,7 @@ config/plugins/<name>/
 
 ### Installing one
 
-On [[The Web Page]], **Plugins** (beside Settings, on Add comics) lists the plugins, with **Update** and
+On [[The Web Page]], the **Plugins** tab of **Updater settings** (at the right of the header) lists the plugins, with **Update** and
 **Remove** for each. **Install from** takes a plugin repository's git address, and optionally a branch or
 tag. Each action is a job in the queue, and git's and pip's output goes to the log.
 
@@ -50,8 +50,8 @@ made-up series rather than fetching one, so it can be tried with nothing downloa
 
 ### A plugin's shelf
 
-Once Settings name a [shelf](Settings-and-Metadata#shelves) beside the default, every plugin's
-**Settings** in the Plugins dialog has a **Shelf**: the one **Add comics** starts its comics on when it is
+Once Updater settings name a [shelf](Settings-and-Metadata#shelves) beside the default, every plugin's
+**Settings** in the Plugins tab has a **Shelf**: the one **Add comics** starts its comics on when it is
 picked as the scraper, so a plugin for manga files them with the manga without being asked each time.
 Another shelf can still be picked on the form. It is kept with the plugin's own settings in
 `config/plugin-setup/`, but it is the updater's, not the plugin's, and is never handed to its program or its
@@ -124,7 +124,7 @@ every comic of it:
 ]
 ```
 
-- **Where they are set:** the **Settings** button beside the plugin in the Plugins dialog. A `secret` is
+- **Where they are set:** the **Settings** button beside the plugin in the Plugins tab of **Updater settings**. A `secret` is
   shown masked until **Show** is pressed; whoever can reach the page can see and change it, as with
   everything else there. Saving takes effect from the plugin's next run.
 - **Where they are kept:** `config/plugin-setup/<id>.json`, readable only by the user the updater runs as.

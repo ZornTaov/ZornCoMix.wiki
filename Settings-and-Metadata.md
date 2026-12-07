@@ -11,7 +11,7 @@ The setup-wide `config/ComicScraper.json`, and each comic's `mirror_metadata.jso
 
 ## ComicScraper.json
 
-A JSON object; every key optional. The command line wins, and the web page's **Settings** edits it.
+A JSON object; every key optional. The command line wins, and the web page's **Updater settings** edits it.
 Re-read before every run, except `schedule`, read once when the waiting loop starts.
 
 | Key | Default | Meaning |
@@ -46,7 +46,7 @@ Library/
 A comic is on a shelf when its pages are in that shelf's folder under `Uncompressed`. A comic straight
 under `Uncompressed` that happens to be called `Manga` is still a comic on the default shelf.
 
-- Name shelves in **Settings**, one per line. `Manga` means pages in `Uncompressed/Manga/` and archives in
+- Name shelves in **Updater settings** (its Library tab), one per line. `Manga` means pages in `Uncompressed/Manga/` and archives in
   `Manga/`. To use a different archive folder, write both: `Comic = Shelves/Comic` sends
   `Uncompressed/Comic/` to `Shelves/Comic/`. A shelf is refused when its folder under `Uncompressed` already holds comics whose
   archives are somewhere else, since their next archive would be written a second time on the new shelf.

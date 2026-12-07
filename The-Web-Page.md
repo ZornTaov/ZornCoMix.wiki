@@ -8,12 +8,9 @@ Start it with `python update_comics.py "D:/Comics" --web 8080` (add `--schedule 
 `http://localhost:8080/` or the NAS's address. Without `--schedule` the updater stays running and does only
 what the page or an `update-now` file asks.
 
-The **Colours** select at the right of the header picks light, dark, or the same as the device. It is kept
-in that browser only, so each machine you open the page on keeps its own.
-
 **Security:** no login unless `MIRROR_WEB_PASSWORD` is set (any username). Otherwise anyone reaching the
 port can start scrapes, so keep it off the internet. Actions accept only JSON, so other sites cannot
-trigger them. Installing a plugin runs its code, so the **Plugins** dialog installs only behind a password,
+trigger them. Installing a plugin runs its code, so the **Plugins** tab of **Updater settings** installs only behind a password,
 unless `MIRROR_ALLOW_PLUGIN_INSTALLS=yes` is set (see [[Scraper Plugins]]).
 
 ## Watching
@@ -84,7 +81,7 @@ ones named in Settings:
 Options apply to every row, so add comics needing different options in separate batches. A folder that is
 already a comic is refused.
 
-**Check chapter list** (beside Settings, and as **Check it** on a comic's **Chapters** tab) reads an archive page and says what it would be
+**Check chapter list** (at the top of Add comics, and as **Check it** on a comic's **Chapters** tab) reads an archive page and says what it would be
 read as: how many chapters, what each is called and where it starts. It downloads, walks and saves
 nothing, so it is the cheap way to find out whether a page is usable before giving it to a comic.
 
@@ -256,11 +253,25 @@ archive is rewritten; the pages are never touched ([[Archives and ComicInfo]]).
 
 ![The ComicInfo tab of a comic kept as three chapter archives](images/web-edit-comicinfo.png)
 
-**Settings** edits `config/ComicScraper.json` ([[Settings and Metadata]]), marking values fixed on the
-command line, which win. Its **Advanced settings** hold the User-Agent images and chapter pages are
-fetched under; **Use this browser's** fills in the one of the browser the page is open in, a real and
-current name. The comic's own, in Edit, has the same button. **Element paths** edits and checks the XPaths, and exports and imports
-them to share with someone else ([[Element Paths]]).
+## Updater settings
+
+**Updater settings**, at the right of the header, holds what applies to the whole updater, in tabs:
+
+- **Library** and **Running** edit `config/ComicScraper.json` ([[Settings and Metadata]]): Library the pages
+  and archive folders, the other shelves and how deep to look for comics; Running how many comics at once,
+  the time limit, progress, the daily update, and under **Advanced settings** the User-Agent images and
+  chapter pages are fetched under. **Use this browser's** fills in the one of the browser the page is open
+  in, a real and current name; the comic's own, in Edit, has the same button. Values fixed on the command
+  line are marked, and win. One **Save** covers both tabs.
+- **Plugins** lists, installs, updates and removes plugins ([[Scraper Plugins]]).
+- **Colours** picks light, dark, or the same as the device, kept in that browser only, so each machine you
+  open the page on keeps its own. It changes at once.
+
+What **Add comics** starts with (prime only, number pages, make cbz and the rest) is set on Add comics itself:
+tick them as you want them and press **keep these as the defaults**.
+
+**Element paths**, on Add comics, edits and checks the XPaths, and exports and imports them to share with
+someone else ([[Element Paths]]).
 
 ![Settings, with the progress interval marked as set on the command line](images/web-settings.png)
 

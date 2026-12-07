@@ -22,7 +22,7 @@ Keep archives in their own tree if you read over SMB, or Perfect Viewer and simi
 folder of loose pages as a comic. It also lets `rsync` pull `Webcomics/` alone to a phone or Chromebook.
 More archive folders can sit beside it, one per kind of comic: see [Shelves](Settings-and-Metadata#shelves).
 
-**A library made before is called `CBZs/`, and keeps working.** Unless **Settings** names an archive
+**A library made before is called `CBZs/`, and keeps working.** Unless **Updater settings** names an archive
 folder, the updater and the reader both use whichever of `CBZs/` and `Webcomics/` the library has
 (`CBZs/` if both are there), and a new library gets `Webcomics/`. To rename an old one, see
 [Renaming the archive folder](#renaming-the-archive-folder).
