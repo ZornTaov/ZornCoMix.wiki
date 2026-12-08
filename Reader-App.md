@@ -62,6 +62,18 @@ Ruffle program, which then opens every Flash page in its own window.
 **Open link** and **Open flash file** open in your usual browser. On Linux the app adds **Alt+←** and
 **Alt+→** (and a keyboard's own back and forward keys) to go back and forward, as a browser would.
 
+On a slow computer, a browser or flash player can take a while to appear. The settings file can name a
+command to run as each is handed on, for example to show an "Opening …" notice. It's `announce` in
+`settings.json`, one command for links and one for flash, each given what is opening as its last argument
+(the link's site, or `Flash`):
+
+```json
+"announce": {
+  "link": ["/home/me/.local/bin/opening", "--app-id", "firefox-esr"],
+  "flash": ["/home/me/.local/bin/opening", "--app-id", "rs.ruffle.Ruffle"]
+}
+```
+
 ## Chromebooks
 
 Use the reader in Chrome instead (see [installing it as an app](Setting-up-the-Reader#installing-it-as-an-app)):
