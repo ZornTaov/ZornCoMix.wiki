@@ -81,12 +81,22 @@ Tap a cover to open it where you left off. Turn pages by tapping the sides, swip
 | ⏮ ‹ Ch −10 · slider · +10 Ch › ⏭ | First page, previous chapter, ten back, drag to any page, ten on, next chapter, last page |
 | ? | The keys and gestures for what you're reading |
 | Page | Type a page number to go straight to it |
+| Go to… | [Go to a page](#going-to-a-page), seeing it first |
 | One page / Two pages / Scroll | The view (below) |
 | Left to right / Right to left | Reading direction; taps, swipes and arrows follow it |
 | Fit screen / width / height / Actual size | How a page is sized |
 | Full screen | Hide the browser around the reader |
 | Cover… | Make this page the cover of the comic, or of its folder, series or author |
 | More… | Reading settings (below) |
+
+### Going to a page
+
+Press `G`, or tap **Go to…** in the menu, to pick a page by sight. The page you pick is shown large, with
+the three pages either side of it in a row underneath (two on a phone). Type a page number, tap a page in
+the row, or step with `←` `→` or **−1** **+1** for one page and `↑` `↓`, `Shift`+`←` `→` or **−10** **+10** for ten.
+The arrows here always step through the numbers, even in a comic read right to left. `Enter` or **Go**
+takes you there; `Esc`, `G` again or a tap outside leaves you where you were. A dot under a number marks
+the page you're on now, and the chapter the picked page is in is shown beside the number.
 
 ### Views
 

@@ -45,6 +45,7 @@ Reading right to left, `←` and `→` swap.
 | `Shift`+`→` / `Shift`+`←` | Ten pages on / back |
 | `]` / `[` | Next chapter / start of this chapter, then the one before |
 | `Home` / `End` | First / last page |
+| `G` | [Go to a page](Using-the-Reader#going-to-a-page): type its number, or `←` `→` for one page and `↑` `↓` or `Shift`+`←` `→` for ten, seeing the pages around it as you go; `Enter` to go there, `Esc` to stay. These arrows keep to the number, whichever way the comic reads |
 | `↓` / `↑` | Move the page a little: a page taller than the screen, a zoomed one, or the strip when scrolling |
 | `M` | Show or hide the menu |
 | `Esc` | Close the reading settings, then the menu; with both closed, back to the library |
