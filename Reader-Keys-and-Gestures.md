@@ -55,6 +55,10 @@ Reading right to left, `←` and `→` swap.
 A Bluetooth page-turner sends one of these keys, usually `Page Down` or an arrow, so it turns pages too.
 Volume keys cannot turn pages in a browser.
 
+On a video page, once the video is clicked, `←` / `→` skip back / on 5 seconds and `Space` plays or pauses;
+the other keys still do what they do above. A Flash page that has been clicked keeps every key for itself,
+since Flash games are played with them: click beside it to give the keys back to the reader.
+
 ## Touch and mouse while reading
 
 | | One page and Two pages | Scroll |
