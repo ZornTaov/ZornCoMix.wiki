@@ -32,7 +32,8 @@ library is mounted at the wrong path, or `READER_USER` can't read it.
 ## Installing it as an app
 
 The reader can be installed like an app, with its own icon and no browser address bar. It's still your
-reader server underneath: nothing is downloaded for offline reading.
+reader server underneath: nothing is downloaded for offline reading. On Windows and Linux there is also the
+[[Reader App]], a window of its own that can read a library on the computer itself.
 
 **First, serve it over HTTPS.** Put a TLS reverse proxy in front of the reader's port, with a certificate
 the device trusts, at the root of its own address (not under a path like `/reader/`). A plain `http://`

@@ -17,6 +17,7 @@
 - [[Reader Keys and Gestures]]
 - [[Comic Info and Covers]]
 - [[Setting up the Reader]]
+- [[Reader App]]
 
 **Archives and chapters**
 - [[Archives and ComicInfo]]
