@@ -1,0 +1,69 @@
+# Reader App
+
+The [[Reader]] in a window of its own, without a browser around it. It uses the web engine your system
+already has (WebView2 on Windows, WebKitGTK on Linux), so nothing the size of a browser is installed with
+it. It can read a library on the same computer, or open a reader running elsewhere, such as the one on
+your NAS.
+
+There is no installer yet: for now it runs from a copy of the repository.
+
+## What you need
+
+- Python 3.11 or newer
+- Node.js, once, to build the reader's web page
+- **Windows:** nothing else. WebView2 comes with Windows 11 (and with Edge on Windows 10)
+- **Linux:** WebKitGTK and GStreamer from your distribution, which also plays the video pages:
+  - Alpine: `apk add python3 py3-fastapi py3-uvicorn py3-pillow py3-gobject3 webkit2gtk-4.1 gst-plugins-good gst-plugins-bad gst-libav`
+  - Debian / Ubuntu: `apt install python3-venv python3-gi gir1.2-webkit2-4.1 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav`
+
+## Setting it up
+
+From the repository's `reader/` folder:
+
+1. Build the web page: `cd web`, then `npm ci` and `npm run build`, then `cd ..`.
+2. Make a virtual environment and install what the app needs:
+   - Windows: `python -m venv .venv`, then `.venv\Scripts\pip install -r requirements-desktop.txt`
+   - Linux: `python3 -m venv --system-site-packages .venv`, then `.venv/bin/pip install pywebview`
+     (the rest comes from the distribution's packages above; on Debian, also
+     `.venv/bin/pip install fastapi uvicorn pillow`, since its own are too old)
+3. Start it: `.venv/bin/python -m comicreader.window` (`.venv\Scripts\python` on Windows).
+
+The first time, it opens on its settings:
+
+- **A library on this computer:** the folder holding `Uncompressed/` and your archive folders, or any folder
+  of archives. The app runs the reader itself, reachable only from this computer, so it needs no password.
+- **A reader running elsewhere:** its address, such as `http://my-nas:8082/`.
+
+**Ctrl+,** opens the settings again from anywhere in the app. They're kept in `%APPDATA%\ZornCoMix Reader\`
+on Windows and `~/.config/zcm-reader/` on Linux. Your places and covers for a library on this computer are
+kept apart from the library, in `%LOCALAPPDATA%\ZornCoMix Reader\` or `~/.local/share/zcm-reader/`, one
+folder for each library.
+
+## Starting it other ways
+
+| Option | |
+| --- | --- |
+| `--settings` | Open on the settings first |
+| `--library <folder>` | Read this library, for this window only (not saved): a test library beside your usual one |
+| `--address <address>` | Open the reader at this address, for this window only (not saved) |
+| `--no-window` | Run only the reader, at `http://127.0.0.1:8082/`, for a browser on this computer to open |
+| `--port <number>` | The port for `--no-window` |
+
+A window opened with `--library` or `--address` names it in its title, so you can tell the two apart.
+
+## Flash
+
+The reader plays Flash with Ruffle inside the page, in the app as in a browser. A few older Linux machines
+(32-bit ARM) have a web engine that can't run it; for those, the settings take a **Flash player**: a native
+Ruffle program, which then opens every Flash page in its own window.
+
+## Links and keys
+
+**Open link** and **Open flash file** open in your usual browser. On Linux the app adds **Alt+←** and
+**Alt+→** (and a keyboard's own back and forward keys) to go back and forward, as a browser would.
+
+## Chromebooks
+
+Use the reader in Chrome instead (see [installing it as an app](Setting-up-the-Reader#installing-it-as-an-app)):
+on a Chromebook's Linux, this app's window is drawn without the graphics chip and is too slow. For a library
+inside the Chromebook's Linux, run the app there with `--no-window` and open `http://localhost:8082/` in Chrome.
