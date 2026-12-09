@@ -74,6 +74,20 @@ command to run as each is handed on, for example to show an "Opening …" notice
 }
 ```
 
+## Its output on Linux
+
+On Linux every line the app writes starts with the date and time, the web engine's own messages
+included, so a log of it can be read beside the system's. Once a minute it also writes how much memory it
+and the web engine take, how much the computer has left, and which comic and page are open:
+
+```text
+2026-12-09 06:16:47 ZornCoMix Reader: memory: python 117 MB, WebKitNetworkPr 67 MB, WebKitWebProces 167 MB (351 MB in all); 1080 MB available, swap 0 MB of 3003 MB used; reading MyComic page 5 (#/read/e43a744f3f0b/5)
+```
+
+To keep it, start the app with its output sent to a file, for example
+`python -m comicreader.window >>~/zcm-reader.log 2>&1`. If the window ever stops answering, the last
+lines show what it was doing and whether the computer was running out of memory.
+
 ## Chromebooks
 
 Use the reader in Chrome instead (see [installing it as an app](Setting-up-the-Reader#installing-it-as-an-app)):
