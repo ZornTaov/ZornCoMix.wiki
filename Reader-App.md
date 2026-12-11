@@ -78,11 +78,15 @@ command to run as each is handed on, for example to show an "Opening …" notice
 
 On Linux every line the app writes starts with the date and time, the web engine's own messages
 included, so a log of it can be read beside the system's. Once a minute it also writes how much memory it
-and the web engine take, how much the computer has left, and which comic and page are open:
+and the web engine take, how much the computer has left, and which comic is open and the page last read
+in it:
 
 ```text
-2026-12-09 06:16:47 ZornCoMix Reader: memory: python 117 MB, WebKitNetworkPr 67 MB, WebKitWebProces 167 MB (351 MB in all); 1080 MB available, swap 0 MB of 3003 MB used; reading MyComic page 5 (#/read/e43a744f3f0b/5)
+2026-12-09 06:16:47 ZornCoMix Reader: memory: python 117 MB, WebKitNetworkPr 67 MB, WebKitWebProces 167 MB (351 MB in all); 1080 MB available, swap 0 MB of 3003 MB used; reading MyComic page 5 (#/read/e43a744f3f0b)
 ```
+
+A comic opened at random shows no page until it is really being read, as the reader keeps no place for it
+before then.
 
 To keep it, start the app with its output sent to a file, for example
 `python -m comicreader.window >>~/zcm-reader.log 2>&1`. If the window ever stops answering, the last
