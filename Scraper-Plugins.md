@@ -88,9 +88,16 @@ its settings.
 - **`output`** says what the program leaves in the folder it is run in:
   - `pages`: pictures, possibly in subfolders. Videos (`.mp4`, `.webm`, `.m4v`, `.mov`, `.mkv`) and Flash
     (`.swf`) are pages too: the folder keeps them as they are, and archives hold a stand-in for each. The same
-    goes for the pages of `chapter-folders` and `chapter-cbz`.
+    goes for the pages of `chapter-folders` and `chapter-cbz`. A page the program could not get can be left
+    as a `.url` shortcut whose text starts with `[InternetShortcut]`: it is numbered in its place like any
+    page and drawn as a stand-in, so a copy found later can replace it. Any other text file is left out.
   - `chapter-folders`: a folder of pictures per chapter, named for the chapter.
   - `chapter-cbz`: an archive (`.cbz` or `.zip`) per chapter, named for the chapter.
+- **`order_prefix`**, for a `pages` plugin: `true` says the number its program puts in front of each page
+  (`00001_page.png`) is only there to keep the pages in order, so it is dropped as they are taken in and the
+  page is saved as `0001_page.png` rather than `0001_00001_page.png`. Leave it out for a program whose page
+  names start with a number that means something, such as a date (`2005_08_23.jpg`). If dropping it would
+  leave two pages with the same name, it is kept.
 - **`fields`** are the comic's settings for this plugin. Each has a `key`, a `type` (`url`, `text`, `count`
   or `flag`), and optionally a `label`, a `default`, a `placeholder`, a `help` and `required`. A `url`
   field is required unless it says otherwise. Its value is the comic's address (`settings.url`), the one
@@ -202,7 +209,8 @@ wait time, the chapter list, and working out chapters.
 
 1. The plugin's program runs in `<comic>/.plugin-staging/`, and its output appears under Running now.
 2. What it wrote is taken in:
-   - Pages are numbered on from the comic's last.
+   - Pages are numbered on from the comic's last, in the order their names sort. Stand-in shortcuts are
+     numbered with them.
    - A chapter's name goes into each of its pages' names, since every chapter has its own `001.jpg`.
    - A chapter the comic already has is not taken again, so a program that resumes by fetching its last
      chapter again is fine.
