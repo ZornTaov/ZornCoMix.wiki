@@ -59,7 +59,7 @@ Ruffle program, which then opens every Flash page in its own window.
 
 ## Right-clicking a page
 
-Right-click a page while reading for a menu:
+Right-click a page while reading, or hold a finger on it for two seconds, for a menu:
 
 | Choice | What it does |
 | --- | --- |
