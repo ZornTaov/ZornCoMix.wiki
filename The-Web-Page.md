@@ -19,6 +19,8 @@ unless `MIRROR_ALLOW_PLUGIN_INSTALLS=yes` is set (see [[Scraper Plugins]]).
   After a chaptered comic's scrape - an update's, or a new comic's added with a chapter list or a size to
   cut it at - its chapter steps show there too as they go: the pages lined up, the chapter list read
   again, the archives written. The log says when each starts and how long it took.
+  A [plugin](Scraper-Plugins)'s program fetches into a folder of its own, taken into the comic once it ends:
+  until then its loose pages are counted as they arrive, and whole chapters show as *3 chapters waiting*.
   **Stop** kills the job; saved pages are kept and the metadata resumes from there.
 - **Queued:** waiting jobs, each removable. The page, the schedule and `update-now` all share this one
   queue, so runs never collide.
