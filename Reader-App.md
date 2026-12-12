@@ -57,6 +57,43 @@ The reader plays Flash with Ruffle inside the page, in the app as in a browser. 
 (32-bit ARM) have a web engine that can't run it; for those, the settings take a **Flash player**: a native
 Ruffle program, which then opens every Flash page in its own window.
 
+## Right-clicking a page
+
+Right-click a page while reading for a menu:
+
+| Choice | What it does |
+| --- | --- |
+| **Open page in browser** | Opens the reader at this page in your usual browser |
+| **Copy picture** | Copies the picture, to paste into a chat or a picture editor. An animated one is copied as its file, so it stays animated |
+| **Copy address** | Copies the address of the **Reader page**, or of the **Picture** itself, which ends in its file name. On a video or Flash page the second is the video or Flash file; on a page that links elsewhere, the link |
+| **Send to …** | Gives the page to a program of yours, one line for each you [set up](#sending-a-page-to-a-program) |
+
+- With a library on this computer, copied addresses work only on this computer and only until the app is closed.
+- On Linux, a copied picture can be pasted only while the app is open.
+- A Flash page playing in the app keeps Ruffle's own right-click menu. Right-click beside it for this one.
+- **Copy picture** and **Send to** don't work yet with a reader that asks for a password.
+
+### Sending a page to a program
+
+Name the programs in `send_to` in `settings.json`, while the app is closed. Each has the name to show and a
+command: the program, then its arguments.
+
+```json
+"send_to": {
+  "Friends": ["python3", "/home/me/share-page.py", "{file}", "{title}, page {page}"]
+}
+```
+
+| In the command | Becomes |
+| --- | --- |
+| `{file}` | The path of a copy of the page's file, exactly as it is in the library. For a video or Flash page it is the video or Flash file |
+| `{url}` | The page's address, as **Copy address** gives it |
+| `{title}` | The comic's title |
+| `{page}` | The page's number |
+
+The copy is kept for at least a day, then cleared away. If the program stops with an error within 20 seconds, the
+app shows the last line it wrote. On Windows, name a program rather than a `.bat` or `.cmd` file.
+
 ## Links and keys
 
 **Open link** and **Open flash file** open in your usual browser. On Linux the app adds **Alt+←** and
