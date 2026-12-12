@@ -224,7 +224,8 @@ wait time, the chapter list, and working out chapters.
 5. Where it got to is remembered for the next command.
 
 A scheduled run stops the program a little before the comic's timeout, so whatever it fetched is still
-taken in and the next run carries on (exit 13). A run that was killed outright leaves its staging folder
+taken in and the next run carries on (exit 13). Updating the comic by itself from [[The Web Page]] has no
+timeout, so a long first fetch finishes in one run. A run that was killed outright leaves its staging folder
 behind. The next run takes in whatever of it is whole, and drops an archive that will not open.
 
 Plugin comics are never walked or aligned: their page numbers say which file is which. The safety checks

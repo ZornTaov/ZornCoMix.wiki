@@ -19,7 +19,7 @@ Re-read before every run, except `schedule`, read once when the waiting loop sta
 | `pages_folder`, `cbz_folder` | `Uncompressed`, the library's | Where **Add comics** puts pages and archives, so a row just says `MyComic`. `cbz_folder` is the default shelf; left blank it is whichever of `CBZs` and `Webcomics` the library has, or `Webcomics` for a new one ([Library Layout](Library-Layout)). |
 | `shelves` | none | Other shelves beside the default, as a folder under `Uncompressed` to the shelf its comics' archives go on: `{"Manga": "Manga", "Comic": "Shelves/Comic"}`. See [below](#shelves). |
 | `jobs` | 1 | Comics updated at once. |
-| `timeout` | 1800 | Seconds before a comic is killed. |
+| `timeout` | 1800 | Seconds before a comic is killed. A comic being added, or updated by itself from the web page, has no limit. |
 | `progress` | 60 | Seconds between progress reports; 0 is off. |
 | `max_depth` | 5 | How deep to look for comics. |
 | `schedule` | none | Daily update time, `HH:MM`. |

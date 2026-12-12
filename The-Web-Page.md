@@ -39,7 +39,9 @@ unless `MIRROR_ALLOW_PLUGIN_INSTALLS=yes` is set (see [[Scraper Plugins]]).
 - **Library:** every comic, its page count and how its last run ended. Filter by name or wildcard
   (`Uncompressed/SomeAuthor/*`), then update the checked comics, all shown, or one from its row. **Up to
   date** means the last run reached the comic's end; a primed comic reads *primed, waiting for its first
-  update*, with a count of those beside the totals.
+  update*, with a count of those beside the totals. A comic updated by itself has no time limit, so one with
+  a lot to catch up on gets there in one run, with the other jobs waiting behind it; **Stop** still ends it.
+  Several at once, and the daily update, keep the limit for each comic.
 
   ![The library with ended comics shown: up to date, primed, incomplete, a failed download, and one ended](images/web-library.png)
 
