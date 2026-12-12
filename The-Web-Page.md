@@ -202,6 +202,8 @@ Then press **See what would move**. **Move it** only becomes available after tha
   (`Webcomics/SomeAuthor/…`), and `cbz_path`, `output` and the recorded chapter folder are rewritten to match. A
   cover the [[Reader]] wrote beside an archive goes with it.
 - An archive filed somewhere that doesn't match the pages is listed as staying where it is.
+- If there is no archive where the comic's settings say, such as one sorted into an author's folder by hand, you
+  are warned. Put the **archive path** right and save first, or the archive is left behind.
 - With a new name, the archive, every chapter archive and the covers beside them are renamed to match, wherever
   they are filed. A shelf folder that holds other comics too keeps its name. A second job then writes the new
   name into each archive's ComicInfo, on the end of the archive, so no page is written again. A title or series
