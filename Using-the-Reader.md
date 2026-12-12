@@ -150,14 +150,16 @@ own settings win over its series', and the series' over every comic's.
 ## Good to know
 
 - **Your place follows the page.** It's kept by what the page is, so it stays put when pages are added
-  before it or the comic is renumbered or cut into chapters. A comic moved with the updater's *Move to
-  another folder* keeps your place, settings and cover; one moved by hand starts afresh.
+  before it or the comic is renumbered or cut into chapters. A comic moved or renamed with the
+  updater's [Move or rename](The-Web-Page#moving-or-renaming-a-comic) keeps your place, settings and cover; one
+  moved by hand starts afresh.
 - **Chapter jumps cross archives.** Where each chapter is its own archive, ‹ Ch and Ch › go on into the
   one before or after. ‹ Ch goes to the start of the chapter you're in first, then to the one before.
 - **Random is only a trial.** A comic it opens joins *Continue reading* once you've seen five pages or
   reached the end, so one you open and put down leaves no trace. It never picks something you've finished.
 - **Ended** on a cover means the comic is marked ended in the updater, not just caught up.
 - **A folder holding a single comic named after it** (`Webcomics/MyComic/MyComic.cbz`) is shown as that comic.
+  Spaces, underscores, punctuation and capitals don't matter: `My_Comic` is the folder of `My Comic!`.
 - **It keeps up with the updater.** A comic is checked as you open it, and an archive being added to is
   read as it was a moment before.
 - **Stand-in pages** for a video, a link or a Flash file open the real thing. One that won't play - a video
