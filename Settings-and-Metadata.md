@@ -53,7 +53,7 @@ under `Uncompressed` that happens to be called `Manga` is still a comic on the d
   Move those first.
 - **Add comics** has a **Shelf** picker once one is named, and a plugin can have its own shelf to start on
   ([Scraper Plugins](Scraper-Plugins#a-plugins-shelf)).
-- **Move to another folder** offers every shelf's folders, so a comic already in the library is moved onto
+- **Move or rename** offers every shelf's folders, so a comic already in the library is moved onto
   one whole, its archives renamed rather than packed again.
 - A comic on a shelf other than the default always has its archive, or its chapter folder, written in its
   settings. The reader has none of the updater's settings and would look on the default shelf otherwise.

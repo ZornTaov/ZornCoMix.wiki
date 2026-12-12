@@ -140,7 +140,7 @@ wrongly or put the comic somewhere else: the archive path; **number pages**, **d
 **several pages an address**; the cookies a site with an age gate wants ([Sites with an age gate](Element-Paths#sites-with-an-age-gate));
 the **Image path** and **Next path** it remembers having found its pages by ([below](#putting-a-comics-paths-right));
 a User-Agent of its own for a site that refuses the library's; the pictures it shows for a page not out yet
-([Pages not out yet](Element-Paths#pages-not-out-yet)); and **Move to another folder**. It opens by itself for
+([Pages not out yet](Element-Paths#pages-not-out-yet)); and [**Move or rename**](#moving-or-renaming-a-comic). It opens by itself for
 a comic with cookies, a User-Agent or pictures not out yet of its own.
 
 A comic being scraped cannot be edited; a save is refused if the file changed since opening; every change is
@@ -181,26 +181,41 @@ when the comic was never walked and no run started at that page. A plugin's comi
 plugin's program keeps where it is up to itself. The same from the command line is
 [`chapters.py rewind`](Page-Index-and-Alignment#going-back-to-an-earlier-page).
 
-**Move to another folder** (under **Advanced settings**) moves a comic, under its author for instance. Type
-or pick the folder, such as `Uncompressed/SomeAuthor`. Every folder under Uncompressed is offered, and so
+### Moving or renaming a comic
+
+**Move or rename** (under **Advanced settings**) puts a comic in another folder, under its author for instance,
+gives it another name, or both at once.
+
+To move it, type or pick the folder in **Move into**, such as `Uncompressed/SomeAuthor`. Every folder under Uncompressed is offered, and so
 is every folder on the archive shelf (`Webcomics`, or `CBZs` in a library made before), as its matching
 Uncompressed folder: an author whose archives are filed
 on the shelf is offered before any of their comics' pages are there. Every other
 [shelf](Settings-and-Metadata#shelves) is offered the same way, as `Uncompressed/Manga` and the folders
-under it, so moving a comic there files its archives on that shelf. Then
-press **See what would move**. **Move it** only becomes available after that. The comic keeps its name. The
-single archive or the folder of chapter archives moves to the matching place on its shelf
-(`Webcomics/SomeAuthor/…`), and `cbz_path`, `output` and the recorded chapter folder are rewritten to match. The
-index stays in `config/index` under its old name, and the comic records that name so it is still found.
-An archive filed somewhere that doesn't match the pages is listed as staying where it is. The move is a
-queued job, so it never runs during a scrape. It only renames: a move that fails part way puts back
-everything it had done. It is refused if anything is already at the new place or the folder is inside
-another comic. Folders left empty, such as an old author's, are removed. The move shows under the comic's
-edits. A cover the [[Reader]] wrote beside the archive moves with it. The reader's next scan carries over
-where you were up to, the comic's reader settings and its chosen cover.
+under it, so moving a comic there files its archives on that shelf.
+
+To rename it, change **Called** and leave the folder as it is. This makes room for a second copy of a comic:
+rename the first to `MyComic (Webtoon)`, say, and add the other as `MyComic`.
+
+Then press **See what would move**. **Move it** only becomes available after that. What happens:
+
+- The single archive or the folder of chapter archives moves to the matching place on its shelf
+  (`Webcomics/SomeAuthor/…`), and `cbz_path`, `output` and the recorded chapter folder are rewritten to match. A
+  cover the [[Reader]] wrote beside an archive goes with it.
+- An archive filed somewhere that doesn't match the pages is listed as staying where it is.
+- With a new name, the archive, every chapter archive and the covers beside them are renamed to match, wherever
+  they are filed. A shelf folder that holds other comics too keeps its name. A second job then writes the new
+  name into each archive's ComicInfo, on the end of the archive, so no page is written again. A title or series
+  you typed under **ComicInfo** stays as you typed it.
+- The comic's record of which page is which (in `config/index`) is renamed for the new place.
+- The reader's next scan carries over where you were up to, the comic's reader settings and its chosen cover.
+- Folders left empty, such as an old author's, are removed, and the move shows under the comic's edits.
+
+It is a queued job, so it never runs during a scrape. It only renames: one that fails part way puts back
+everything it had done. It is refused if anything is already at the new place or under the new name, or if the
+folder is inside another comic. A name can't have any of `< > : " / \ | ? *` in it, or start or end with a dot.
 
 If a comic's chapter archives ended up in a folder of its name inside another of its name
-(`Webcomics/My_Comic/My_Comic`), leave the folder as the one the comic is already in and press **See what would
+(`Webcomics/My_Comic/My_Comic`), leave both boxes as they are and press **See what would
 move**. The archives come up into the outer folder and the pages stay where they are. It is refused if the outer
 folder holds other comics too.
 

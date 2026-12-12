@@ -34,8 +34,9 @@ folder, the updater and the reader both use whichever of `CBZs/` and `Webcomics/
 - **Nesting:** comics can be grouped by author or site; `--max-depth` (default 5) sets how deep the updater
   looks. Dot-folders such as `.replaced` and `.uploads` are skipped.
 - **Moving:** `output` and `cbz_path` are stored relative to the library root, so the library can move.
-  To move one comic inside it, under its author for instance, use **Move to another folder** in the web
-  page's [Edit](The-Web-Page#edit) dialog, under **Advanced settings**. Moving only the pages folder by hand leaves the archive or chapter
+  To move one comic inside it, under its author for instance, or give it another name, use
+  [**Move or rename**](The-Web-Page#moving-or-renaming-a-comic) in the web page's
+  [Edit](The-Web-Page#edit) dialog, under **Advanced settings**. Moving only the pages folder by hand leaves the archive or chapter
   archives where they were, so the next packing writes a second set. The updater does notice the folder no
   longer matches `output` and corrects it rather than scraping a fresh copy.
 
