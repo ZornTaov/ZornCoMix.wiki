@@ -32,7 +32,7 @@ The bar along the top:
 | **Folders** ▾ | Lay the library out by folder, series, author, or all comics in one list |
 | **Random** | Open something you haven't finished, picked from where you are (key `R`) |
 | **Refresh** | Look over the library for new pages now, instead of waiting for the next scan (key `U`) |
-| ⚙ | How long *Recently updated* keeps a comic (14 days to start; 0 hides the shelf), and whether reading its new pages takes it off straight away. Also **Theme**: light, dark, or the same as the device, kept on that device only, so a laptop can stay dark while a phone follows its own setting |
+| ⚙ | How long *Recently updated* keeps a comic (14 days to start; 0 hides the shelf), and whether reading its new pages takes it off straight away; whether **Random** picks only from comics you've started. Also **Theme**: light, dark, or the same as the device, kept on that device only, so a laptop can stay dark while a phone follows its own setting |
 | **?** | The keys and gestures for the shelves |
 
 <img src="images/reader-library-phone.png" width="300" alt="The same shelves on a phone">
@@ -157,6 +157,10 @@ own settings win over its series', and the series' over every comic's.
   one before or after. ‹ Ch goes to the start of the chapter you're in first, then to the one before.
 - **Random is only a trial.** A comic it opens joins *Continue reading* once you've seen five pages or
   reached the end, so one you open and put down leaves no trace. It never picks something you've finished.
+- **Random doesn't repeat itself.** Its last five picks on that device are passed over while anything else is
+  left, so pressing it again after Back shows something new. Each folder gets the same chance, then a comic
+  inside it, so a folder of forty one-shots doesn't crowd out the rest. With *Random picks only from comics
+  already started* on (⚙), it picks only what you've begun, each comic as likely as the next.
 - **Ended** on a cover means the comic is marked ended in the updater, not just caught up.
 - **A folder holding a single comic named after it** (`Webcomics/MyComic/MyComic.cbz`) is shown as that comic.
   Spaces, underscores, punctuation and capitals don't matter: `My_Comic` is the folder of `My Comic!`.
