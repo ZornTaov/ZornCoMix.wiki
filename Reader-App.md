@@ -137,6 +137,18 @@ you were; the log line ends with `Reloading the page`. If the process keeps endi
 the app stops reloading, the line says so, and you close the reader and open it again to go on reading. A
 `terminated-by-api` is the app's own doing, so it is only logged.
 
+### The web engine's memory
+
+On Linux the app keeps the web engine to a quarter of the computer's memory, so a long read on a small
+laptop doesn't grow until the computer has to swap. From half of that it lets go of pictures of pages
+already passed, and harder from 80%; it never closes the page. It says so as it starts:
+
+```text
+2026-12-10 18:53:17 ZornCoMix Reader: WebKit's memory limit 500 MB, freeing its caches from 250 MB, harder from 400 MB
+```
+
+A page turned back to after that may take a moment longer to show, while its picture is loaded again.
+
 ## Chromebooks
 
 Use the reader in Chrome instead (see [installing it as an app](Setting-up-the-Reader#installing-it-as-an-app)):
