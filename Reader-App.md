@@ -130,6 +130,10 @@ To keep it, start the app with its output sent to a file, for example
 `python -m comicreader.window >>~/zcm-reader.log 2>&1`. If the window ever stops answering, the last
 lines show what it was doing and whether the computer was running out of memory.
 
+A window that stops answering may have lost the web engine's process that draws the page. The log then has a
+line `WebKit's web process ended:` with the engine's reason (`crashed`, `exceeded-memory-limit` or
+`terminated-by-api`) and the page you were on. Close the reader and open it again to go on reading.
+
 ## Chromebooks
 
 Use the reader in Chrome instead (see [installing it as an app](Setting-up-the-Reader#installing-it-as-an-app)):
