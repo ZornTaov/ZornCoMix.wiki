@@ -132,7 +132,10 @@ lines show what it was doing and whether the computer was running out of memory.
 
 A window that stops answering may have lost the web engine's process that draws the page. The log then has a
 line `WebKit's web process ended:` with the engine's reason (`crashed`, `exceeded-memory-limit` or
-`terminated-by-api`) and the page you were on. Close the reader and open it again to go on reading.
+`terminated-by-api`) and the page you were on. The app then loads the page again, and the comic opens where
+you were; the log line ends with `Reloading the page`. If the process keeps ending (three times in a minute),
+the app stops reloading, the line says so, and you close the reader and open it again to go on reading. A
+`terminated-by-api` is the app's own doing, so it is only logged.
 
 ## Chromebooks
 
